@@ -632,3 +632,19 @@ dengan backup 9 Desember.
   tersisa sendiri di del-app, guardrail utuh).
 - Tersisa murni on-device: test-flash trim, toggle Systemless Hosts,
   verifikasi applied-count modul baru. Tidak ada sisa offline.
+
+## Backup donor diamankan ke folder Windows + paket trim siap flash (2026-12-12)
+
+- Backup TWRP donor 2026-12-11--06-06-02 sebelumnya hanya di workspace
+  WSL; kini disalin ke folder Windows laptop
+  `C:\Users\VIVOBOOK PRO\Backup-RMX2180-20261211\twrp-donor-20261211\`
+  (8,5GB) dan paket `release-trim-20261212-0050` (6,0GB) disalin ke
+  folder Windows yang sama untuk keperluan flash via fastboot Windows.
+- Verifikasi pasca-salin di sisi Windows: `super.emmc.win` sha256
+  `db89ac9c...ecded25` cocok dengan hash sumber terverifikasi;
+  `sha256sum -c SHA256SUMS.txt` paket trim: semua OK.
+- Jalur flash trim ditetapkan: fastbootd (resmi, untuk super dinamis);
+  TWRP hanya untuk backup/restore donor & flash boot/vbmeta per-image
+  (tidak untuk super.img sparse trim); BROM/mtkclient hanya jalur
+  darurat/unbrick. Test-flash belum dijalankan, menunggu pengguna siap
+  fisik dengan device (flash boot stock = root hilang by design).
