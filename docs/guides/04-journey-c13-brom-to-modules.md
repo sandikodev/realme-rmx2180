@@ -368,3 +368,21 @@ dengan standar bukti yang sama. Bedah blindspot dan
 troubleshooting per fase (apa yang terlewat, kenapa, dan
 rekomendasi permanennya) ada di pendampingnya:
 [`05-blindspots-and-troubleshooting.md`](05-blindspots-and-troubleshooting.md).*
+
+---
+
+### Postskrip 2026-12-12 malam — firmware trim di-flash dan lulus OOBE
+
+Rencana di bagian 7 akhirnya dieksekusi di hari yang sama artikel
+ini dibekukan: paket trim di-flash lewat fastbootd TWRP (driver
+Code 28 di bagian 8 adalah prasyaratnya), boot dengan verity
+*enforcing* di atas hashtree hasil regenerasi, lalu factory reset
+dan OOBE penuh sampai deferred setup tuntas — tanpa satu pun
+preload regional terpasang ulang dan tanpa crash wizard. Dua
+catatan lapangan yang layak masuk jurnal: boot stock pertama
+menimpa TWRP kembali ke recovery stock (konsekuensi langsung dari
+arsitektur `install-recovery.sh`, bukan kegagalan trim), dan satu
+staging ketiga (`/my_stock/del-app`) terlewat dari daftar pangkas
+pertama — ketahuan justru karena OOBE dijalani sungguhan, lalu
+diperbaiki dan dibangun ulang sebagai rilis trim berikutnya.
+Audit lengkap: `logs/flash-trim-20261212/AUDIT.md`.

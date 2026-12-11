@@ -100,7 +100,7 @@ targets = [t for t in targets if "GoogleRestore" not in t and "OobConfig" not in
 # WhatsApp stub inside /my_preload/del-app/whatsapp is PRESERVED
 # (expanded per-child in the trim loop below): established module
 # policy is to never touch WhatsApp, a user-chosen messenger.
-extra = ["/my_preload/del-app", "/my_region/del-app"]
+extra = ["/my_preload/del-app", "/my_region/del-app", "/my_stock/del-app"]
 all_targets = targets + extra
 
 def partition_for(t):

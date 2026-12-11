@@ -288,6 +288,19 @@ Penyelesaian terbukti → Alternatif → Rekomendasi permanen.**
   menunjukkan kebutuhan — gerbangnya, `verify_image` akan membaca
   `FEC num roots: 2` dan ukuran partisi harus tetap muat
   (data-trimmed memang menyisakan ruang dari stock).
+  *(Catatan: test-flash pertama lolos tanpa FEC — veritymode
+  enforcing terverifikasi live, lihat AUDIT flash trim.)*
+
+### E8. Inventaris staging harus per-partisi, bukan per-asumsi
+- Trim pertama memangkas `del-app` di my_preload + my_region,
+  tetapi provisioning OOBE tetap memasang BackupAndRestore,
+  GameSpaceUI, OneKeyLockScreen, OppoVideoEditor dari staging
+  ketiga: **`/my_stock/del-app`** (ditemukan saat OOBE dijalani
+  sungguhan pasca-flash; keempatnya dicabut dari `/data/app` dan
+  daftar trim diperbaiki untuk rilis berikutnya).
+- **Permanen:** enumerasi staging dilakukan dengan listing root
+  *semua* partisi logis `my_*` (termasuk yang "kecil"), bukan dari
+  daftar yang diasumsikan lengkap dari satu partisi.
 
 ## F. Lingkungan Windows↔WSL & proses
 
@@ -338,6 +351,8 @@ pekerjaan sadar (bukan blindspot baru):
 
 1. **Test-flash trim** + audit pasca-boot standar F4
    (device siap di fastbootd; driver sudah benar).
+   *(Selesai 2026-12-12 malam — lihat addendum di
+   `logs/flash-trim-20261212/AUDIT.md`, termasuk penemuan E8.)*
 2. **Toggle Systemless Hosts** dinyalakan pengguna + verifikasi
    DNS adblock (satu-satunya gate modul yang masih SKIP).
 3. **Gerbang source-check target modul** (D2) sebagai otomasi

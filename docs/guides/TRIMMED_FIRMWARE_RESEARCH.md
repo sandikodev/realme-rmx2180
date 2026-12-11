@@ -269,3 +269,21 @@ Follow-up atas pertanyaan "apa yang ditolak / apa yang harus diperbaiki":
   Hosts di app Magisk + reboot, dan verifikasi on-device modul yang
   diperbaiki (angka `applied=` kini harus naik 2 untuk SmartDrive+
   SystemClone). Tidak ada pekerjaan offline yang tertunda.
+
+## Addendum 2026-12-12 (lanjutan) — trim SUDAH di-flash & OOBE teruji
+
+- Test-flash `release-trim-20261212-0050` via fastbootd TWRP lolos:
+  boot_completed, `ro.boot.veritymode=enforcing`, filesystem &
+  paket sesuai desain, logcat tanpa crash/error verity. Detail:
+  `logs/flash-trim-20261212/AUDIT.md`.
+- Factory reset (via stock recovery — TWRP tertimpa install-recovery.sh
+  pada boot stock pertama, sesuai tradeoff guide 02) + OOBE penuh
+  tuntas termasuk deferred setup, tanpa satu pun preload regional
+  terpasang ulang.
+- **Koreksi cakupan:** staging `/my_stock/del-app`
+  (BackupAndRestore, GameSpaceUI, OneKeyLockScreen, OppoVideoEditor)
+  terlewat dari daftar trim 0050 dan terpasang ulang saat
+  provisioning. Script kini memangkasnya juga; rilis kanonis terbaru
+  adalah `release-trim-20261212-0327` (0050 dihapus/tersupersede).
+  Device yang teruji memakai super 0050 dengan keempat aplikasi
+  itu sudah dicabut dari `/data/app`.

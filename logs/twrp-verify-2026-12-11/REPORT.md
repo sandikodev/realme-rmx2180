@@ -697,3 +697,29 @@ satu-satunya rumah adalah `~/realme-rmx2180` (peta lengkap: `STRUCTURE.md`).
   product RMX2180, is-userspace yes, unlocked yes.
 - Device ditinggalkan standby di fastbootd TWRP, siap flash trim atas
   perintah pengguna; belum ada flashing dilakukan pada sesi ini.
+
+## Test-flash firmware trim LOLOS + OOBE teruji (2026-12-12)
+
+Detail penuh: `logs/flash-trim-20261212/AUDIT.md`.
+- Flash via fastbootd TWRP (super 25/25 chunk 511s detached-log
+  karena interop WSL putus di peluncuran pertama; vbmeta_system/
+  boot/vbmeta OKAY). Boot sistem ±60s, veritymode=enforcing di atas
+  hashtree regenerasi, semua target trim absen fisik, GoogleRestore+
+  OobConfig utuh, WhatsApp+data utuh, logcat: crash/FATAL 0, error
+  verity/AVB/EXT4 nol (1 ANR kalender transien pola lama).
+- `adb reboot recovery` pasca-flash mendarat di stock recovery:
+  boot stock pertama menjalankan install-recovery.sh sehingga
+  TWRP tertimpa (keep_twrp mati tanpa Magisk — tradeoff guide 02
+  teramati langsung). Atas persetujuan pengguna, wipe dilakukan
+  dari stock recovery; boot pasca-wipe stabil (adb unauthorized
+  stabil, bukan bootloop), OOBE+deferred setup tuntas
+  (user_setup_complete=1, oppo=1; ChooseRestoreTokenWrapper 0 hit).
+- Temuan: staging ketiga `/my_stock/del-app` (BackupAndRestore,
+  GameSpaceUI, OneKeyLockScreen, OppoVideoEditor) terpasang ulang
+  saat provisioning OOBE. Keempatnya di-uninstall dari device
+  (pm -3 final hanya WhatsApp). Script trim diperbaiki,
+  firmware dibangun ulang `release-trim-20261212-0327`
+  (super `53373404...`, vbmeta_system `77b8de76...`, vbmeta/boot
+  tetap) dan rilis 0050 dihapus (tersupersede). Device berjalan
+  tetap memakai super 0050 yang setara fungsional pasca-uninstall;
+  flash ulang 0327 hanya untuk staging permanen yang absen.
