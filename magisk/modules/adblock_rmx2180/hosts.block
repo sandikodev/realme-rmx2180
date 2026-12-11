@@ -1,0 +1,41 @@
+# BEGIN_ADBLOCK_RMX2180
+# Branch.io / Disco Launcher Ads
+0.0.0.0 api.branch.io
+0.0.0.0 api2.branch.io
+0.0.0.0 cdn.branch.io
+0.0.0.0 app.link
+0.0.0.0 bnc.lt
+
+# OPPO / Realme / HeyTap / ColorOS Ads & Telemetry
+0.0.0.0 adx.ads.oppomobile.com
+0.0.0.0 adx-sg.ads.oppomobile.com
+0.0.0.0 adx-in.ads.oppomobile.com
+0.0.0.0 bdata.ads.oppomobile.com
+0.0.0.0 ck.ads.oppomobile.com
+0.0.0.0 data.ads.oppomobile.com
+0.0.0.0 g1.ads.oppomobile.com
+0.0.0.0 uapi.ads.oppomobile.com
+0.0.0.0 ad.heytapmobi.com
+0.0.0.0 adx.heytapmobi.com
+0.0.0.0 data-id.heytapmobi.com
+0.0.0.0 rus.heytapmobi.com
+0.0.0.0 i-id.heytapmobi.com
+0.0.0.0 log-id.heytapmobi.com
+0.0.0.0 httpdns.heytap.com
+0.0.0.0 httpdns.push.heytapmobi.com
+0.0.0.0 store-id.heytapmobi.com
+0.0.0.0 card-id.heytapmobi.com
+0.0.0.0 api-id.cdo.heytapmobi.com
+0.0.0.0 fs.uc.nearme.com.cn
+0.0.0.0 ad.nearme.com.cn
+0.0.0.0 ads.nearme.com.cn
+0.0.0.0 stat.nearme.com.cn
+
+# Facebook Audience Network & Google Mobile Ads
+0.0.0.0 graph.facebook.com
+0.0.0.0 an.facebook.com
+0.0.0.0 googleads.g.doubleclick.net
+0.0.0.0 pagead2.googlesyndication.com
+0.0.0.0 adservice.google.com
+0.0.0.0 app-measurement.com
+# END_ADBLOCK_RMX2180

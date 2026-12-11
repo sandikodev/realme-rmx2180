@@ -1,0 +1,23 @@
+﻿$ErrorActionPreference = "Continue"
+Set-Location "C:\Users\VIVOBOOK PRO\mtkclient"
+$py = "C:\Users\VIVOBOOK PRO\mtkclient\.venv\Scripts\python.exe"
+$mtk = "C:\Users\VIVOBOOK PRO\mtkclient\mtk.py"
+$bromDir = "C:\Users\VIVOBOOK PRO\Backup-RMX2180-$(Get-Date -Format yyyyMMdd)\brom"
+$outDir = "$bromDir\partitions"
+$logFile = "$bromDir\brom_backup.log"
+New-Item -ItemType Directory -Force -Path $outDir,"C:\Users\VIVOBOOK PRO\mtkclient\logs" | Out-Null
+
+"=== Read-only BROM Partition Backup (WinUSB) Started $(Get-Date -Format o) ===" | Out-File -Encoding utf8 $logFile
+& $py -u $mtk rl --skip super,userdata,cache $outDir *>> $logFile
+$ec = $LASTEXITCODE
+"=== mtk.py rl exit code: $ec ($(Get-Date -Format o)) ===" | Out-File -Encoding utf8 -Append $logFile
+
+if ($ec -eq 0) {
+  $files = Get-ChildItem -Path $outDir -File
+  $hashes = foreach ($f in $files) {
+    $h = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
+    "$h  $($f.Name)"
+  }
+  $hashes | Out-File -Encoding utf8 "$bromDir\SHA256SUMS.txt"
+  "=== Dumped $($files.Count) files and wrote SHA256SUMS.txt ===" | Out-File -Encoding utf8 -Append $logFile
+}

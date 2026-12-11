@@ -1,0 +1,1191 @@
+Starting TWRP 3.6.0_11-0-a185252c-dirty on Thu Dec 10 15:39:59 2026
+ (pid 327)
+RECOVERY_SDCARD_ON_DATA := true
+I:Lun file '/sys/class/android_usb/android0/f_mass_storage/lun0/file' does not exist, USB storage mode disabled
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+TW_INCLUDE_CRYPTO := true
+I:TW_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
+I:Found brightness file at '/sys/class/leds/lcd-backlight/brightness'
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+I:LANG: en
+Starting the UI...
+setting DRM_FORMAT_RGBX8888 and GGL_PIXEL_FORMAT_RGBX_8888
+cannot find/open a drm device: No such file or directory
+fb0 reports (possibly inaccurate):
+  vi.bits_per_pixel = 32
+  vi.red.offset   =   0   .length =   8
+  vi.green.offset =   8   .length =   8
+  vi.blue.offset  =  16   .length =   8
+setting GGL_PIXEL_FORMAT_RGBA_8888
+double buffered
+framebuffer: 0 (720 x 1600)
+Using fbdev graphics.
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+TW_SCREEN_BLANK_ON_BOOT := true
+I:TWFunc::Set_Brightness: Setting brightness control to 0
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:Loading package: splash (/twres/splash.xml)
+I:Load XML directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/splash.xml' directly
+I:Checking resolution...
+I:Scaling theme width 0.666667x and height 0.833333x, offsets x: 0 y: 0 w: 0 h: 0
+I:Loading resources...
+I:Loading variables...
+I:Loading mouse cursor...
+I:Loading pages...
+I:Loading page splash
+I:Switching packages (splash)
+I:Loading package: TWRP (/TWRP/theme/ui.zip)
+I:Loading zip theme
+I:Loading package: TWRP (/twres/ui.xml)
+I:Load XML directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/zh_TW.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/zh_CN.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/uk.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/tr.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/sv.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/sl.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/sk.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/ru.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/pt_PT.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/pt_BR.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/pl.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/nl.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/ja.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/it.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/id.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/hu.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/fr.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/es.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/en.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/el.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/de.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/cz.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/en.xml' directly
+parsing languageFile
+parsing languageFile done
+I:PageManager::LoadFileToBuffer loading filename: '/twres/ui.xml' directly
+I:Checking resolution...
+I:Scaling theme width 0.666667x and height 0.833333x, offsets x: 0 y: 0 w: 0 h: 0
+I:Loading resources...
+I:Failed to load image from indeterminate013, error -1
+I:Loading variables...
+I:Loading mouse cursor...
+I:Loading pages...
+I:Including file: /twres/portrait.xml...
+I:PageManager::LoadFileToBuffer loading filename: '/twres/portrait.xml' directly
+I:Loading resources...
+I:Loading variables...
+I:Loading mouse cursor...
+I:Loading pages...
+I:Loading page main
+I:Loading page main2
+I:Loading page install
+I:Loading page flash_confirm
+I:Loading page flash_zip
+I:Loading page flash_done
+I:Loading page flash_sleep_and_reboot
+I:Loading page flashimage_confirm
+I:Loading page clear_vars
+I:Loading page reboot_system_routine
+I:Loading page confirm_action
+I:Loading page action_page
+I:Loading page singleaction_page
+I:Loading page action_complete
+I:Loading page filecheck
+I:Loading page rebootcheck
+I:Loading page wipe
+I:Loading page advancedwipe
+I:Loading page formatdata
+I:Loading page formatdata_confirm
+I:Loading page checkpartitionlist
+I:Loading page partitionoptions
+I:Loading page refreshfilesystem
+I:Loading page selectfilesystem
+I:Loading page backup
+I:Loading page multiuser_warning
+I:Loading page backup_options
+I:Loading page backupname1
+I:Loading page backupname2
+I:Loading page backupencryption
+I:Loading page backupencryption2
+I:Loading page checkbackuppassword
+I:Loading page backup_run
+I:Loading page restore
+I:Unable to open '//TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Loading page restore_force
+I:Unable to open '//TWRP/BACKUPS'
+I:Loading page restore_read
+I:Loading page restore_decrypt
+I:Loading page try_restore_decrypt
+I:Loading page restore_select
+I:Loading page renamebackup
+I:Loading page restore_run
+I:Loading page mount
+I:Loading page usb_mount
+I:Loading page usb_umount
+I:Loading page system_readonly_check
+I:Loading page fastbootreboot
+I:Loading page reboot
+I:Loading page installapp
+I:Loading page system_readonly
+I:Loading page settings
+I:Loading page settings_timezone
+I:Loading page settings_screen
+I:Loading page settings_vibration
+I:Loading page settings_language
+I:Loading page copylog
+I:Loading page advanced
+I:Loading page partsdcardsel
+I:Loading page partsdcardcheck
+I:Loading page partsdcard
+I:Loading page htcdumlock
+I:Loading page repackselect
+I:Loading page repackconfirm
+I:Loading page lock
+I:Loading page filemanagerlist
+I:Loading page filemanageroptions
+I:Loading page choosedestinationfolder
+I:Loading page filemanagerrenamefile
+I:Loading page filemanagerrenamefolder
+I:Loading page filemanagerchmod
+I:Loading page filemanagerconfirm
+I:Loading page filemanageraction
+I:Loading page decrypt
+I:Loading page decrypt_pattern
+I:Loading page decrypt_pin
+I:Loading page trydecrypt
+I:Loading page canceldecrypt
+I:Loading page terminalcommand
+I:Loading page fastboot
+I:Loading page sideload
+I:Loading page fixcontexts
+I:Loading page slideout
+I:Loading page select_storage
+I:Loading page select_language
+I:Loading page decrypt_users
+I:Loading page changeTwrpFolder
+I:Loading page restore_keymaster
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Switching packages (TWRP)
+boot command: boot-recovery
+I:Startup Commands: 
+ro.boot.bootreason=reboot
+ro.boottime.adbd=5055341768
+ro.boottime.init=2441241230
+ro.boottime.init.selinux=112861461
+ro.boottime.init.first_stage=2102553231
+ro.boottime.init.cold_boot_wait=225
+ro.boottime.logd=5002329768
+ro.boottime.ueventd=4759300922
+ro.boottime.mobicore=5061904384
+ro.boottime.recovery=5048547615
+ro.boottime.keymaster-4-0=5065421922
+ro.boottime.gatekeeper-1-0=5068852230
+ro.boottime.health-hal-2-0=5051561691
+ro.boottime.servicemanager=5016201538
+ro.boottime.hwservicemanager=5013071768
+ro.boottime.vndservicemanager=5019599845
+ro.boottime.hal_cryptoeng_oppo=5058621153
+ro.cold_boot_done=true
+ro.bionic.arch=arm64
+ro.bionic.2nd_arch=arm
+ro.bionic.cpu_variant=cortex-a53
+ro.bionic.2nd_cpu_variant=generic
+dalvik.vm.minidebuginfo=true
+dalvik.vm.dex2oat-minidebuginfo=true
+dalvik.vm.dex2oat-max-image-block-size=524288
+dalvik.vm.dex2oat-resolve-startup-strings=true
+dalvik.vm.dex2oat-updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt
+debug.atrace.tags.enableflags=0
+ro.twrp.boot=1
+ro.twrp.version=3.6.0_11-0
+ro.wifi.channels=
+ro.allow.mock.location=1
+ro.build.flavor=twrp_RMX2180-eng
+ro.build.selinux=1
+ro.build.version.all_codenames=REL
+ro.build.version.preview_sdk_fingerprint=REL
+ro.build.version.min_supported_target_sdk=23
+ro.build.characteristics=default
+ro.iorapd.enable=true
+ro.kernel.android.checkjni=1
+ro.system.build.id=RQ1A.210205.004
+ro.system.build.date=Tue Jan  4 09:05:39 UTC 2022
+ro.system.build.date.utc=1641287139
+ro.system.build.tags=test-keys
+ro.system.build.type=eng
+ro.system.build.version.sdk=30
+ro.system.build.version.release=11
+ro.system.build.version.incremental=eng.root.20220104.090815
+ro.system.build.version.release_or_codename=16.1.0
+ro.system.build.fingerprint=realme/twrp_RMX2180/RMX2180:16.1.0/RQ1A.210205.004/root01040905:eng/test-keys
+ro.treble.enabled=true
+ro.product.build.id=RQ1A.210205.004
+ro.product.build.date=Tue Jan  4 09:05:39 UTC 2022
+ro.product.build.date.utc=1641287139
+ro.product.build.tags=test-keys
+ro.product.build.type=eng
+ro.product.build.version.sdk=30
+ro.product.build.version.release=11
+ro.product.build.version.incremental=eng.root.20220104.090815
+ro.product.build.version.release_or_codename=16.1.0
+ro.product.build.fingerprint=realme/twrp_RMX2180/RMX2180:16.1.0/RQ1A.210205.004/root01040905:eng/test-keys
+ro.product.system.name=twrp_RMX2180
+ro.product.system.brand=realme
+ro.product.system.model=RMX2180
+ro.product.system.device=RMX2180
+ro.product.system.manufacturer=realme
+ro.product.product.name=twrp_RMX2180
+ro.product.product.brand=realme
+ro.product.product.model=RMX2180
+ro.product.product.device=RMX2180
+ro.product.product.manufacturer=realme
+ro.product.system_ext.name=twrp_RMX2180
+ro.product.system_ext.brand=realme
+ro.product.system_ext.model=RMX2180
+ro.product.system_ext.device=RMX2180
+ro.product.system_ext.manufacturer=realme
+ro.system_ext.build.id=RQ1A.210205.004
+ro.system_ext.build.date=Tue Jan  4 09:05:39 UTC 2022
+ro.system_ext.build.date.utc=1641287139
+ro.system_ext.build.tags=test-keys
+ro.system_ext.build.type=eng
+ro.system_ext.build.version.sdk=30
+ro.system_ext.build.version.release=11
+ro.system_ext.build.version.incremental=eng.root.20220104.090815
+ro.system_ext.build.version.release_or_codename=16.1.0
+ro.system_ext.build.fingerprint=realme/twrp_RMX2180/RMX2180:16.1.0/RQ1A.210205.004/root01040905:eng/test-keys
+ro.postinstall.fstab.prefix=/system
+ro.actionable_compatible_property.enabled=true
+init.svc.adbd=restarting
+init.svc.logd=running
+init.svc.ueventd=running
+init.svc.mobicore=running
+init.svc.recovery=running
+init.svc.keymaster-4-0=running
+init.svc.gatekeeper-1-0=running
+init.svc.health-hal-2-0=running
+init.svc.servicemanager=running
+init.svc.hwservicemanager=running
+init.svc.vndservicemanager=running
+init.svc.hal_cryptoeng_oppo=running
+twrp.crash_counter=0
+twrp.action_complete=0
+crypto.ready=1
+ro.boot.mode=recovery
+ro.boot.vbmeta.size=1664
+ro.boot.vbmeta.digest=38e8882e70f0054e40828017d2ed487ece7aa7d51b904e0d001a02865e270957
+ro.boot.vbmeta.hash_alg=sha256
+ro.boot.vbmeta.avb_version=1.1
+ro.boot.vbmeta.device_state=unlocked
+ro.boot.dtb_idx=0
+ro.boot.prjname=206A1
+ro.boot.dtbo_idx=0
+ro.boot.hardware=mt6765
+ro.boot.sbootstate=on
+ro.boot.veritymode=enforcing
+ro.boot.veritymode.managed=yes
+ro.boot.boot_devices=bootdevice,soc/11230000.mmc,11230000.mmc
+ro.boot.opt_sim_count=2
+ro.boot.meta_log_disable=0
+ro.boot.verifiedbootstate=orange
+ro.build.id=RQ1A.210205.004
+ro.build.date=Tue Jan  4 09:05:39 UTC 2022
+ro.build.date.utc=1230768000
+ro.build.host=992e5b3fc9a2
+ro.build.tags=test-keys
+ro.build.type=eng
+ro.build.user=root
+ro.build.display.id=twrp_RMX2180-eng 16.1.0 RQ1A.210205.004 eng.root.20220104.090815 test-keys
+ro.build.product=RMX2180
+ro.build.version.sdk=30
+ro.build.version.base_os=
+ro.build.version.release=11
+ro.build.version.codename=REL
+ro.build.version.incremental=eng.root.20220104.090815
+ro.build.version.preview_sdk=0
+ro.build.version.security_patch=2099-12-31
+ro.build.version.release_or_codename=16.1.0
+ro.build.description=twrp_RMX2180-eng 16.1.0 RQ1A.210205.004 eng.root.20220104.090815 test-keys
+ro.product.cpu.abi=arm64-v8a
+ro.product.cpu.abilist=armeabi-v7a,armeabi
+ro.product.name=twrp_RMX2180
+ro.product.brand=realme
+ro.product.model=RMX2180
+ro.product.device=RMX2180
+ro.product.manufacturer=realme
+ro.baseband=unknown
+ro.bootmode=recovery
+ro.hardware=mt6765
+ro.revision=0
+ro.bootloader=unknown
+ro.debuggable=1
+ro.property_service.version=2
+sys.usb.controller=musb-hdrc
+persist.sys.dalvik.vm.lib.2=libart.so
+ro.minui.pixel_format=RGBX_8888
+ro.zygote=zygote32
+ro.dalvik.vm.native.bridge=0
+dalvik.vm.isa.arm.variant=generic
+dalvik.vm.isa.arm.features=default
+dalvik.vm.isa.arm64.variant=cortex-a53
+dalvik.vm.isa.arm64.features=default
+dalvik.vm.dexopt.secondary=true
+dalvik.vm.usejit=true
+dalvik.vm.lockprof.threshold=500
+dalvik.vm.dex2oat-Xms=64m
+dalvik.vm.dex2oat-Xmx=512m
+dalvik.vm.appimageformat=lz4
+dalvik.vm.usejitprofiles=true
+dalvik.vm.image-dex2oat-Xms=64m
+dalvik.vm.image-dex2oat-Xmx=64m
+dalvik.vm.image-dex2oat-filter=extract
+ro.odm.build.date=Tue Jan  4 09:05:39 UTC 2022
+ro.odm.build.date.utc=1641287139
+ro.odm.build.version.incremental=eng.root.20220104.090815
+ro.odm.build.fingerprint=realme/twrp_RMX2180/RMX2180:16.1.0/RQ1A.210205.004/root01040905:eng/test-keys
+ro.boot.product.hardware.sku=dsds
+ro.boot.dynamic_partitions=true
+ro.hwui.use_vulkan=
+ro.board.platform=mt6765
+ro.vendor.build.date=Tue Jan  4 09:05:39 UTC 2022
+ro.vendor.build.date.utc=1641287139
+ro.vendor.build.version.sdk=30
+ro.vendor.build.version.incremental=eng.root.20220104.090815
+ro.vendor.build.fingerprint=realme/twrp_RMX2180/RMX2180:16.1.0/RQ1A.210205.004/root01040905:eng/test-keys
+ro.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.product.cpu.abilist64=
+ro.product.odm.name=twrp_RMX2180
+ro.product.odm.brand=realme
+ro.product.odm.model=RMX2180
+ro.product.odm.device=RMX2180
+ro.product.odm.manufacturer=realme
+ro.product.board=oppo6765
+ro.product.vendor.name=twrp_RMX2180
+ro.product.vendor.brand=realme
+ro.product.vendor.model=RMX2180
+ro.product.vendor.device=RMX2180
+ro.product.vendor.manufacturer=realme
+ro.product.first_api_level=29
+ro.bootimage.build.date=Tue Jan 4 09:05:39 UTC 2022
+ro.bootimage.build.date.utc=1641287139
+ro.bootimage.build.fingerprint=realme/twrp_RMX2180/RMX2180:16.1.0/RQ1A.210205.004/root01040905:eng/test-keys
+ro.build.fingerprint=realme/twrp_RMX2180/RMX2180:11/RQ1A.210205.004/eng.root.20220104.090815:eng/test-keys
+pm.dexopt.boot=extract
+pm.dexopt.ab-ota=speed-profile
+pm.dexopt.shared=speed
+pm.dexopt.install=speed-profile
+pm.dexopt.inactive=verify
+pm.dexopt.bg-dexopt=speed-profile
+pm.dexopt.first-boot=extract
+ro.secure=0
+sys.usb.config=adb
+sys.usb.configfs=1
+ro.crypto.type=file
+ro.crypto.state=encrypted
+sys.usb.ffs.aio_compat=1
+ro.gsid.image_running=0
+gsid.image_installed=0
+hwservicemanager.ready=true
+init.svc_debug_pid.adbd=329
+init.svc_debug_pid.logd=315
+init.svc_debug_pid.ueventd=305
+init.svc_debug_pid.mobicore=331
+init.svc_debug_pid.recovery=327
+init.svc_debug_pid.keymaster-4-0=332
+init.svc_debug_pid.gatekeeper-1-0=333
+init.svc_debug_pid.health-hal-2-0=328
+init.svc_debug_pid.servicemanager=320
+init.svc_debug_pid.hwservicemanager=319
+init.svc_debug_pid.vndservicemanager=325
+init.svc_debug_pid.hal_cryptoeng_oppo=330
+persist.debug.dalvik.vm.core_platform_api_policy=just-warn
+ro.boot.serialno=SWYHEY99CQTS95N7
+ro.serialno=SWYHEY99CQTS95N7
+service.adb.root=1
+net.bt.name=Android
+persist.sys.usb.config=adb
+persist.sys.disable_rescue=true
+persist.traced.enable=1
+ro.odm.build.id=RQ1A.210205.004
+ro.odm.build.tags=test-keys
+ro.odm.build.type=eng
+ro.odm.build.version.sdk=30
+ro.odm.build.version.release=11
+ro.odm.build.version.release_or_codename=16.1.0
+ro.odm.product.cpu.abilist=armeabi-v7a,armeabi
+ro.odm.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.odm.product.cpu.abilist64=
+ro.vendor.build.id=RQ1A.210205.004
+ro.vendor.build.tags=test-keys
+ro.vendor.build.type=eng
+ro.vendor.build.version.release=11
+ro.vendor.build.version.release_or_codename=16.1.0
+ro.vendor.product.cpu.abilist=armeabi-v7a,armeabi
+ro.vendor.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.vendor.product.cpu.abilist64=
+vendor.usb.acm_cnt=0
+vendor.usb.acm_port0=
+vendor.usb.acm_port1=
+vendor.usb.acm_enable=0
+vendor.usb.controller=musb-hdrc
+ro.vendor.build.security_patch=2099-12-31
+ro.vndk.version=30
+
+=> Linking mtab
+=> Processing /etc/recovery.fstab
+I:Reading /etc/twrp.flags
+I:Reading /etc/recovery.fstab
+I:Processing '/system'
+I:Created '/system_root' folder.
+I:Unhandled flag: 'avb=vbmeta_system'
+I:Unhandled flag: 'first_stage_mount'
+I:Processing '/vendor'
+I:Unhandled flag: 'avb'
+I:Unhandled flag: 'first_stage_mount'
+I:Processing '/data'
+I:Unhandled flag: 'latemount'
+I:Unhandled flag: 'quota'
+I:Unhandled flag: 'reservedsize=128M'
+I:Unhandled flag: 'checkpoint=block'
+I:FBE contents 'aes-256-xts', filenames 'aes-256-cts:v1'
+I:Processing '/misc'
+I:Processing remaining twrp.flags
+I:Processing '/boot'
+I:Processing '/cache'
+I:Created '/cache' folder.
+I:Processing '/dtbo'
+I:Processing '/external_sd'
+I:Created '/external_sd' folder.
+I:Processing '/metadata'
+I:Processing '/nvcfg'
+I:Processing '/nvdata'
+I:Processing '/nvram'
+I:Processing '/persist'
+I:Created '/persist' folder.
+I:Processing '/proinfo'
+I:Processing '/protect_f'
+I:Processing '/protect_s'
+I:Processing '/recovery'
+I:Processing '/seccfg'
+I:Processing '/usb-otg'
+I:Created '/usb-otg' folder.
+I:Processing '/vbmeta'
+I:Processing '/vbmeta_system'
+I:Processing '/vbmeta_vendor'
+I:Done processing fstab files
+I:Trying to prepare system from super partition
+I:Symlinking /dev/block/dm-0 => /dev/block/bootdevice/by-name/system 
+I:Trying to prepare vendor from super partition
+I:Symlinking /dev/block/dm-1 => /dev/block/bootdevice/by-name/vendor 
+I:Setting up '/data' as data/media emulated storage.
+I:File Based Encryption is present
+SELinux: Loaded file_contexts
+Unable to locate gatekeeper password file '/data/system/gatekeeper.pattern.key'
+I:PageManager::LoadFileToBuffer loading filename: '/data/system/users/0.xml' directly
+Unable to locate gatekeeper password file '/data/system/gatekeeper.pattern.key'
+I:User 0 is not decrypted.
+I:unable to open zip archive /system_root/system/apex/com.android.tzdata.apex. Reason: No such file or directory
+I:Skipping non-existent apex file: /system_root/system/apex/com.android.tzdata.apex
+I:unable to open zip archive /system_root/system/apex/com.android.media.swcodec.apex. Reason: No such file or directory
+I:Skipping non-existent apex file: /system_root/system/apex/com.android.media.swcodec.apex
+I:No recovery folder found. Using default folder.
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Settings storage is '/data/media/0'
+Attempting to decrypt FBE for user 0...
+Unable to locate gatekeeper password file '/data/system/gatekeeper.pattern.key'
+SELinux: Loaded file_contexts
+User 0 Decrypted Successfully!
+User 0 Decrypted Successfully
+I:All found users are decrypted.
+Data successfully decrypted
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+Updating partition details...
+I:checking for twrp app
+I:Data backup size is 4073MB, free: 45088MB.
+...done
+/data | /dev/block/mmcblk0p45 | Size: 49223MB Used: 4073MB Free: 45088MB Backup Size: 4073MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Can_Be_Backed_Up Wipe_During_Factory_Reset Wipe_Available_in_GUI IsPresent Can_Be_Encrypted Is_Encrypted Is_Decrypted Has_Data_Media Can_Encrypt_Backup Use_Userdata_Encryption Is_Storage Is_Settings_Storage 
+   Symlink_Path: /data/media/0
+   Symlink_Mount_Point: /sdcard
+   Primary_Block_Device: /dev/block/mmcblk0p45
+   Display_Name: Data
+   Storage_Name: Internal Storage
+   Backup_Path: /data
+   Backup_Name: data
+   Backup_Display_Name: Data
+   Storage_Path: /data/media/0
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+   Mount_Flags: 1030, Mount_Options: noauto_da_alloc,discard,inlinecrypt
+   MTP_Storage_ID: 65537
+
+Successfully decrypted with default password.
+I:Decrypt adopted storage starting
+I:PageManager::LoadFileToBuffer loading filename: '/data/system/storage.xml' directly
+I:No /data/system/storage.xml for adopted storage
+Updating partition details...
+I:checking for twrp app
+I:Data backup size is 4073MB, free: 45088MB.
+...done
+/super | /dev/block/by-name/super | Size: 0MB
+   Flags: Can_Be_Backed_Up IsPresent Can_Flash_Img 
+   Alternate_Block_Device: /dev/block/by-name/super
+   Display_Name: super
+   Backup_Path: /super
+   Backup_Name: super
+   Backup_Display_Name: Super
+   Current_File_System: emmc
+   Backup_Method: dd
+
+I:Unmounting main partitions...
+Updating partition details...
+I:checking for twrp app
+I:Data backup size is 4073MB, free: 45088MB.
+...done
+tw_get_context got selinux context: u:object_r:media_rw_data_file:s0, file: /data/media/0
+I:Got default contexts and file mode for storage files.
+SELinux contexts loaded from /file_contexts
+Full SELinux support is present.
+I:Switching packages (TWRP)
+
+
+Partition Logs:
+/system_root | /dev/block/dm-0 | Size: 2128MB Used: 2122MB Free: 6MB Backup Size: 2122MB
+   Flags: Can_Be_Mounted IsPresent Mount_Read_Only Is_Super 
+   Primary_Block_Device: /dev/block/dm-0
+   Display_Name: System
+   Storage_Name: System
+   Backup_Path: /system_root
+   Backup_Name: system
+   Backup_Display_Name: System
+   Storage_Path: /system_root
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+
+/vendor | /dev/block/dm-1 | Size: 517MB Used: 515MB Free: 1MB Backup Size: 515MB
+   Flags: Can_Be_Mounted IsPresent Mount_Read_Only Is_Super 
+   Primary_Block_Device: /dev/block/dm-1
+   Display_Name: Vendor
+   Storage_Name: Vendor
+   Backup_Path: /vendor
+   Backup_Name: vendor
+   Backup_Display_Name: Vendor
+   Storage_Path: /vendor
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+
+/data | /dev/block/mmcblk0p45 | Size: 49223MB Used: 4073MB Free: 45088MB Backup Size: 4073MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Can_Be_Backed_Up Wipe_During_Factory_Reset Wipe_Available_in_GUI IsPresent Can_Be_Encrypted Is_Encrypted Is_Decrypted Has_Data_Media Can_Encrypt_Backup Use_Userdata_Encryption Is_Storage Is_Settings_Storage 
+   Symlink_Path: /data/media/0
+   Symlink_Mount_Point: /sdcard
+   Primary_Block_Device: /dev/block/mmcblk0p45
+   Display_Name: Data
+   Storage_Name: Internal Storage
+   Backup_Path: /data
+   Backup_Name: data
+   Backup_Display_Name: Data
+   Storage_Path: /data/media/0
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+   Mount_Flags: 1030, Mount_Options: noauto_da_alloc,discard,inlinecrypt
+   MTP_Storage_ID: 65537
+
+/misc | /dev/block/mmcblk0p3 | Size: 0MB
+   Flags: IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p3
+   Display_Name: misc
+   Storage_Name: misc
+   Backup_Path: /misc
+   Backup_Name: misc
+   Backup_Display_Name: misc
+   Storage_Path: /misc
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/boot | /dev/block/mmcblk0p37 | Size: 32MB
+   Flags: Can_Be_Backed_Up IsPresent Can_Flash_Img 
+   Primary_Block_Device: /dev/block/mmcblk0p37
+   Display_Name: Boot
+   Storage_Name: boot
+   Backup_Path: /boot
+   Backup_Name: boot
+   Backup_Display_Name: Boot
+   Storage_Path: /boot
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/cache | /dev/block/mmcblk0p44 | Size: 402MB Used: 5MB Free: 396MB Backup Size: 5MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Can_Be_Backed_Up Wipe_During_Factory_Reset Wipe_Available_in_GUI IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p44
+   Display_Name: Cache
+   Storage_Name: Cache
+   Backup_Path: /cache
+   Backup_Name: cache
+   Backup_Display_Name: Cache
+   Storage_Path: /cache
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+
+/dtbo | /dev/block/mmcblk0p39 | Size: 8MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p39
+   Display_Name: dtbo
+   Storage_Name: dtbo
+   Backup_Path: /dtbo
+   Backup_Name: dtbo
+   Backup_Display_Name: dtbo
+   Storage_Path: /dtbo
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/external_sd |  | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Wipe_Available_in_GUI Removable Is_Storage 
+   Primary_Block_Device: /dev/block/mmcblk1p1
+   Alternate_Block_Device: /dev/block/mmcblk1
+   Display_Name: external_sd
+   Storage_Name: external_sd
+   Backup_Path: /external_sd
+   Backup_Name: external_sd
+   Backup_Display_Name: external_sd
+   Storage_Path: /external_sd
+   Current_File_System: auto
+   Fstab_File_System: auto
+   Backup_Method: files
+   MTP_Storage_ID: 65538
+
+/metadata | /dev/block/mmcblk0p14 | Size: 17MB Used: 0MB Free: 17MB Backup Size: 0MB
+   Flags: Can_Be_Mounted Can_Be_Wiped IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p14
+   Display_Name: metadata
+   Storage_Name: metadata
+   Backup_Path: /metadata
+   Backup_Name: metadata
+   Backup_Display_Name: metadata
+   Storage_Path: /metadata
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+
+/nvcfg | /dev/block/mmcblk0p12 | Size: 32MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p12
+   Display_Name: nvcfg
+   Storage_Name: nvcfg
+   Backup_Path: /nvcfg
+   Backup_Name: nvcfg
+   Backup_Display_Name: nvcfg
+   Storage_Path: /nvcfg
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/nvdata | /dev/block/mmcblk0p13 | Size: 64MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p13
+   Display_Name: nvdata
+   Storage_Name: nvdata
+   Backup_Path: /nvdata
+   Backup_Name: nvdata
+   Backup_Display_Name: nvdata
+   Storage_Path: /nvdata
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/nvram | /dev/block/mmcblk0p30 | Size: 64MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p30
+   Display_Name: nvram
+   Storage_Name: nvram
+   Backup_Path: /nvram
+   Backup_Name: nvram
+   Backup_Display_Name: nvram
+   Storage_Path: /nvram
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/persist | /dev/block/mmcblk0p19 | Size: 42MB Used: 0MB Free: 42MB Backup Size: 0MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p19
+   Display_Name: persist
+   Storage_Name: persist
+   Backup_Path: /persist
+   Backup_Name: persist
+   Backup_Display_Name: persist
+   Storage_Path: /persist
+   Current_File_System: ext4
+   Fstab_File_System: ext4
+   Backup_Method: files
+
+/proinfo | /dev/block/mmcblk0p21 | Size: 3MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p21
+   Display_Name: proinfo
+   Storage_Name: proinfo
+   Backup_Path: /proinfo
+   Backup_Name: proinfo
+   Backup_Display_Name: proinfo
+   Storage_Path: /proinfo
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/protect_f | /dev/block/mmcblk0p16 | Size: 8MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p16
+   Display_Name: protect_f
+   Storage_Name: protect_f
+   Backup_Path: /protect_f
+   Backup_Name: protect_f
+   Backup_Display_Name: protect_f
+   Storage_Path: /protect_f
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/protect_s | /dev/block/mmcblk0p17 | Size: 15MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p17
+   Display_Name: protect_s
+   Storage_Name: protect_s
+   Backup_Path: /protect_s
+   Backup_Name: protect_s
+   Backup_Display_Name: protect_s
+   Storage_Path: /protect_s
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/recovery | /dev/block/mmcblk0p2 | Size: 98MB
+   Flags: IsPresent Can_Flash_Img 
+   Primary_Block_Device: /dev/block/mmcblk0p2
+   Display_Name: Recovery
+   Storage_Name: recovery
+   Backup_Path: /recovery
+   Backup_Name: recovery
+   Backup_Display_Name: Recovery
+   Storage_Path: /recovery
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/seccfg | /dev/block/mmcblk0p18 | Size: 8MB
+   Flags: Can_Be_Backed_Up IsPresent 
+   Primary_Block_Device: /dev/block/mmcblk0p18
+   Display_Name: seccfg
+   Storage_Name: seccfg
+   Backup_Path: /seccfg
+   Backup_Name: seccfg
+   Backup_Display_Name: seccfg
+   Storage_Path: /seccfg
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/usb-otg |  | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Wipe_Available_in_GUI Removable Is_Storage 
+   Primary_Block_Device: /dev/block/sda1
+   Alternate_Block_Device: /dev/block/sda
+   Display_Name: usb-otg
+   Storage_Name: usb-otg
+   Backup_Path: /usb-otg
+   Backup_Name: usb-otg
+   Backup_Display_Name: usb-otg
+   Storage_Path: /usb-otg
+   Current_File_System: auto
+   Fstab_File_System: auto
+   Backup_Method: files
+   MTP_Storage_ID: 65539
+
+/vbmeta | /dev/block/mmcblk0p43 | Size: 12MB
+   Flags: Can_Be_Backed_Up IsPresent Can_Flash_Img 
+   Primary_Block_Device: /dev/block/mmcblk0p43
+   Display_Name: vbmeta
+   Storage_Name: vbmeta
+   Backup_Path: /vbmeta
+   Backup_Name: vbmeta
+   Backup_Display_Name: vbmeta
+   Storage_Path: /vbmeta
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/vbmeta_system | /dev/block/mmcblk0p9 | Size: 8MB
+   Flags: Can_Be_Backed_Up IsPresent Can_Flash_Img 
+   Primary_Block_Device: /dev/block/mmcblk0p9
+   Display_Name: vbmeta_system
+   Storage_Name: vbmeta_system
+   Backup_Path: /vbmeta_system
+   Backup_Name: vbmeta_system
+   Backup_Display_Name: vbmeta_system
+   Storage_Path: /vbmeta_system
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/vbmeta_vendor | /dev/block/mmcblk0p10 | Size: 8MB
+   Flags: Can_Be_Backed_Up IsPresent Can_Flash_Img 
+   Primary_Block_Device: /dev/block/mmcblk0p10
+   Display_Name: vbmeta_vendor
+   Storage_Name: vbmeta_vendor
+   Backup_Path: /vbmeta_vendor
+   Backup_Name: vbmeta_vendor
+   Backup_Display_Name: vbmeta_vendor
+   Storage_Path: /vbmeta_vendor
+   Current_File_System: emmc
+   Fstab_File_System: emmc
+   Backup_Method: dd
+
+/super | /dev/block/by-name/super | Size: 6988MB
+   Flags: Can_Be_Backed_Up IsPresent Can_Flash_Img 
+   Alternate_Block_Device: /dev/block/by-name/super
+   Display_Name: super
+   Backup_Path: /super
+   Backup_Name: super
+   Backup_Display_Name: Super
+   Current_File_System: emmc
+   Backup_Method: dd
+
+I:No custom recovery folder found. Using TWRP as default.
+I:Attempt to load settings from settings file...
+I:InfoManager loading from '/data/media/0/TWRP/.twrps'.
+I:No custom recovery folder found. Using TWRP as default.
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Version number saved to '/cache/recovery/.version'
+I:Unable to mount '/external_sd'
+I:Actual block device: '', current file system: 'auto'
+I:Unable to mount '/usb-otg'
+I:Actual block device: '', current file system: 'auto'
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:Starting MTP
+I:Cannot find file /sys/class/android_usb/android0/idVendor
+I:Cannot find file /sys/class/android_usb/android0/idProduct
+I:[MTP] Starting MTP
+I:sending message to add 65537 '/data/media/0' 'Internal Storage'
+I:Message sent, add storage ID: 65537 '/data/media/0'
+MTP Enabled
+I:Attempt to load settings from settings file...
+I:InfoManager loading from '/data/media/0/TWRP/.twrps'.
+I:No custom recovery folder found. Using TWRP as default.
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Version number saved to '/cache/recovery/.version'
+I:Unable to mount '/external_sd'
+I:Actual block device: '', current file system: 'auto'
+I:Unable to mount '/usb-otg'
+I:Actual block device: '', current file system: 'auto'
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:Starting Adb Backup FIFO
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/en.xml' directly
+parsing languageFile
+parsing languageFile done
+I:Translating partition display names
+I:No custom recovery folder found. Using TWRP as default.
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Unable to read sdk version from build prop
+I:Switching packages (TWRP)
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:[MTP] created new mtpserver object
+E:[MTP] Failed to start usb driver!I:[MTP] mtppipe add storage 65537 '/data/media/0'
+I:TWFunc::Set_Brightness: Setting brightness control to 5
+I:TWFunc::Set_Brightness: Setting brightness control to 0
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:TWFunc::Set_Brightness: Setting brightness control to 5
+I:TWFunc::Set_Brightness: Setting brightness control to 0
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:Set overlay: ''
+I:Set page: 'advanced'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'advanced'
+E:[MTP] request read returned -1, errno: 5I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'settings'
+I:Set page: 'settings_screen'
+I:Set page: 'settings_vibration'
+I:Set page: 'settings_language'
+I:Set page: 'settings_timezone'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'wipe'
+I:Set page: 'advancedwipe'
+I:Set page: 'wipe'
+I:Set page: 'advancedwipe'
+I:checkpartitionlist list ''
+I:Set page: 'checkpartitionlist'
+I:Set page: 'advancedwipe'
+I:checkpartitionlist list 'DALVIK;'
+I:checkpartitionlist part_path 'DALVIK'
+I:Set page: 'checkpartitionlist'
+I:Set page: 'advancedwipe'
+I:checkpartitionlist list '/data;'
+I:checkpartitionlist part_path '/data'
+I:Set page: 'checkpartitionlist'
+I:getpartitiondetails list '/data;'
+I:getpartitiondetails part_path '/data'
+I:Set page: 'partitionoptions'
+I:Set page: 'advancedwipe'
+I:Set page: 'action_page'
+I:operation_start: 'Format'
+I:wipe list 'DALVIK;/cache;'
+I:wipe_path 'DALVIK'
+Wiping Cache & Dalvik...
+Cleaned: /data/dalvik-cache...
+-- Dalvik Cache Directories Wipe Complete!
+I:wipe_path '/cache'
+Formatting Cache using mke2fs...
+I:mke2fs command: mke2fs -t ext4 -b 4096 /dev/block/mmcblk0p44 110592
+mke2fs 1.45.4 (23-Sep-2019)
+Discarding device blocks:   4096/110592             done                            
+Creating filesystem with 110592 4k blocks and 110592 inodes
+Filesystem UUID: aa29035a-9ab2-4d47-9949-15df2fb6c957
+Superblock backups stored on blocks: 
+	32768, 98304
+
+Allocating group tables: 0/4   done                            
+Writing inode tables: 0/4   done                            
+Creating journal (4096 blocks): done
+Writing superblocks and filesystem accounting information: 0/4   done
+
+I:mke2fs -t ext4 -b 4096 /dev/block/mmcblk0p44 110592 process ended with RC=0
+I:e2fsdroid command: e2fsdroid -e -S /file_contexts -a /cache /dev/block/mmcblk0p44
+SELinux: Loaded file_contexts
+Created filesystem with 11/110592 inodes and 7573/110592 blocks
+I:e2fsdroid -e -S /file_contexts -a /cache /dev/block/mmcblk0p44 process ended with RC=0
+Done.
+I:Recreating /cache/recovery/ folder.
+I:Version number saved to '/cache/recovery/.version'
+Updating partition details...
+I:checking for twrp app
+I:Data backup size is 3372MB, free: 45789MB.
+...done
+I:Set page: 'action_complete'
+I:operation_end - status=0
+I:Set page: 'clear_vars'
+I:Set page: 'advancedwipe'
+I:Set page: 'wipe'
+I:Set page: 'advancedwipe'
+I:Set page: 'wipe'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'wipe'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'wipe'
+I:Set page: 'formatdata'
+I:Set page: 'wipe'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'backup'
+I:Set page: 'backup_options'
+I:Set page: 'backup'
+I:Set overlay: 'select_storage'
+I:Set overlay: ''
+I:Set page: 'clear_vars'
+I:Set page: 'backup'
+I:Set page: 'backup_options'
+I:Set page: 'backup'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'mount'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'settings'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'advanced'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Set page: 'advanced'
+I:Set page: 'changeTwrpFolder'
+I:Set page: 'advanced'
+I:Loading package: TWRP (/data/media/0/TWRP/theme/ui.zip)
+I:Loading zip theme
+I:Failed to load package '/data/media/0/TWRP/theme/ui.zip'.
+I:Attempting to reload stock theme...
+I:Loading package: TWRP (/twres/ui.xml)
+I:Load XML directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/zh_TW.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/zh_CN.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/uk.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/tr.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/sv.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/sl.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/sk.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/ru.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/pt_PT.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/pt_BR.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/pl.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/nl.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/ja.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/it.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/id.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/hu.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/fr.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/es.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/en.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/el.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/de.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/cz.xml' directly
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/en.xml' directly
+parsing languageFile
+parsing languageFile done
+I:PageManager::LoadFileToBuffer loading filename: '/twres/ui.xml' directly
+I:Checking resolution...
+I:Scaling theme width 0.666667x and height 0.833333x, offsets x: 0 y: 0 w: 0 h: 0
+I:Loading resources...
+I:Failed to load image from indeterminate013, error -1
+I:Loading variables...
+I:Loading mouse cursor...
+I:Loading pages...
+I:Including file: /twres/portrait.xml...
+I:PageManager::LoadFileToBuffer loading filename: '/twres/portrait.xml' directly
+I:Loading resources...
+I:Loading variables...
+I:Loading mouse cursor...
+I:Loading pages...
+I:Loading page main
+I:Loading page main2
+I:Loading page install
+I:Loading page flash_confirm
+I:Loading page flash_zip
+I:Loading page flash_done
+I:Loading page flash_sleep_and_reboot
+I:Loading page flashimage_confirm
+I:Loading page clear_vars
+I:Loading page reboot_system_routine
+I:Loading page confirm_action
+I:Loading page action_page
+I:Loading page singleaction_page
+I:Loading page action_complete
+I:Loading page filecheck
+I:Loading page rebootcheck
+I:Loading page wipe
+I:Loading page advancedwipe
+I:Loading page formatdata
+I:Loading page formatdata_confirm
+I:Loading page checkpartitionlist
+I:Loading page partitionoptions
+I:Loading page refreshfilesystem
+I:Loading page selectfilesystem
+I:Loading page backup
+I:Loading page multiuser_warning
+I:Loading page backup_options
+I:Loading page backupname1
+I:Loading page backupname2
+I:Loading page backupencryption
+I:Loading page backupencryption2
+I:Loading page checkbackuppassword
+I:Loading page backup_run
+I:Loading page restore
+I:Unable to open '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Loading page restore_force
+I:Unable to open '/data/media/0/TWRP/BACKUPS'
+I:Loading page restore_read
+I:Loading page restore_decrypt
+I:Loading page try_restore_decrypt
+I:Loading page restore_select
+I:Loading page renamebackup
+I:Loading page restore_run
+I:Loading page mount
+I:Loading page usb_mount
+I:Loading page usb_umount
+I:Loading page system_readonly_check
+I:Loading page fastbootreboot
+I:Loading page reboot
+I:Loading page installapp
+I:Loading page system_readonly
+I:Loading page settings
+I:Loading page settings_timezone
+I:Loading page settings_screen
+I:Loading page settings_vibration
+I:Loading page settings_language
+I:Loading page copylog
+I:Loading page advanced
+I:Loading page partsdcardsel
+I:Loading page partsdcardcheck
+I:Loading page partsdcard
+I:Loading page htcdumlock
+I:Loading page repackselect
+I:Loading page repackconfirm
+I:Loading page lock
+I:Loading page filemanagerlist
+I:Loading page filemanageroptions
+I:Loading page choosedestinationfolder
+I:Loading page filemanagerrenamefile
+I:Loading page filemanagerrenamefolder
+I:Loading page filemanagerchmod
+I:Loading page filemanagerconfirm
+I:Loading page filemanageraction
+I:Loading page decrypt
+I:Loading page decrypt_pattern
+I:Loading page decrypt_pin
+I:Loading page trydecrypt
+I:Loading page canceldecrypt
+I:Loading page terminalcommand
+I:Loading page fastboot
+I:Loading page sideload
+I:Loading page fixcontexts
+I:Loading page slideout
+I:Loading page select_storage
+I:Loading page select_language
+I:Loading page decrypt_users
+I:Loading page changeTwrpFolder
+I:Loading page restore_keymaster
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:Switching packages (TWRP)
+I:Loading language 'en'
+I:PageManager::LoadFileToBuffer loading filename: '/twres/languages/en.xml' directly
+parsing languageFile
+parsing languageFile done
+I:Translating partition display names
+I:No custom recovery folder found. Using TWRP as default.
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/SWYHEY99CQTS95N7'
+I:Set page: 'advanced'
+I:Set page: 'partsdcardsel'
+I:Set page: 'advanced'
+I:Set page: 'partsdcardsel'
+I:Set page: 'advanced'
+I:Set page: 'fixcontexts'
+I:Set page: 'advanced'
+I:Set page: 'fixcontexts'
+I:Set page: 'advanced'
+I:Set page: 'main'
+I:Set page: 'clear_vars'
+I:Set page: 'main2'
+I:TWFunc::Set_Brightness: Setting brightness control to 0
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+E:[MTP] request read returned -1, errno: 5I:TWFunc::Set_Brightness: Setting brightness control to 0
+I:TWFunc::Set_Brightness: Setting brightness control to 1200
+I:TWFunc::Set_Brightness: Setting brightness control to 5
+I:TWFunc::Set_Brightness: Setting brightness control to 0
+E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5I:TWFunc::Set_Brightness: Setting brightness control to 1200
+E:[MTP] request read returned -1, errno: 5I:TWFunc::Set_Brightness: Setting brightness control to 5
+I:TWFunc::Set_Brightness: Setting brightness control to 0
+E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] request read returned -1, errno: 5E:[MTP] Mtp send event failed: Device or resource busy
+E:[MTP] Mtp send event failed: Device or resource busy

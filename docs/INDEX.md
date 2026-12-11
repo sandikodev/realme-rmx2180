@@ -1,0 +1,44 @@
+# RMX2180 / RMX2185 Unified (MT6765) — Repo Index
+
+Indeks terpadu untuk seluruh dokumentasi, modul Magisk, skrip, hash referensi, dan log bukti kerja pada **Realme C15 `RMX2180` (`RMX2180_11_C.13`)**.
+
+## Panduan Utama (`docs/guides/`)
+- `docs/WORKFLOW.md` — **Runbook lengkap**: peta repo, semua alur kerja terverifikasi (BROM, repack, flash, modul, reproduksi factory reset, backup komunitas) + tabel troubleshooting. Mulai dari sini untuk pekerjaan baru.
+- `docs/guides/01-brom-backup-and-recovery.md` — Alur BROM `mtkclient`, perilaku `fastboot_unlock_verify fail`, trik tombol recovery 2-tahap, struktur `para.bin`, dan troubleshooting.
+- `docs/guides/02-permanent-twrp-and-root-tradeoffs.md` — Analisis `vendor_flash_recovery.rc`, modul `keep_twrp`, alasan Magisk (*systemless*), serta tradeoff Root vs Unroot vs Custom ROM.
+- `docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md` — Peta 13 partisi logis `super`, inventaris paket debloat aman `RMX2180_11_C.13`, dan roadmap Custom ROM `RMX2185` unified.
+- `docs/guides/BACKUP_INVENTORY_AND_RESTORE.md` — Inventaris backup terverifikasi (`sdcard` SHA256 341/341 OK, `brom` SHA256 48/48 OK) & panduan restore.
+- `docs/guides/SOURCES.md` — Referensi sumber firmware, tool, dan repo komunitas.
+- `docs/guides/TWRP_PORTING_CHECKLIST_RMX2185_TO_RMX2180.md` — Checklist porting TWRP dari basis `RMX2185` ke `RMX2180`.
+
+## Modul Magisk (`magisk/modules/`)
+- `magisk/*.zip` — Paket modul terverifikasi (`debloat_rmx2180-20261211.zip`, `adblock_rmx2180-20261211.zip`, `keep_twrp-20261211.zip` + `.sha256` per file, rekap di `magisk/ZIPS.sha256`).
+- `magisk/modules/keep_twrp/` — Overlay `/vendor/bin/install-recovery.sh` dengan `exit 0` agar TWRP tidak tertimpa saat boot Stock ROM.
+- `magisk/modules/debloat_rmx2180/` — Template *systemless debloat* berbasis `mount -o bind` di `post-fs-data.sh` untuk `/my_preload`, `/my_stock`, dan `/my_heytap`.
+- `magisk/modules/adblock_rmx2180/` — Pemblokiran iklan/telemetri systemless (hosts blocklist + firewall per-UID launcher/PhoneManager).
+
+## Skrip Utilitas (`scripts/`)
+- `scripts/extract_c13_boot_vbmeta.sh` — Ekstraksi offline aman `boot.img` & `vbmeta.img` dari OFP `RMX2180_11_C.13`.
+- `scripts/repack_twrp_magiskboot.sh` — Repack TWRP RMX2180 dari image orig RMX2185 UI2 via magiskboot (output bertimestamp, terverifikasi kernel/dtb/dtbo byte-identical).
+- `scripts/verify_twrp_backup.py` — Verifikasi integritas SHA256 seluruh file `.sha2` pada backup TWRP.
+- `scripts/install_keep_twrp_from_twrp.ps1` — Push/install modul `keep_twrp` via ADB saat berada di mode TWRP.
+- `scripts/backup_brom.ps1` — Skrip backup partisi BROM yang digunakan di Windows.
+
+## Hash & Image Referensi (`docs/hashes/`, `firmware/`, `twrp/`, `magisk/`)
+- `docs/hashes/C13_IMAGE_SHA256SUMS.txt` — Hash resmi image stock `RMX2180_11_C.13` (`boot`, `recovery`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`).
+- `docs/hashes/TWRP_IMAGE_SHA256SUMS.txt` — Hash image TWRP referensi `RMX2185`.
+- `firmware/extracted/c13/images/` — Hasil ekstraksi resmi `RMX2180_11_C.13`.
+- `magisk/*.img` — Symlink ke `boot.img`, `recovery.img`, dan `vbmeta.img` stock C.13 (jangan pernah gunakan image A.85).
+- `twrp/images/` — Image TWRP `RMX2185` (`UI2` yang teruji; `nocrypt` hanya dirujuk hash-nya di `docs/hashes/`, file-nya tidak tersedia di repo).
+- `twrp/release-20261211-1005/` — **Rilis TWRP RMX2180 terverifikasi** (img + zip + SHA256SUMS + README_RELEASE + script repack); penamaan timestamp build. Riwayat build lain di `twrp/out/` (gitignored).
+- `logs/twrp-verify-2026-12-11/` — Laporan verifikasi, analisis pipeline, dan bukti uji build rilis di atas.
+
+## Log & Arsip Historis (`logs/`, `docs/archive/`)
+- `logs/SESSION_LOG_ses_daa80be83.md` — Log penuh tanpa skip sesi OpenCode `ses_daa80be83ffeA16mGItOZWnWyP` (560 messages / 813 parts).
+- `logs/brom_backup.log` — Log lengkap proses dump BROM dari Windows.
+- `docs/archive/` — Dokumen historis fase pra-unlock (`README_PRE_UNLOCK.md`, `PLAN_PRE_UNLOCK.md`, `NEXT_SAFE_STEPS_PRE_UNLOCK.md`, `PLAYBOOK_README.md`).
+
+## Aturan Keamanan
+- Jangan melakukan aksi destruktif di device tanpa konfirmasi eksplisit.
+- Selalu simpan minimal 2 salinan backup BROM (`nvram`, `nvdata`, `proinfo`, `protect1`, `protect2`, `persist`, `seccfg`, dll.).
+- Jangan pernah me-relock bootloader selama `boot`/`recovery`/`vbmeta` masih termodifikasi, dan jangan sentuh `preloader`.

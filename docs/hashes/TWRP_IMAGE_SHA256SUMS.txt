@@ -1,0 +1,4 @@
+# Unofficial RMX2185 TWRP reference images (NOT RMX2180-verified). Downloaded for analysis/porting reference only. DO NOT FLASH without backup+unlock confirmation.
+# Source: https://sourceforge.net/projects/rmx2180/files/Recovery/
+f3410308a1dcee8f96c8b279060abb6d73ee18e86b94194b78f57a4ea396a6bd  twrp/images/TWRP-3.6.0_11-RMX2185-UI2-20220104.img
+cae56e6ce4ad649d451693c997e3f9c25a0dd404d24d3ab413c25890dbfa3da1  twrp/images/TWRP-3.6.0_11-RMX2185-nocrypt-20220104.img

@@ -1,0 +1,26 @@
+# Binary firmware, images, and backups (too large or sensitive for Git)
+firmware/
+backup/
+twrp/images/*.img
+twrp/out/
+magisk/*.img
+*.img
+*.bin
+*.ofp
+*.zip
+*.ab
+tools/magisk/*.apk
+logs/twrp-verify-*/device-test/
+
+# Large raw logs (keep SESSION_LOG if desired, ignore raw BROM dump log)
+logs/brom_backup.log
+
+# Third-party nested git repos & Python caches
+tools/mtkclient/
+tools/oppo_decrypt/
+twrp/device-tree/RMX2185-base/
+**/__pycache__/
+*.pyc
+
+# Agent/IDE metadata
+.agent-bridge/
