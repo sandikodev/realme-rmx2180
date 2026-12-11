@@ -114,3 +114,10 @@ Jangan ikuti instruksi fastboot generik berisi `fastboot -w` / `erase userdata`.
   dan image dasar yang dipakai ulang di sini.
 - MagiskBoot oleh topjohnwu — tool unpack/repack.
 - Tidak ada afiliasi dengan realme/OPPO.
+
+## Backup TWRP donor (folder `backup-twrp-20261211/`)
+
+Snapshot lengkap keadaan terverifikasi ini (8,4GB, semua checksum
+terverifikasi 17/17) tersedia di folder tersebut dengan panduan restore
+selektifnya di `README_BACKUP.md` — termasuk peringatan partisi identitas
+device yang tidak boleh dipindah ke device lain.

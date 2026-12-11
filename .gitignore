@@ -26,3 +26,6 @@ twrp/device-tree/RMX2185-base/
 .agent-bridge/
 
 tools/avb/
+
+# TWRP backup payloads (distribution via release assets, not git)
+twrp/release-*/backup-twrp-*/

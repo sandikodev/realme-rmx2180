@@ -538,3 +538,34 @@ pada fase backup.
   menyelesaikan path adb dengan fallback ke SDK.
 - Folder scratch Windows sesi ini dibersihkan setelah bukti dipindah;
   `/tmp/opencode` scratch inspeksi dihapus.
+
+## Backup donor komunitas + BROM (2026-12-11, lanjutan)
+
+Backup TWRP kondisi sekarang dibuat dari TWRP (GUI, 324 detik, status 0):
+folder `2026-12-11--06-06-02` berisi super utuh (6,8GB), data bersih
+pasca-reset (1,4GB terkompresi, inkl. modul Magisk terpasang), boot/dtbo/
+vbmeta*, persist sebagai tar /persist yang benar (2,6KB — bukti perbaikan
+mountpoint), seccfg, nv*, protect*, proinfo, cache. Transfer ke PC sempat
+putus 2x di tengah super (timeout layar TWRP/USB suspend) — diselesaikan
+dengan memecah super menjadi chunk 512MB di device lalu merakit ulang;
+SHA256 hasil rakitan cocok persis dengan .sha2 dari TWRP, dan verifikasi
+penuh `verify_twrp_backup.py` = 17 OK / 0 FAIL. Paketnya di
+`twrp/release-20261211-1005/backup-twrp-20261211/` + README_BACKUP.md
+(panduan restore selektif, partisi identitas tidak untuk dipindah device).
+Penyegaran backup BROM menyusul pada fase yang sama (butuh device off).
+
+## Backup BROM segar terverifikasi (2026-12-11 malam)
+
+Dump manual via mtkclient (urutan benar: script menunggu dulu, lalu kabel
+dicolok sambil tahan Vol Up+Vol Down) berhasil penuh setelah dua kegagalan
+handshake (folder output belum ada; sesi DA menggantung pasca-crash host).
+Hasil di `C:\Users\VIVOBOOK PRO\Backup-RMX2180-20261211\brom\partitions\`:
+48 file, 0 zero-byte, total 1.951MiB. Verifikasi silang vs Dec9:
+33 partisi identik; yang berubah dapat dijelaskan (boot=Magisk patched,
+vbmeta top=flag unlock, seccfg=state unlock, recovery=TWRP final
+`91a4dd77…`, md_udc=metadata segar pasca Format Data, persist/nvdata/
+protect/expdb/frp=state hidup; vbmeta_system tidak berubah dan hash-nya
+cocok dengan pembacaan dd dari TWRP sesi sebelumnya).
+SHA256SUMS.txt disalin ke `backup/brom-20261211/` (gitignored);
+dump mentahnya tetap kanonis di folder Windows di atas, pola yang sama
+dengan backup 9 Desember.
