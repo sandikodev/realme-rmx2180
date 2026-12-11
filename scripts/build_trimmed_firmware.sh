@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
 # Build a permanently trimmed C.13 super image (no Magisk suppression):
 # unpack the device super backup, delete the debloat target dirs inside
-# each logical partition, regenerate dm-verity hashtrees for system and
-# product, re-sign the vbmeta chain with the AVB testkey, and repack
-# super with byte-identical geometry.
+# each logical partition, regenerate dm-verity hashtrees for system,
+# product and vendor, re-sign the vbmeta chain with the AVB testkey,
+# and repack super with byte-identical geometry.
+#
+# Vendor change (native TWRP persistence, no Magisk needed):
+# /vendor/bin/install-recovery.sh is replaced with a no-op (exit 0) —
+# the same payload the keep_twrp Magisk module overlays. Stock ROM's
+# vendor_flash_recovery service runs it every boot and would otherwise
+# overwrite a custom recovery partition back to stock; with the script
+# neutered inside the verity-protected vendor image itself, a flashed
+# TWRP persists across boots natively. vbmeta_vendor is therefore
+# re-signed with the testkey and chained to the testkey in top vbmeta.
 #
 # Inputs (all inside this repo):
 #   twrp/release-202612 absolute path to the TWRP backup super.emmc.win -
@@ -13,11 +22,13 @@
 #   firmware/extracted/c13/images/{vbmeta.img,dtbo.img}  (stock, for descriptors)
 #   magisk/modules/debloat_rmx2180/post-fs-data.sh       (trim list source)
 #
-# Run as root (debugfs offline edits; no loop mounts needed):
-#   sudo bash scripts/build_trimmed_firmware.sh
+# Run as a regular user - NO root needed (debugfs offline edits, no
+# loop mounts; root-owned outputs caused permission friction for every
+# follow-up step, so least-privilege is now the design):
+#   bash scripts/build_trimmed_firmware.sh
 # Output: firmware/release-trim-<stamp>/
-#   (super.img, vbmeta.img, vbmeta_system.img, stock boot.img,
-#    SHA256SUMS.txt, README.txt, lpdump before/after)
+#   (super.img, vbmeta.img, vbmeta_system.img, vbmeta_vendor.img,
+#    stock boot.img, SHA256SUMS.txt, README.txt, lpdump before/after)
 # dtbo is deliberately NOT touched: its stock AVB hash descriptor is
 # copied verbatim into the new top vbmeta (see verification notes below).
 set -euo pipefail
@@ -38,7 +49,9 @@ STAMP="$(date +%Y%m%d-%H%M)"
 OUTDIR="$ROOT/firmware/release-trim-$STAMP"
 export PATH="$LP:$PATH"
 
-[ "$(id -u)" = "0" ] || { echo "FATAL: run as root (sudo bash $0)" >&2; exit 1; }
+if [ "$(id -u)" = "0" ]; then
+  echo "WARNING: running as root — outputs will be root-owned and block later user-level steps. Re-run as your regular user instead." >&2
+fi
 echo "== verify source super =="
 actual="$(sha256sum "$SRC_SUPER" | awk '{print $1}')"
 [ "$actual" = "$EXPECT_SUPER_SHA256" ] || { echo "FATAL: SRC_SUPER sha256 mismatch: $actual" >&2; exit 1; }
@@ -73,8 +86,8 @@ echo "== unpack logical partitions =="
 lpunpack "$WORK/super_stock.img" "$WORK/unpacked" >/dev/null
 ls -lh "$WORK/unpacked" | head -n 20
 
-echo "== erase old AVB footers (system/product) =="
-for p in system product; do
+echo "== erase old AVB footers (system/product/vendor) =="
+for p in system product vendor; do
   $AVB erase_footer --image "$WORK/unpacked/$p.img"
 done
 
@@ -259,7 +272,59 @@ $AVB add_hashtree_footer \
   --prop "com.android.build.product.os_version:11" \
   --prop "com.android.build.product.security_patch:2022-07-05"
 
-echo "== extract stock public key blob (for vendor/boot chains) =="
+echo "== neuter vendor install-recovery.sh (native TWRP persistence) =="
+printf '#!/system/bin/sh\nexit 0\n' > "$WORK/install-recovery.sh"
+chmod 0755 "$WORK/install-recovery.sh"
+debugfs -w -R "rm /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" >/dev/null 2>&1
+debugfs -w -R "write $WORK/install-recovery.sh /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" >/dev/null 2>&1
+debugfs -w -R "sif /bin/install-recovery.sh mode 0100755" "$WORK/unpacked/vendor.img" >/dev/null 2>&1
+debugfs -R "cat /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" 2>/dev/null | grep -qx "exit 0" \
+  || { echo "FATAL: vendor install-recovery.sh neuter failed" >&2; exit 1; }
+debugfs -R "stat /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" 2>/dev/null | grep -q "Mode:  0755" \
+  || { echo "FATAL: vendor install-recovery.sh mode is not 0755" >&2; exit 1; }
+e2fsck -f -y "$WORK/unpacked/vendor.img" >/dev/null 2>&1 || true
+echo "vendor install-recovery.sh neutered (exit 0, mode 0755)"
+
+echo "== vendor salt/props from stock vbmeta_vendor =="
+python3 - "$ROOT" "$STOCK_VBMETA_VENDOR" "$WORK/vendor-env.sh" <<'PYEOF'
+import sys, shlex
+root, stock_path, out_path = sys.argv[1:4]
+sys.path.insert(0, root + "/tools/avb")
+import avbtool
+avb = avbtool.Avb()
+_, hdr, descs, _ = avb._parse_image(avbtool.ImageHandler(stock_path, read_only=True))
+hts = [d for d in descs if isinstance(d, avbtool.AvbHashtreeDescriptor) and d.partition_name == "vendor"]
+assert len(hts) == 1, f"expected 1 vendor hashtree descriptor, got {len(hts)}"
+props = [f"{p.key}:{p.value.decode('utf-8')}" for p in descs if isinstance(p, avbtool.AvbPropertyDescriptor)]
+assert props, "no vendor props in stock vbmeta_vendor"
+with open(out_path, "w") as f:
+    f.write(f"SALT_VENDOR={shlex.quote(hts[0].salt.hex())}\n")
+    f.write("VENDOR_PROPS=(" + " ".join(shlex.quote(p) for p in props) + ")\n")
+print(f"vendor salt {hts[0].salt.hex()} props={props}")
+PYEOF
+# shellcheck disable=SC1090
+source "$WORK/vendor-env.sh"
+
+echo "== add hashtree footer (vendor, stock salt/props, testkey) =="
+VENDOR_PROP_ARGS=()
+for p in "${VENDOR_PROPS[@]}"; do VENDOR_PROP_ARGS+=(--prop "$p"); done
+$AVB add_hashtree_footer \
+  --image "$WORK/unpacked/vendor.img" \
+  --partition_name vendor \
+  --partition_size "$SIZE_vendor" \
+  --salt "$SALT_VENDOR" \
+  --algorithm SHA256_RSA2048 --key "$TESTKEY" \
+  --hash_algorithm sha256 --rollback_index 0 \
+  --do_not_generate_fec \
+  "${VENDOR_PROP_ARGS[@]}"
+
+echo "== build vbmeta_vendor (testkey) =="
+$AVB make_vbmeta_image \
+  --output "$WORK/vbmeta_vendor.img" \
+  --key "$TESTKEY" --algorithm SHA256_RSA2048 --rollback_index 0 \
+  --include_descriptors_from_image "$WORK/unpacked/vendor.img"
+
+echo "== extract stock public key blob (for boot chain; vendor chain now testkey) =="
 python3 - "$STOCK_VBMETA_VENDOR" "$WORK/stock_pubkey.bin" <<'PYEOF'
 import struct, sys
 data = open(sys.argv[1], "rb").read()
@@ -279,7 +344,7 @@ $AVB make_vbmeta_image \
   --include_descriptors_from_image "$WORK/unpacked/system.img" \
   --include_descriptors_from_image "$WORK/unpacked/product.img"
 
-echo "== build top vbmeta (testkey; vendor/boot chains keep stock key) =="
+echo "== build top vbmeta (testkey; system+vendor chains testkey, boot chain stock) =="
 # The stock dtbo hash descriptor is copied VERBATIM from the stock top
 # vbmeta and the dtbo partition itself is not flashed at all. Rationale
 # (verified 2026-12-11): the stock dtbo digest (salt c78db6a7...,
@@ -333,7 +398,7 @@ assert props, "no stock props found"
 
 chains = [
     f"vbmeta_system:2:{testkey_pub_path}",
-    f"vbmeta_vendor:4:{stock_pub_path}",
+    f"vbmeta_vendor:4:{testkey_pub_path}",
     f"boot:3:{stock_pub_path}",
 ]
 blob = avb._generate_vbmeta_blob(
@@ -349,7 +414,7 @@ blob = avb._generate_vbmeta_blob(
     required_libavb_version_minor=hdr.required_libavb_version_minor)
 open(out_path, "wb").write(blob)
 print(f"top vbmeta written: {len(blob)} bytes, dtbo descriptor copied verbatim, "
-      f"props={len(props)}, chains loc2=testkey loc4/loc3=stock")
+      f"props={len(props)}, chains loc2=testkey loc4=testkey loc3=stock")
 PYEOF
 
 echo "== repack super (geometry identical to stock) =="
@@ -379,7 +444,6 @@ a, b = sizes(sys.argv[1]), sizes(sys.argv[2])
 assert a == b, f"GEOMETRY MISMATCH: { {k: (a.get(k), b.get(k)) for k in set(a)|set(b) if a.get(k) != b.get(k)} }"
 print("geometry identical:", a)
 PYEOF
-cp "$STOCK_VBMETA_VENDOR" "$WORK/vbmeta_vendor.img"
 cp "$STOCK_BOOT" "$WORK/boot.img"
 
 echo "== verify chained images in staging dir =="
@@ -397,7 +461,7 @@ cp "$WORK/vbmeta_system.img" "$WORK/verify/vbmeta_system.img"
 cp "$WORK/vbmeta_vendor.img" "$WORK/verify/vbmeta_vendor.img"
 cp "$WORK/boot.img" "$WORK/verify/boot.img"
 $AVB verify_image --image "$WORK/verify/vbmeta_system.img" --key "$TESTKEY"
-$AVB verify_image --image "$WORK/verify/vbmeta_vendor.img"
+$AVB verify_image --image "$WORK/verify/vbmeta_vendor.img" --key "$TESTKEY"
 $AVB verify_image --image "$WORK/verify/boot.img"
 
 echo "== verify top vbmeta structure (signature + descriptors vs stock/testkey) =="
@@ -437,7 +501,7 @@ chains = {c.partition_name: c for c in descs if isinstance(c, AvbChainPartitionD
 testkey_pub = open(testkey_pub_path, "rb").read()
 stock_pub = open(stock_pub_path, "rb").read()
 assert chains["vbmeta_system"].rollback_index_location == 2 and chains["vbmeta_system"].public_key == testkey_pub
-assert chains["vbmeta_vendor"].rollback_index_location == 4 and chains["vbmeta_vendor"].public_key == stock_pub
+assert chains["vbmeta_vendor"].rollback_index_location == 4 and chains["vbmeta_vendor"].public_key == testkey_pub
 assert chains["boot"].rollback_index_location == 3 and chains["boot"].public_key == stock_pub
 
 def dtbo_of(ds):
@@ -449,10 +513,10 @@ def props_of(ds):
     return sorted((p.key, p.value) for p in ds if isinstance(p, AvbPropertyDescriptor))
 assert props_of(stock_descs) == props_of(descs), "top vbmeta props differ from stock"
 print("top vbmeta OK: signature valid (testkey), chains vbmeta_system=2/testkey "
-      "vbmeta_vendor=4/stock boot=3/stock, dtbo descriptor verbatim stock, props identical to stock")
+      "vbmeta_vendor=4/testkey boot=3/stock, dtbo descriptor verbatim stock, props identical to stock")
 PYEOF
 
-for p in system product my_preload my_stock my_heytap my_region my_product; do
+for p in system product vendor my_preload my_stock my_heytap my_region my_product; do
   e2fsck -fn "$WORK/unpacked/$p.img" >/dev/null || { echo "FATAL: e2fsck failed on $p" >&2; exit 1; }
 done
 echo "fsck clean on trimmed partitions"
@@ -460,7 +524,7 @@ echo "fsck clean on trimmed partitions"
 echo "== package outputs =="
 mkdir -p "$OUTDIR"
 cp "$WORK/super.img" "$OUTDIR/super.img"
-cp "$WORK/vbmeta_system.img" "$WORK/vbmeta.img" "$OUTDIR/"
+cp "$WORK/vbmeta_system.img" "$WORK/vbmeta_vendor.img" "$WORK/vbmeta.img" "$OUTDIR/"
 cp "$WORK/boot.img" "$OUTDIR/boot.img"
 cp "$WORK/lpdump_stock.txt" "$WORK/lpdump_trimmed.txt" "$OUTDIR/"
 cat > "$OUTDIR/README.txt" <<'EOF'
@@ -472,9 +536,11 @@ Contents:
   super.img         trimmed super (same geometry as stock; sparse)
   vbmeta_system.img re-signed with AVB testkey (system+product hashtrees
                     regenerated, no FEC)
+  vbmeta_vendor.img re-signed with AVB testkey (vendor hashtree
+                    regenerated, no FEC)
   vbmeta.img        top vbmeta re-signed with testkey; chains:
                     vbmeta_system -> testkey (loc 2),
-                    vbmeta_vendor -> stock key (loc 4),
+                    vbmeta_vendor -> testkey (loc 4),
                     boot          -> stock key (loc 3);
                     dtbo hash descriptor copied verbatim from stock
   boot.img          stock C.13 boot (footer signed with stock key, so the
@@ -485,6 +551,14 @@ The WhatsApp OOBE stub (/my_preload/del-app/whatsapp/whatsapp.apk) is
 preserved - module policy is to never touch WhatsApp; all other
 del-app preload staging is removed.
 
+Custom recovery persistence (native, no Magisk needed):
+/vendor/bin/install-recovery.sh inside this super is replaced with a
+no-op (exit 0), so the stock vendor_flash_recovery service no longer
+overwrites the recovery partition on boot. Flash your TWRP image to
+recovery once (fastboot flash recovery <twrp>.img, or via TWRP
+installer) and it persists across system boots - no keep_twrp module
+or root required. This is why vbmeta_vendor is re-signed here.
+
 dtbo is NOT included and must NOT be modified: the stock dtbo AVB
 descriptor is stale w.r.t. the MTK-signed dtbo blob (verified: its
 digest matches neither the OFP dtbo nor a device BROM dump), stock
@@ -494,6 +568,7 @@ Flashing (bootloader unlocked, backups verified first):
   fastboot reboot fastboot        (into fastbootd)
   fastboot flash super super.img
   fastboot flash vbmeta_system vbmeta_system.img
+  fastboot flash vbmeta_vendor vbmeta_vendor.img
   fastboot flash boot boot.img
   fastboot flash vbmeta vbmeta.img
   fastboot reboot
@@ -501,14 +576,16 @@ Do NOT add --disable-verity/--disable-verification: verity is enforced
 against the regenerated hashtrees. Do not wipe userdata for the trim
 itself (removed packages disappear from PackageManager on boot).
 
-Rollback: reflash stock super+vbmeta_system+vbmeta (+boot) from
-firmware/extracted/c13/images/, or restore the BROM/TWRP backups.
+Rollback: reflash stock super+vbmeta_system+vbmeta_vendor+vbmeta
+(+boot) from firmware/extracted/c13/images/, or restore the
+BROM/TWRP backups. (Flashing stock super alone is NOT a rollback:
+its vendor hashtree would not match the testkey vbmeta_vendor.)
 
 Warnings: stock OTA will not apply over trimmed partitions; Play
 Integrity will not pass (unlocked bootloader + testkey vbmeta) - same
 as the Magisk setup. Full research: docs/guides/TRIMMED_FIRMWARE_RESEARCH.md
 EOF
-( cd "$OUTDIR" && sha256sum super.img vbmeta_system.img vbmeta.img boot.img > SHA256SUMS.txt )
+( cd "$OUTDIR" && sha256sum super.img vbmeta_system.img vbmeta_vendor.img vbmeta.img boot.img > SHA256SUMS.txt )
 [ -n "${SUDO_USER:-}" ] && chown -R "$SUDO_USER" "$OUTDIR" || true
 echo "done. Output: $OUTDIR"
 ls -lh "$OUTDIR"

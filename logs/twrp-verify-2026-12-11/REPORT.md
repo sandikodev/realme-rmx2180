@@ -723,3 +723,27 @@ Detail penuh: `logs/flash-trim-20261212/AUDIT.md`.
   tetap) dan rilis 0050 dihapus (tersupersede). Device berjalan
   tetap memakai super 0050 yang setara fungsional pasca-uninstall;
   flash ulang 0327 hanya untuk staging permanen yang absen.
+
+## Build trim rootless (user dev) + vendor native TWRP (2026-12-12)
+
+- Blindspot proses diperbaiki atas arahan pemilik: script build
+  trim tidak lagi mewajibkan root (kewajiban itu warisan era
+  loop-mount; semua langkah kini debugfs/userspace). Build ulang
+  penuh sebagai user `dev` exit 0, output dev-owned; verifikasi
+  unpack-ulang juga mulus sebagai dev (mkdir/file errors akibat
+  kepemilikan root hilang). Sudo sejak itu hanya untuk membersihkan
+  artefak root-owned warisan transisi.
+- Trim v3 (`release-trim-20261212-0415`): di samping seluruh daftar
+  bulan lalu + `/my_stock/del-app`, kini `/vendor/bin/
+  install-recovery.sh` di dalam image vendor diganti `exit 0`
+  (0755) dan `vbmeta_vendor` di-resign testkey (chain loc 4 =
+  testkey; boot tetap stock). Tujuan: TWRP persisten native tanpa
+  Magisk/keep_twrp. Terverifikasi offline + unpack-ulang repack
+  (skrip exit-0 terbaca di vendor hasil repack). Hash:
+  super `56449710...`, vbmeta_system `bdd5a141...`,
+  vbmeta_vendor `39e78002...`, vbmeta `e32c9508...`, boot tetap.
+  Rilis root-built 0327/0401 dihapus (tersupersede).
+- Belum di-flash: device masih menjalankan super 0050 yang lulus
+  uji (dengan 4 preload del-app my_stock sudah dicabut dari
+  /data). Flash v3 + bukti persistensi TWRP menunggu keputusan
+  pemilik pada pertanyaan sesi ini.

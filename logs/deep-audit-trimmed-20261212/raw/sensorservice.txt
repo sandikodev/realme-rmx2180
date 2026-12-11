@@ -1,0 +1,282 @@
+Captured at: 03:55:49.956
+Sensor Device:
+Total 22 h/w sensors, 22 running 0 disabled clients:
+0x00000001) active-count = 1; sampling_period(ms) = {62.5}, selected = 62.50 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x00000004) active-count = 1; sampling_period(ms) = {16.0}, selected = 16.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+Sensor List:
+0x00000001) bma253 ACCELEROMETER      | BOSCH           | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=16.00Hz | maxRate=250.00Hz | FIFO (max,reserved) = (4500, 3000) events | non-wakeUp | 
+0x00000002) akm09915 MAGNETOMETER     | akm             | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000000
+	continuous | minRate=100.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000003) ORIENTATION               | MTK             | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x00000004) virtual_gyro GYROSCOPE    | virtual_gyro    | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | minRate=62.50Hz | maxRate=125.00Hz | no batching | non-wakeUp | 
+0x00000005) stk33502 LIGHT            | sensortek       | ver: 1 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000002
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | non-wakeUp | 
+0x00000006) stk33502 PROXIMITY        | sensortek       | ver: 1 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000003
+	on-change | minRate=1.00Hz | minDelay=0us | FIFO (max,reserved) = (4500, 100) events | wakeUp | 
+0x00000007) UNCALI_MAG                | MTK             | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000000
+	continuous | minRate=100.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | 
+0x00000008) SIGNIFICANT_MOTION        | MTK             | ver: 1 | type: android.sensor.significant_motion(17) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000009) STEP_DETECTOR             | MTK             | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (4500, 100) events | non-wakeUp | 
+0x0000000a) STEP_DETECTOR_WAKEUP      | MTK             | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (4500, 100) events | wakeUp | 
+0x0000000b) STEP_COUNTER              | MTK             | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000002
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | non-wakeUp | 
+0x0000000c) WAKE_GESTURE              | MTK             | ver: 1 | type: android.sensor.wake_gesture(23) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x0000000d) GLANCE_GESTURE            | MTK             | ver: 1 | type: android.sensor.glance_gesture(24) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x0000000e) PICK_UP                   | MTK             | ver: 1 | type: android.sensor.pick_up_gesture(25) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x0000000f) DEVICE_ORIENTATION        | MTK             | ver: 1 | type: android.sensor.device_orientation(27) | perm: n/a | flags: 0x00000002
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | non-wakeUp | 
+0x00000010) STATIONARY_DETECT         | MTK             | ver: 1 | type: android.sensor.stationary_detect(29) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000011) MOTION_DETECT             | MTK             | ver: 1 | type: android.sensor.motion_detect(30) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000012) PICKUP_DETECT             | OPLUS           | ver: 1 | type: android.sensor.pickup_detect(65611) | perm: n/a | flags: 0x00000003
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | wakeUp | 
+0x00000013) FP_DISPLAY                | OPLUS           | ver: 1 | type: android.sensor.fp_display(65612) | perm: n/a | flags: 0x00000003
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | wakeUp | 
+0x00000014) LUX_AOD                   | OPLUS           | ver: 1 | type: android.sensor.lux_aod(65614) | perm: n/a | flags: 0x00000003
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | wakeUp | 
+0x00000015) PEDO_MINUTE               | OPLUS           | ver: 1 | type: android.sensor.pedo_minute(33171034) | perm: n/a | flags: 0x00000003
+	on-change | minRate=1.00Hz | maxRate=400.00Hz | no batching | wakeUp | 
+0x00000016) TP_GESTURE                | OPLUS           | ver: 1 | type: android.sensor.tp_gesture(65618) | perm: n/a | flags: 0x00000003
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | wakeUp | 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=125.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=250.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 100.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 100.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 100.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+DEVICE_ORIENTATION: last 6 events
+	 1 (ts=231.870258593, wall=03:13:56.181) 4.00, 
+	 2 (ts=819.352763995, wall=03:23:43.664) 4.00, 
+	 3 (ts=1706.767427164, wall=03:38:31.080) 4.00, 
+	 4 (ts=1791.503645636, wall=03:39:55.815) 4.00, 
+	 5 (ts=1827.043418637, wall=03:40:31.354) 4.00, 
+	 6 (ts=2373.973943849, wall=03:49:38.285) 4.00, 
+STEP_COUNTER: last 1 events
+	 1 (ts=39.023806694, wall=03:10:43.407) [value masked]
+stk33502 PROXIMITY: last 6 events
+	 1 (ts=379.091625968, wall=03:16:23.404) 5.00, 0.00, 0.00, 
+	 2 (ts=997.436134510, wall=03:26:41.748) 5.00, 0.00, 0.00, 
+	 3 (ts=1751.881415017, wall=03:39:16.193) 5.00, 0.00, 0.00, 
+	 4 (ts=1824.379166046, wall=03:40:28.690) 5.00, 0.00, 0.00, 
+	 5 (ts=1880.594385954, wall=03:41:24.907) 5.00, 0.00, 0.00, 
+	 6 (ts=2422.103834669, wall=03:50:26.416) 5.00, 0.00, 0.00, 
+stk33502 LIGHT: last 50 events
+	 1 (ts=2412.721930894, wall=03:50:17.034) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=2412.921949384, wall=03:50:17.234) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=2413.121924062, wall=03:50:17.434) 34.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=2413.321935465, wall=03:50:17.634) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=2413.521916874, wall=03:50:17.834) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=2413.721930085, wall=03:50:18.033) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=2413.921947379, wall=03:50:18.234) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=2414.121917702, wall=03:50:18.434) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=2414.321929384, wall=03:50:18.634) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=2414.521941726, wall=03:50:18.834) 34.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	11 (ts=2414.721498778, wall=03:50:19.033) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	12 (ts=2414.921946008, wall=03:50:19.234) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	13 (ts=2415.121919760, wall=03:50:19.434) 34.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	14 (ts=2415.321932693, wall=03:50:19.633) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	15 (ts=2415.521944255, wall=03:50:19.834) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	16 (ts=2415.721991500, wall=03:50:20.034) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	17 (ts=2415.921942860, wall=03:50:20.234) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	18 (ts=2416.121919135, wall=03:50:20.433) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	19 (ts=2416.321930030, wall=03:50:20.633) 32.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	20 (ts=2416.521942750, wall=03:50:20.833) 33.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	21 (ts=2416.721923726, wall=03:50:21.033) 32.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	22 (ts=2416.921941808, wall=03:50:21.233) 32.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	23 (ts=2417.121946880, wall=03:50:21.433) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	24 (ts=2417.321928595, wall=03:50:21.634) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	25 (ts=2417.521939855, wall=03:50:21.834) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	26 (ts=2417.721921072, wall=03:50:22.034) 30.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	27 (ts=2417.921939698, wall=03:50:22.234) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	28 (ts=2418.121945222, wall=03:50:22.433) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	29 (ts=2418.321926158, wall=03:50:22.633) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	30 (ts=2418.521938409, wall=03:50:22.834) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	31 (ts=2418.721919366, wall=03:50:23.034) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	32 (ts=2418.922182398, wall=03:50:23.233) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	33 (ts=2419.121944015, wall=03:50:23.434) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	34 (ts=2419.321925312, wall=03:50:23.634) 32.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	35 (ts=2419.521936687, wall=03:50:23.834) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	36 (ts=2419.721917610, wall=03:50:24.034) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	37 (ts=2419.922026403, wall=03:50:24.234) 32.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	38 (ts=2420.121940937, wall=03:50:24.433) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	39 (ts=2420.321923802, wall=03:50:24.634) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	40 (ts=2420.521935318, wall=03:50:24.834) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	41 (ts=2420.721946932, wall=03:50:25.034) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	42 (ts=2420.921934716, wall=03:50:25.234) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	43 (ts=2421.121940588, wall=03:50:25.434) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	44 (ts=2421.321921298, wall=03:50:25.634) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	45 (ts=2421.521933601, wall=03:50:25.833) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	46 (ts=2421.721944408, wall=03:50:26.033) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	47 (ts=2421.921932082, wall=03:50:26.234) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	48 (ts=2422.121925722, wall=03:50:26.433) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	49 (ts=2422.321922861, wall=03:50:26.633) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	50 (ts=2422.521932727, wall=03:50:26.833) 31.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+virtual_gyro GYROSCOPE: last 10 events
+	 1 (ts=2745.481156438, wall=03:55:49.801) 0.00, -0.00, -0.00, 
+	 2 (ts=2745.496995017, wall=03:55:49.848) -0.00, -0.00, -0.00, 
+	 3 (ts=2745.512772587, wall=03:55:49.848) -0.00, -0.00, -0.00, 
+	 4 (ts=2745.528550157, wall=03:55:49.848) -0.00, -0.00, -0.00, 
+	 5 (ts=2745.544459976, wall=03:55:49.897) -0.00, 0.00, -0.00, 
+	 6 (ts=2745.560501986, wall=03:55:49.897) -0.00, 0.00, -0.00, 
+	 7 (ts=2745.576543996, wall=03:55:49.897) -0.00, 0.00, -0.00, 
+	 8 (ts=2745.592514731, wall=03:55:49.944) -0.00, 0.00, -0.00, 
+	 9 (ts=2745.608414385, wall=03:55:49.944) -0.00, 0.00, -0.00, 
+	10 (ts=2745.624314039, wall=03:55:49.944) -0.00, 0.00, -0.00, 
+bma253 ACCELEROMETER: last 50 events
+	 1 (ts=2744.844896327, wall=03:55:49.182) -0.03, -0.74, 9.78, 
+	 2 (ts=2744.860795945, wall=03:55:49.182) -0.01, -0.78, 9.76, 
+	 3 (ts=2744.876690504, wall=03:55:49.229) -0.03, -0.76, 9.74, 
+	 4 (ts=2744.892579966, wall=03:55:49.229) -0.01, -0.78, 9.78, 
+	 5 (ts=2744.908469428, wall=03:55:49.229) -0.03, -0.74, 9.78, 
+	 6 (ts=2744.924379222, wall=03:55:49.277) -0.05, -0.76, 9.74, 
+	 7 (ts=2744.940309376, wall=03:55:49.277) -0.03, -0.76, 9.76, 
+	 8 (ts=2744.956239530, wall=03:55:49.277) -0.03, -0.74, 9.78, 
+	 9 (ts=2744.972154463, wall=03:55:49.324) -0.03, -0.78, 9.74, 
+	10 (ts=2744.988054109, wall=03:55:49.324) -0.05, -0.76, 9.74, 
+	11 (ts=2745.003953755, wall=03:55:49.324) -0.01, -0.76, 9.76, 
+	12 (ts=2745.019858454, wall=03:55:49.372) -0.03, -0.76, 9.76, 
+	13 (ts=2745.035768248, wall=03:55:49.372) -0.03, -0.74, 9.76, 
+	14 (ts=2745.051678042, wall=03:55:49.372) -0.03, -0.74, 9.74, 
+	15 (ts=2745.067516057, wall=03:55:49.419) -0.03, -0.76, 9.76, 
+	16 (ts=2745.083282423, wall=03:55:49.419) -0.05, -0.76, 9.76, 
+	17 (ts=2745.099048789, wall=03:55:49.419) -0.03, -0.76, 9.74, 
+	18 (ts=2745.114953586, wall=03:55:49.467) -0.03, -0.74, 9.76, 
+	19 (ts=2745.130996648, wall=03:55:49.467) -0.03, -0.74, 9.74, 
+	20 (ts=2745.147039710, wall=03:55:49.467) -0.03, -0.74, 9.76, 
+	21 (ts=2745.163016074, wall=03:55:49.515) -0.03, -0.76, 9.80, 
+	22 (ts=2745.178925908, wall=03:55:49.515) -0.03, -0.74, 9.76, 
+	23 (ts=2745.194835742, wall=03:55:49.515) -0.05, -0.76, 9.74, 
+	24 (ts=2745.210745579, wall=03:55:49.563) -0.05, -0.76, 9.76, 
+	25 (ts=2745.226655373, wall=03:55:49.563) -0.03, -0.78, 9.76, 
+	26 (ts=2745.242565167, wall=03:55:49.563) -0.03, -0.74, 9.76, 
+	27 (ts=2745.258469929, wall=03:55:49.610) -0.05, -0.74, 9.76, 
+	28 (ts=2745.274369571, wall=03:55:49.610) -0.01, -0.76, 9.74, 
+	29 (ts=2745.290269213, wall=03:55:49.610) -0.03, -0.74, 9.74, 
+	30 (ts=2745.306173958, wall=03:55:49.658) -0.05, -0.78, 9.76, 
+	31 (ts=2745.322083752, wall=03:55:49.658) -0.03, -0.76, 9.78, 
+	32 (ts=2745.337993546, wall=03:55:49.658) -0.03, -0.72, 9.76, 
+	33 (ts=2745.353903372, wall=03:55:49.706) -0.03, -0.78, 9.74, 
+	34 (ts=2745.369813194, wall=03:55:49.706) -0.03, -0.78, 9.78, 
+	35 (ts=2745.385723016, wall=03:55:49.706) -0.01, -0.74, 9.76, 
+	36 (ts=2745.401632812, wall=03:55:49.754) -0.03, -0.76, 9.78, 
+	37 (ts=2745.417542610, wall=03:55:49.754) -0.01, -0.76, 9.78, 
+	38 (ts=2745.433452408, wall=03:55:49.754) -0.01, -0.74, 9.76, 
+	39 (ts=2745.449357154, wall=03:55:49.801) -0.05, -0.76, 9.76, 
+	40 (ts=2745.465256796, wall=03:55:49.801) -0.03, -0.76, 9.76, 
+	41 (ts=2745.481156438, wall=03:55:49.801) -0.03, -0.76, 9.76, 
+	42 (ts=2745.496995017, wall=03:55:49.848) -0.03, -0.76, 9.76, 
+	43 (ts=2745.512772587, wall=03:55:49.848) -0.03, -0.76, 9.78, 
+	44 (ts=2745.528550157, wall=03:55:49.848) -0.03, -0.76, 9.74, 
+	45 (ts=2745.544459976, wall=03:55:49.897) -0.03, -0.76, 9.74, 
+	46 (ts=2745.560501986, wall=03:55:49.897) -0.03, -0.74, 9.76, 
+	47 (ts=2745.576543996, wall=03:55:49.897) -0.03, -0.76, 9.76, 
+	48 (ts=2745.592514731, wall=03:55:49.944) -0.03, -0.74, 9.74, 
+	49 (ts=2745.608414385, wall=03:55:49.944) -0.03, -0.74, 9.76, 
+	50 (ts=2745.624314039, wall=03:55:49.944) -0.03, -0.76, 9.76, 
+Active sensors:
+bma253 ACCELEROMETER (handle=0x00000001, connections=1)
+virtual_gyro GYROSCOPE (handle=0x00000004, connections=1)
+Socket Buffer size = 984 events
+WakeLock Status: not held 
+Mode : NORMAL
+Sensor Privacy: disabled
+2 active connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 com.facebook.ads.redexgen.X.97 | WakeLockRefCount 0 | uid 10146 | pid 11532| cache size 0 | max cache size 0
+	 bma253 ACCELEROMETER 0x00000001 | status: active | pending flush events 0 
+	 events recvd: 0 | sent 0 | cache 0 | dropped 0 | total_acks_needed 0 | total_acks_recvd 0
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 com.facebook.ads.redexgen.X.97 | WakeLockRefCount 0 | uid 10146 | pid 11532| cache size 0 | max cache size 0
+	 virtual_gyro GYROSCOPE 0x00000004 | status: active | pending flush events 0 
+	 events recvd: 0 | sent 0 | cache 0 | dropped 0 | total_acks_needed 0 | total_acks_recvd 0
+0 direct connections
+Previous Registrations:
+03:50:36 - 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper
+03:50:26 - 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+03:50:26 - 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:50:26 - 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036
+03:50:26 + 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper samplingPeriod=100000us batchingPeriod=0us
+03:49:37 + 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036 samplingPeriod=200000us batchingPeriod=0us
+03:49:37 + 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+03:49:37 + 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+03:41:34 - 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper
+03:41:25 - 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+03:41:25 - 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:41:25 - 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036
+03:41:24 + 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper samplingPeriod=100000us batchingPeriod=0us
+03:40:30 + 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036 samplingPeriod=200000us batchingPeriod=0us
+03:40:30 + 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+03:40:30 + 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+03:40:30 - 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper
+03:40:29 - 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+03:40:29 - 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:40:29 - 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036
+03:40:28 + 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper samplingPeriod=100000us batchingPeriod=0us
+03:39:54 + 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036 samplingPeriod=200000us batchingPeriod=0us
+03:39:54 + 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+03:39:54 + 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+03:39:26 - 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper
+03:39:16 - 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+03:39:16 - 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:39:16 - 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036
+03:39:16 + 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper samplingPeriod=100000us batchingPeriod=0us
+03:38:30 + 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036 samplingPeriod=200000us batchingPeriod=0us
+03:38:30 + 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+03:38:29 + 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+03:31:44 + 0x00000004 pid=11532 uid=10146 package=com.facebook.ads.redexgen.X.97 samplingPeriod=16000us batchingPeriod=0us
+03:31:44 + 0x00000001 pid=11532 uid=10146 package=com.facebook.ads.redexgen.X.97 samplingPeriod=62500us batchingPeriod=0us
+03:26:51 - 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper
+03:26:51 + 0x00000004 pid=11267 uid=10146 package=com.facebook.ads.redexgen.X.97 samplingPeriod=16000us batchingPeriod=0us
+03:26:50 + 0x00000001 pid=11267 uid=10146 package=com.facebook.ads.redexgen.X.97 samplingPeriod=62500us batchingPeriod=0us
+03:26:42 - 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+03:26:42 - 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:26:42 - 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036
+03:26:41 + 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper samplingPeriod=100000us batchingPeriod=0us
+03:26:09 - 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener
+03:26:08 + 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener samplingPeriod=62500us batchingPeriod=0us
+03:26:08 - 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener
+03:26:07 + 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener samplingPeriod=62500us batchingPeriod=0us
+03:25:24 - 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener
+03:25:24 + 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener samplingPeriod=62500us batchingPeriod=0us
+03:25:24 - 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener
+03:25:23 + 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener samplingPeriod=62500us batchingPeriod=0us
+03:25:09 - 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener
+03:25:07 + 0x00000001 pid= 3557 uid=10095 package=android.view.OrientationEventListener samplingPeriod=62500us batchingPeriod=0us
+03:23:42 + 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036 samplingPeriod=200000us batchingPeriod=0us
+03:23:42 + 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+03:23:42 + 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+03:16:33 - 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper
+03:16:23 - 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController
+03:16:23 - 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener
+03:16:23 - 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036
+03:16:23 + 0x00000006 pid= 1499 uid= 1000 package=com.android.server.power.OppoPowerManagerHelper samplingPeriod=100000us batchingPeriod=0us
+03:13:58 + 0x00000005 pid= 1499 uid= 1000 package=com.android.server.display.ColorAutomaticBrightnessController samplingPeriod=250000us batchingPeriod=0us
+03:13:54 + 0x0000000f pid= 1499 uid= 1000 package=com.android.server.policy.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+03:10:46 + 0x00000005 pid= 1499 uid= 1000 package=hidl_client_pid_1036 samplingPeriod=200000us batchingPeriod=0us

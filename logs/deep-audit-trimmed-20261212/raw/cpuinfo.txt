@@ -1,0 +1,89 @@
+Load: 17.45 / 17.33 / 16.74
+CPU usage from 109332ms to 5274ms ago (2026-12-12 03:53:59.410 to 2026-12-12 03:55:43.468):
+  6% 1003/android.hardware.sensors@2.0-service-mediatek: 2.2% user + 3.8% kernel
+  3% 1499/system_server: 2.2% user + 0.8% kernel / faults: 1757 minor 1 major
+  2.3% 278/chre_kthread: 0% user + 2.3% kernel
+  1.3% 3179/com.android.systemui: 1% user + 0.3% kernel / faults: 4368 minor
+  0.3% 394/ueventd: 0.3% user + 0% kernel
+  0.3% 10456/kworker/6:2-mm_percpu_wq: 0% user + 0.3% kernel
+  0.3% 4391/adbd: 0% user + 0.2% kernel / faults: 879 minor
+  0.2% 315/kworker/3:2-events: 0% user + 0.2% kernel
+  0.2% 3942/com.coloros.persist.system: 0.1% user + 0% kernel / faults: 1041 minor
+  0.2% 717/surfaceflinger: 0% user + 0.1% kernel / faults: 26 minor
+  0.1% 433/servicemanager: 0% user + 0.1% kernel / faults: 24 minor 1 major
+  0.1% 683/android.hardware.health@2.1-service: 0% user + 0.1% kernel
+  0.1% 432/lmkd: 0% user + 0.1% kernel
+  0.1% 1/init: 0% user + 0% kernel / faults: 3 minor
+  0% 299/ipi_cpu_dvfs_rt: 0% user + 0% kernel
+  0% 4285/com.google.android.ext.services: 0% user + 0% kernel / faults: 4261 minor 2 major
+  0% 4691/com.coloros.athena: 0% user + 0% kernel / faults: 1057 minor
+  0% 11532/com.coloros.phonemanager: 0% user + 0% kernel / faults: 137 minor
+  0% 12223/kworker/u16:1-events_power_efficient: 0% user + 0% kernel / faults: 38 minor
+  0% 12257/kworker/u16:4-ged_kpi: 0% user + 0% kernel / faults: 33 minor
+  0% 12346/kworker/4:1-events_freezable: 0% user + 0% kernel
+  0% 3667/com.android.phone: 0% user + 0% kernel / faults: 407 minor 1 major
+  0% 11891/android.process.media: 0% user + 0% kernel / faults: 124 minor 2 major
+  0% 12256/kworker/u16:2-events_unbound: 0% user + 0% kernel / faults: 11 minor
+  0% 10/rcu_preempt: 0% user + 0% kernel
+  0% 198/pbm: 0% user + 0% kernel
+  0% 1306/mtkfusionrild: 0% user + 0% kernel / faults: 4 minor
+  0% 293/exe_cq/0: 0% user + 0% kernel
+  0% 392/init: 0% user + 0% kernel
+  0% 689/android.hardware.usb@1.1-service-mediatekv2: 0% user + 0% kernel
+  0% 314/tbatt_pwroff: 0% user + 0% kernel
+  0% 431/logd: 0% user + 0% kernel / faults: 3 minor
+  0% 3557/com.oppo.launcher: 0% user + 0% kernel / faults: 48 minor
+  0% 4456/com.coloros.alarmclock: 0% user + 0% kernel / faults: 478 minor 2 major
+  0% 11726/com.android.vending:instant_app_installer: 0% user + 0% kernel / faults: 13 minor
+  0% 645/netd: 0% user + 0% kernel / faults: 52 minor
+  0% 903/gsm0710muxd: 0% user + 0% kernel / faults: 2 minor
+  0% 3505/com.android.networkstack.process: 0% user + 0% kernel / faults: 52 minor
+  0% 4341/horae: 0% user + 0% kernel
+  0% 11818/kworker/u16:3-ged_kpi: 0% user + 0% kernel
+  0% 277/pvr_cacheop: 0% user + 0% kernel
+  0% 436/psimon: 0% user + 0% kernel
+  0% 521/jbd2/mmcblk0p45: 0% user + 0% kernel
+  0% 644/statsd: 0% user + 0% kernel / faults: 28 minor
+  0% 688/android.hardware.thermal@2.0-service.mtk: 0% user + 0% kernel
+  0% 741/fuelgauged: 0% user + 0% kernel
+  0% 1006/thermal: 0% user + 0% kernel
+  0% 3604/com.mediatek.smartratswitch: 0% user + 0% kernel / faults: 49 minor
+  0% 9621/kworker/0:3-events: 0% user + 0% kernel
+  0% 11687/kworker/3:1-events: 0% user + 0% kernel
+  0% 32/migration/4: 0% user + 0% kernel
+  0% 47/migration/7: 0% user + 0% kernel
+  0% 116/ion_mm_heap: 0% user + 0% kernel
+  0% 231/krtatm: 0% user + 0% kernel
+  0% 275/pvr_defer_free: 0% user + 0% kernel
+  0% 282/ccci_poll1: 0% user + 0% kernel
+  0% 434/hwservicemanager: 0% user + 0% kernel
+  0% 435/vndservicemanager: 0% user + 0% kernel
+  0% 523/ext4_discard-25: 0% user + 0% kernel
+  0% 659/vendor.oplus.hardware.charger@1.0-service: 0% user + 0% kernel
+  0% 680/android.hardware.graphics.allocator@4.0-service-mediatek: 0% user + 0% kernel / faults: 32 minor
+  0% 707/audioserver: 0% user + 0% kernel / faults: 1 minor
+  0% 712/credstore: 0% user + 0% kernel / faults: 97 minor 2 major
+  0% 901/kworker/u17:2-rx0_worker: 0% user + 0% kernel
+  0% 980/storaged: 0% user + 0% kernel / faults: 43 minor
+  0% 3865/com.google.android.gms.persistent: 0% user + 0% kernel / faults: 28 minor
+  0% 4336/batterywarning: 0% user + 0% kernel
+  0% 4404/com.coloros.persist.multimedia: 0% user + 0% kernel / faults: 12 minor
+  0% 4475/com.google.android.inputmethod.latin: 0% user + 0% kernel / faults: 8 minor
+  0% 4937/com.mediatek.ims: 0% user + 0% kernel / faults: 31 minor
+  0% 6882/kworker/4:0-events_freezable: 0% user + 0% kernel
+  0% 10663/kworker/4:2H-kblockd: 0% user + 0% kernel
+  0% 11450/kworker/1:4-events_freezable: 0% user + 0% kernel
+  0% 11697/kworker/7:0-mm_percpu_wq: 0% user + 0% kernel
+  0% 11769/kworker/1:0H-kblockd: 0% user + 0% kernel
+  0% 11776/kworker/3:2H-kblockd: 0% user + 0% kernel
+  0% 11912/kworker/5:2-mm_percpu_wq: 0% user + 0% kernel
+  0% 12088/kworker/5:2H-kblockd: 0% user + 0% kernel
+  0% 12089/kworker/7:0H-kblockd: 0% user + 0% kernel
+  0% 12311/kworker/1:2-events: 0% user + 0% kernel
+ +0% 12369/kworker/6:1H-kblockd: 0% user + 0% kernel
+ +0% 12374/kworker/u16:5: 0% user + 0% kernel
+ +0% 12380/kworker/1:2H: 0% user + 0% kernel
+ +0% 12382/kworker/5:1H-kblockd: 0% user + 0% kernel
+ +0% 12396/kworker/0:1-pm: 0% user + 0% kernel
+ +0% 12426/dumpsys: 0% user + 0% kernel
+1.3% TOTAL: 0.7% user + 0.6% kernel + 0% iowait + 0% softirq

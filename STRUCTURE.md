@@ -113,6 +113,9 @@ script saat build dan bisa dihapus kapan pun (`make clean-scratch`).
    jangan tinggalkan salinan di sisi Windows setelah selesai.
 2. Scratch build selalu di `firmware/build-trim/` (trim) atau `/tmp/opencode`
    lalu dibersihkan (`make clean-scratch`); tidak pernah di home WSL/Windows.
+   Build dijalankan sebagai user biasa — script trim tidak butuh root
+   (sejak 2026-12-12); output root-owned hanya menyulitkan langkah
+   verifikasi user biasa dan dilarang sebagai cara kerja normal.
 3. Satu sumber kanonis per hal: skrip di `scripts/`, modul di
    `magisk/modules/`, backup di `backup/`, firmware di `firmware/`,
    tool vendored di `tools/`. Salinan di folder rilis hanya staging distribusi.
