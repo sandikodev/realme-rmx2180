@@ -24,3 +24,5 @@ twrp/device-tree/RMX2185-base/
 
 # Agent/IDE metadata
 .agent-bridge/
+
+tools/avb/
