@@ -73,8 +73,10 @@ debloat_rmx2180/
 ### Aplikasi OEM di `/data/app` (dicabut oleh `service.sh` modul ini)
 
 Sebagian preload OEM tidak berada di partisi sistem, melainkan terpasang ke
-`/data/app` oleh installer OOBE/bootreg saat boot pertama (terverifikasi
-2026-12-11 pasca factory reset). Aplikasi semacam itu tidak bisa di-bind-mount
+`/data/app` oleh installer OOBE saat boot pertama dari staging firmware
+`/my_preload/del-app` + `/my_region/del-app` (sumber ditemukan saat build
+firmware trim 2026-12-11; perilaku terpasang terverifikasi pasca factory
+reset di device). Aplikasi semacam itu tidak bisa di-bind-mount
 pada `post-fs-data` karena belum terpasang pada fase itu, jadi modul ini
 mencabutnya di `late_start` (`service.sh`) — hanya untuk daftar eksplisit
 berikut dan hanya bila path terpasangnya benar-benar di `/data/app`:

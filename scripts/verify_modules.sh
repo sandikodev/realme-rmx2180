@@ -18,7 +18,7 @@ if [ -f "$LOG" ]; then
 else
   bad "debloat log missing ($LOG) - module not yet run (reboot first)"
 fi
-for d in /my_stock/app/GameSpace /system/system_ext/app/OTA /my_stock/app/MCS /my_stock/priv-app/OppoDCS; do
+for d in /my_stock/app/GameSpace /system/system_ext/app/OTA /my_stock/app/MCS /my_stock/priv-app/OppoDCS /my_stock/priv-app/SmartDrive /my_stock/priv-app/SystemClone /my_stock/app/OpenID; do
   if [ -d "$d" ] && [ -z "$(ls -A "$d" 2>/dev/null)" ]; then ok "masked: $d"; else bad "not masked: $d"; fi
 done
 if [ -f /my_heytap/priv-app/GoogleRestore/GoogleRestore.apk ]; then ok "GoogleRestore present (OOBE-critical)"; else bad "GoogleRestore MISSING (Setup Wizard will crash)"; fi

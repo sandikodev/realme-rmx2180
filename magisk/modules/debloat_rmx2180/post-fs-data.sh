@@ -51,9 +51,9 @@ for target in \
   /my_stock/app/SceneMode \
   /my_stock/app/SecurePay \
   /my_stock/app/SecurityAnalysis \
-  /my_stock/app/SmartDrive \
+  /my_stock/priv-app/SmartDrive \
   /my_stock/app/SmartSideBar \
-  /my_stock/app/SystemClone \
+  /my_stock/priv-app/SystemClone \
   /my_stock/app/WellbeingAssistant \
   /my_stock/app/realmeMovieShot \
   /my_stock/priv-app/HeyCast \
@@ -61,7 +61,6 @@ for target in \
   /my_stock/priv-app/MDSService \
   /my_stock/priv-app/NumberRecognition \
   /my_stock/priv-app/OShare \
-  /my_stock/priv-app/OpenID \
   /my_stock/priv-app/OppoDCS \
   /my_stock/priv-app/PlayAutoInstallConfig \
   /my_stock/priv-app/SceneService \
