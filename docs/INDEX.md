@@ -9,6 +9,7 @@ Indeks terpadu untuk seluruh dokumentasi, modul Magisk, skrip, hash referensi, d
 - `docs/guides/02-permanent-twrp-and-root-tradeoffs.md` — Analisis `vendor_flash_recovery.rc`, modul `keep_twrp`, alasan Magisk (*systemless*), serta tradeoff Root vs Unroot vs Custom ROM.
 - `docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md` — Peta 13 partisi logis `super`, inventaris paket debloat aman `RMX2180_11_C.13`, dan roadmap Custom ROM `RMX2185` unified.
 - `docs/guides/04-journey-c13-brom-to-modules.md` — Artikel perjalanan lengkap: In-Depth Test buntu di C.13 → BROM unlock → porting TWRP RMX2185→RMX2180 → modul Magisk → firmware trim → misteri fastboot dua lapisan (lock state vs Code 28 driver) → doktrin Windows-tangan/WSL-lab dan roadmap eksplorasi.
+- `docs/guides/05-blindspots-and-troubleshooting.md` — Bedah blindspot per fase (unlock/fastboot, BROM, porting TWRP, modul, firmware trim, lingkungan Windows↔WSL, proses): gejala, kenapa terlewat, penyelesaian terbukti, alternatif, dan rekomendasi permanen — termasuk penanda klaim lama yang tersupersede (mis. mbanking guide 02).
 - `docs/guides/BACKUP_INVENTORY_AND_RESTORE.md` — Inventaris backup terverifikasi (`sdcard` SHA256 341/341 OK, `brom` SHA256 48/48 OK) & panduan restore.
 - `docs/guides/SOURCES.md` — Referensi sumber firmware, tool, dan repo komunitas.
 - `docs/guides/TWRP_PORTING_CHECKLIST_RMX2185_TO_RMX2180.md` — Checklist porting TWRP dari basis `RMX2185` ke `RMX2180`.

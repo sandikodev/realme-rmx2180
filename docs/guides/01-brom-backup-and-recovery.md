@@ -11,6 +11,13 @@ Pada firmware `RMX2180_11_C.13`:
   3. Jika tidak ada isyarat `recovery` di bawah logo Realme, berarti gagal dan akan masuk ke System.
 
 > **Catatan:** Karena `fastboot` tidak dapat dipakai (`fastboot boot twrp.img` tidak tersedia), pemasangan TWRP dilakukan via **BROM (`mtkclient`)**.
+>
+> **Koreksi lapis kedua (2026-12-12, lihat guide 05 A2):** perilaku di
+> atas adalah keadaan *pre-unlock*. Gejala serupa *pasca-unlock*
+> (teks orange sesaat lalu boot sistem, `fastboot devices` kosong)
+> terbukti disebabkan driver fastboot Windows yang belum terpasang
+> (Code 28) — bukan firmware. Setelah driver dipasang, fastbootd
+> TWRP (dan fastboot LK) ter-enumerasi normal.
 
 ---
 

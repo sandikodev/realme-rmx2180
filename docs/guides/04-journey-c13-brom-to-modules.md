@@ -364,4 +364,7 @@ dan itu bagian dari hasil yang bisa direplikasi:
 `logs/module-test-2026-12-12/AUDIT.md`, dan alur yang bisa
 diikuti ulang di `docs/WORKFLOW.md`. Perjalanan berikutnya —
 test-flash trim dan eksplorasi firmware unified — akan dicatat
-dengan standar bukti yang sama.*
+dengan standar bukti yang sama. Bedah blindspot dan
+troubleshooting per fase (apa yang terlewat, kenapa, dan
+rekomendasi permanennya) ada di pendampingnya:
+[`05-blindspots-and-troubleshooting.md`](05-blindspots-and-troubleshooting.md).*

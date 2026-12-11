@@ -47,6 +47,13 @@ Pada Android versi lama (≤ Android 6), root dilakukan dengan menulis `su` lang
 | **2. Stock ROM + Unroot Penuh (Restore `boot.bin` stock)** | Tidak ada binary `su` sama sekali; aman dari penyalahgunaan root oleh malware. | Di Stock ROM Realme, modul `keep_twrp` dan `debloat` ikut mati → Realme UI otomatis menimpa TWRP lagi saat boot. *(Bootloader unlocked tetap bisa terdeteksi Play Integrity).* | Tidak cocok jika ingin mempertahankan TWRP & debloat systemless di Stock ROM. |
 | **3. Custom ROM Bersih (Tanpa Root / Unrooted)** | TWRP otomatis permanen (tidak ada `install-recovery.sh` OEM); bebas bloatware/adware bawaan pabrik **tanpa perlu Magisk**. | Membutuhkan migrasi dari Realme UI ke Custom ROM (AOSP / LineageOS) dan format data saat awal pindah. | **Paling ideal jangka panjang** bagi pengguna awam yang menginginkan HP bersih, ringan, dan bebas `su`. |
 
+> **Koreksi 2026-12-12 (lihat guide 05 D8):** baris mbanking pada tabel
+> di atas adalah klaim generik lama. Pada konfigurasi aktual proyek
+> ini (denylist kosong, tanpa modul penyembunyi, `flash.locked=0`,
+> vbmeta flags-disable) audit on-device menyimpulkan sebaliknya:
+> tidak aman untuk mbanking bagi pengguna awam di device yang sama.
+> Teks tabel asli dipertahankan sebagai catatan historis.
+
 ### Konvensi Aman (*Least Privilege*)
 1. **Selalu backup BROM + TWRP** sebelum menyentuh partisi apa pun.
 2. **Root adalah alat setup, bukan izin bebas:** gunakan `su` untuk konfigurasi awal (`keep_twrp`, debloat, backup), lalu kunci `Automatic Response = Deny`.
