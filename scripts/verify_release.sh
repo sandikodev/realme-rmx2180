@@ -8,7 +8,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REL="${1:-$ROOT/twrp/release-20261211-1005}"
 fail=0
 check() { # description, command...
-  if "$@" >/dev/null 2>&1; then echo "PASS: $1"; else echo "FAIL: $1"; fail=1; fi
+  local desc="$1"; shift
+  if "$@" >/dev/null 2>&1; then echo "PASS: $desc"; else echo "FAIL: $desc"; fail=1; fi
 }
 
 echo "== release folder: $REL =="
