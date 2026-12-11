@@ -747,3 +747,22 @@ Detail penuh: `logs/flash-trim-20261212/AUDIT.md`.
   uji (dengan 4 preload del-app my_stock sudah dicabut dari
   /data). Flash v3 + bukti persistensi TWRP menunggu keputusan
   pemilik pada pertanyaan sesi ini.
+
+## Trim v3 live: TWRP persisten native terbukti (2026-12-12)
+
+- Build trim kini rootless (script tidak lagi mewajibkan root;
+  rebuild penuh sebagai `dev` exit 0 — racun kepemilikan root
+  pada artefak build hilang). Rilis kanonis
+  `release-trim-20261212-0415`.
+- Perubahan v3: `install-recovery.sh` vendor diganti exit 0 di
+  dalam image + vbmeta_vendor resign testkey (chain loc4 testkey).
+  Flash via BROM-recovery + fastbootd TWRP: super gagal 2x di
+  chunk ±20 (gadget TWRP/USB suspend; pola sama dengan transfer
+  TWRP lama) lalu lolos pada percobaan ke-3 (527s) setelah
+  orientasi kabel dikembalikan ke posisi awal dan layar dijaga
+  bangun via tap layar. vbmeta*4 OKAY.
+- Boot sistem v3 normal (verity enforcing, digest baru
+  `29562902...`, data utuh). Persistensi recovery dibuktikan
+  dua siklus: reboot recovery → TWRP (adb version terkonfirmasi)
+  setelah boot sistem #1, dan sekali lagi setelah boot sistem #2.
+  Device ditinggalkan di sistem normal.

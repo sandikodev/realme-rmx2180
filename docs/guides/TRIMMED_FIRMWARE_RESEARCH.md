@@ -287,3 +287,19 @@ Follow-up atas pertanyaan "apa yang ditolak / apa yang harus diperbaiki":
   adalah `release-trim-20261212-0327` (0050 dihapus/tersupersede).
   Device yang teruji memakai super 0050 dengan keempat aplikasi
   itu sudah dicabut dari `/data/app`.
+
+## Addendum 2026-12-12 (v3) — TWRP persisten native tanpa Magisk
+
+- Varian trim kanonis kini `release-trim-20261212-0415`: selain
+  seluruh daftar trim 0327, `/vendor/bin/install-recovery.sh`
+  di dalam partisi vendor diganti no-op (`exit 0`) dan
+  `vbmeta_vendor` di-resign testkey (chain loc 4 testkey, boot
+  tetap stock). Akibatnya TWRP yang di-flash sekali ke partisi
+  recovery **persisten melewati boot sistem berulang tanpa
+  Magisk/keep_twrp** — dibuktikan live dua siklus reboot
+  recovery pasca-flash v3 (audit: `logs/flash-trim-20261212/AUDIT.md`).
+- Build script kini berjalan tanpa root sebagai user biasa
+  (kewajiban root adalah warisan era loop-mount; output
+  root-owned adalah akar insiden `Permission denied` saat
+  verifikasi). Rilis root-built 0327/0401 dihapus; yang
+  dipertahankan hanya build rootless 0415 di disk.

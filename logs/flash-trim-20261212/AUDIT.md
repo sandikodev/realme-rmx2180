@@ -73,3 +73,35 @@ Hasil OOBE:
   bootreg/setupwizard 0. Tag-E terbesar adalah aktivitas
   provisioning normal (Play/Finsky, SQLiteLog OOBE, Parcel,
   sensor, LightsService).
+
+## Flash v3 (0327→0415) + bukti persistensi TWRP native — 2026-12-12
+
+Rilis v3 (`release-trim-20261212-0415`, dibangun rootless sebagai
+user `dev`): sama dengan 0327 plus `/vendor/bin/install-recovery.sh`
+di dalam image vendor diganti `exit 0` dan `vbmeta_vendor`
+di-resign testkey (chain loc 4 testkey). Terverifikasi offline
+penuh + unpack-ulang repack sebelum flash.
+
+Urutan eksekusi:
+1. TWRP ditulis ke partisi recovery via BROM/mtkclient
+   (`w recovery`, 100% — jalur LK fastboot tidak ter-enumerasi
+   sama sekali di host ini; lihat guide 05 A2/F1).
+2. Masuk TWRP (trik tombol), aktifkan fastbootd TWRP.
+   Flash `super` dua kali gagal di kisaran chunk 20/25
+   (`usb_read failed` / `AdbWriteEndpointSync failed`, error 31)
+   — pola gadget TWRP tertidur/USB suspend seperti kasus transfer
+   lama; percobaan ketiga lolos penuh (527s) setelah konektor
+   USB dibalik ke orientasi awal dan layar dijaga bangun dengan
+   tap layar (bukan Power). `vbmeta_system`, `vbmeta_vendor`,
+   `boot`, `vbmeta` OKAY semua.
+3. Boot sistem v3: `boot_completed=1`, veritymode=enforcing,
+   digest vbmeta baru `29562902…`, data utuh (`pm -3` hanya
+   WhatsApp stub).
+4. **Bukti persistensi:** `adb reboot recovery` → menu TWRP
+   (terkonfirmasi visual pengguna + adb `twrp.version=3.6.0_11-0`)
+   setelah satu boot sistem; lalu `twrp reboot system`, boot
+   sistem, `adb reboot recovery` **lagi → TWRP lagi**. Skrip
+   vendor yang dimatikan secara native memang menghentikan
+   penimpaan recovery — tanpa Magisk, tanpa keep_twrp, tanpa
+   suppress runtime apa pun. Device ditinggalkan boot ke sistem
+   normal di atas trim v3.

@@ -386,3 +386,10 @@ staging ketiga (`/my_stock/del-app`) terlewat dari daftar pangkas
 pertama — ketahuan justru karena OOBE dijalani sungguhan, lalu
 diperbaiki dan dibangun ulang sebagai rilis trim berikutnya.
 Audit lengkap: `logs/flash-trim-20261212/AUDIT.md`.
+
+*(Postskrip lanjutan di hari yang sama: trim v3 kemudian
+mematikan `install-recovery.sh` langsung di dalam partisi
+vendor — TWRP kini persisten secara native tanpa Magisk,
+dibuktikan dua siklus reboot recovery. Dan build-nya sendiri
+kini berjalan tanpa root sama sekali sebagai perilaku least-
+privilege yang bersih.)*

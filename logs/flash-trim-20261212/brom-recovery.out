@@ -1,0 +1,268 @@
+fuse library not installed
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+..........Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+...........
+
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+
+....DeviceClass - Trying fallback backend
+Port
+Port - [LIB]: [33mUSB enumeration error: exception: access violation reading 0x0000000000000000 - retrying...[0m
+.Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT6765/MT8768t(Helio P35/G35)
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11002000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212000
+Preloader - 	Var1:			0x25
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x766
+Preloader - Target config:		0xe5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		False
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	True
+Preloader - 	Mem read auth:		True
+Preloader - 	Mem write auth:		True
+Preloader - 	Cmd 0xC8 blocked:	False
+Preloader - Get Target info
+Preloader - BROM mode detected.
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xca00
+Preloader - 	SW Ver:			0x0
+Preloader - ME_ID:			4F2FBA3F2647300B17F9888B3FF02AFE
+Preloader - SOC_ID:			0E78F4F1C8A7E330EF8823AA9CCB54E3DD7ECDA5A73FCC26906C139334E64934
+Preloader
+Preloader - [LIB]: [33mAuth file is required. Use --auth option.[0m
+DaHandler - Device is protected.
+DaHandler - Device is in BROM-Mode. Bypassing security.
+PLTools - Loading payload from mt6765_payload.bin, 0x264 bytes
+Exploitation - Kamakiri Run
+Exploitation - Done sending payload...
+PLTools - Successfully sent payload: C:\Users\VIVOBOOK PRO\mtkclient\mtkclient\payloads\mt6765_payload.bin
+Port - Device detected :)
+DaHandler
+DaHandler - [LIB]: [33mDevice is in BROM mode. No preloader given, trying to dump preloader from ram.[0m
+DAXFlash - Uploading xflash stage 1 from MTK_DA_V5.bin
+XFlashExt - Patching da1 ...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "hash_check" in preloader
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - DA version anti-rollback patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Sending emi data ...
+DAXFlash - DRAM setup passed.
+DAXFlash - Sending emi data succeeded.
+DAXFlash - Uploading stage 2...
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - EMMC FWVer:      0x0
+DAXFlash - EMMC ID:         DH6DAB
+DAXFlash - EMMC CID:        15010044483644414208a3820625870b
+DAXFlash - EMMC Boot1 Size: 0x400000
+DAXFlash - EMMC Boot2 Size: 0x400000
+DAXFlash - EMMC GP1 Size:   0x0
+DAXFlash - EMMC GP2 Size:   0x0
+DAXFlash - EMMC GP3 Size:   0x0
+DAXFlash - EMMC GP4 Size:   0x0
+DAXFlash - EMMC RPMB Size:  0x1000000
+DAXFlash - EMMC USER Size:  0xe8f800000
+DAXFlash - Starting DA extensions ...
+DAXFlash - Extensions were accepted. Jumping to extensions...
+DAXFlash - Boot to succeeded.
+DAXFlash - DA Extensions successfully added at 0x4fff0000
+Main - Handling da commands ...
+Done |----------| 2.0% Write: (0x200000/0x6200000),0.00 MB/sProgress: |----------| 4.1% Write: (0x400000/0x6200000), 3.47 MB/s 25s left Progress: |█---------| 6.1% Write: (0x600000/0x6200000), 1.99 MB/s 32s left Progress: |█---------| 8.2% Write: (0x800000/0x6200000), 1.88 MB/s 35s left Progress: |█---------| 10.2% Write: (0xA00000/0x6200000), 1.92 MB/s 36s left Progress: |█---------| 12.2% Write: (0xC00000/0x6200000), 1.89 MB/s 37s left Progress: |█---------| 14.3% Write: (0xE00000/0x6200000), 1.91 MB/s 37s left Progress: |██--------| 16.3% Write: (0x1000000/0x6200000), 1.94 MB/s 37s left Progress: |██--------| 18.4% Write: (0x1200000/0x6200000), 1.84 MB/s 37s left Progress: |██--------| 20.4% Write: (0x1400000/0x6200000), 1.94 MB/s 36s left Progress: |██--------| 22.4% Write: (0x1600000/0x6200000), 1.86 MB/s 36s left Progress: |██--------| 24.5% Write: (0x1800000/0x6200000), 1.9 MB/s 35s left Progress: |███-------| 26.5% Write: (0x1A00000/0x6200000), 1.81 MB/s 35s left Progress: |███-------| 28.6% Write: (0x1C00000/0x6200000), 1.82 MB/s 34s left Progress: |███-------| 30.6% Write: (0x1E00000/0x6200000), 1.84 MB/s 33s left Progress: |███-------| 32.7% Write: (0x2000000/0x6200000), 1.85 MB/s 32s left Progress: |███-------| 34.7% Write: (0x2200000/0x6200000), 1.79 MB/s 32s left Progress: |████------| 36.7% Write: (0x2400000/0x6200000), 1.88 MB/s 31s left Progress: |████------| 38.8% Write: (0x2600000/0x6200000), 1.9 MB/s 30s left Progress: |████------| 40.8% Write: (0x2800000/0x6200000), 1.84 MB/s 29s left Progress: |████------| 42.9% Write: (0x2A00000/0x6200000), 1.84 MB/s 28s left Progress: |████------| 44.9% Write: (0x2C00000/0x6200000), 1.88 MB/s 27s left Progress: |█████-----| 46.9% Write: (0x2E00000/0x6200000), 1.88 MB/s 26s left Progress: |█████-----| 49.0% Write: (0x3000000/0x6200000), 1.89 MB/s 25s left Progress: |█████-----| 51.0% Write: (0x3200000/0x6200000), 1.73 MB/s 24s left Progress: |█████-----| 53.1% Write: (0x3400000/0x6200000), 1.54 MB/s 23s left Progress: |██████----| 55.1% Write: (0x3600000/0x6200000), 1.57 MB/s 23s left Progress: |██████----| 57.1% Write: (0x3800000/0x6200000), 1.69 MB/s 22s left Progress: |██████----| 59.2% Write: (0x3A00000/0x6200000), 1.53 MB/s 21s left Progress: |██████----| 61.2% Write: (0x3C00000/0x6200000), 1.76 MB/s 20s left Progress: |██████----| 63.3% Write: (0x3E00000/0x6200000), 1.94 MB/s 19s left Progress: |███████---| 65.3% Write: (0x4000000/0x6200000), 1.89 MB/s 18s left Progress: |███████---| 67.3% Write: (0x4200000/0x6200000), 1.9 MB/s 16s left Progress: |███████---| 69.4% Write: (0x4400000/0x6200000), 1.88 MB/s 15s left Progress: |███████---| 71.4% Write: (0x4600000/0x6200000), 1.86 MB/s 14s left Progress: |███████---| 73.5% Write: (0x4800000/0x6200000), 1.95 MB/s 13s left Progress: |████████--| 75.5% Write: (0x4A00000/0x6200000), 1.81 MB/s 12s left Progress: |████████--| 77.6% Write: (0x4C00000/0x6200000), 1.84 MB/s 11s left Progress: |████████--| 79.6% Write: (0x4E00000/0x6200000), 1.88 MB/s 10s left Progress: |████████--| 81.6% Write: (0x5000000/0x6200000), 1.87 MB/s 09s left Progress: |████████--| 83.7% Write: (0x5200000/0x6200000), 1.74 MB/s 08s left Progress: |█████████-| 85.7% Write: (0x5400000/0x6200000), 1.81 MB/s 07s left Progress: |█████████-| 87.8% Write: (0x5600000/0x6200000), 1.85 MB/s 06s left Progress: |█████████-| 89.8% Write: (0x5800000/0x6200000), 1.86 MB/s 05s left Progress: |█████████-| 91.8% Write: (0x5A00000/0x6200000), 1.81 MB/s 04s left Progress: |█████████-| 93.9% Write: (0x5C00000/0x6200000), 1.81 MB/s 03s left Progress: |██████████| 95.9% Write: (0x5E00000/0x6200000), 1.83 MB/s 02s left Progress: |██████████| 98.0% Write: (0x6000000/0x6200000), 1.85 MB/s 01s left Progress: |██████████| 100.0% Write: (0x6200000/0x6200000), 1.91 MB/s  
+Wrote \\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\twrp\release-20261211-1005\TWRP-3.6.0_11-RMX2180-20261211-1005-magiskboot.img to sector 2112 with sector count 200704.
