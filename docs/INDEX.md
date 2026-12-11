@@ -4,6 +4,7 @@ Indeks terpadu untuk seluruh dokumentasi, modul Magisk, skrip, hash referensi, d
 
 ## Panduan Utama (`docs/guides/`)
 - `docs/WORKFLOW.md` — **Runbook lengkap**: peta repo, semua alur kerja terverifikasi (BROM, repack, flash, modul, reproduksi factory reset, backup komunitas) + tabel troubleshooting. Mulai dari sini untuk pekerjaan baru.
+- `docs/guides/TRIMMED_FIRMWARE_RESEARCH.md` — Riset firmware trim permanen (repack super + resign vbmeta/dm-verity) untuk varian clean tanpa Magisk: inventaris backup, struktur AVB device, dan rencana bedah offline.
 - `docs/guides/01-brom-backup-and-recovery.md` — Alur BROM `mtkclient`, perilaku `fastboot_unlock_verify fail`, trik tombol recovery 2-tahap, struktur `para.bin`, dan troubleshooting.
 - `docs/guides/02-permanent-twrp-and-root-tradeoffs.md` — Analisis `vendor_flash_recovery.rc`, modul `keep_twrp`, alasan Magisk (*systemless*), serta tradeoff Root vs Unroot vs Custom ROM.
 - `docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md` — Peta 13 partisi logis `super`, inventaris paket debloat aman `RMX2180_11_C.13`, dan roadmap Custom ROM `RMX2185` unified.
