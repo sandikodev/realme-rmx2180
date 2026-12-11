@@ -615,3 +615,20 @@ dengan backup 9 Desember.
 - Flashing BELUM dilakukan dan menunggu keputusan/perintah eksplisit;
   urutan di README rilis (fastbootd, super, vbmeta_system, boot stock,
   vbmeta, reboot — tanpa flag disable apa pun).
+
+## Follow-up 2026-12-12 — modul diperbaiki, firmware WhatsApp carve-out, rebuild total
+
+- Debloat: SmartDrive/SystemClone `app/`→`priv-app/` (sebelumnya tidak
+  pernah ter-masking), entri priv-app/OpenID dihapus; `verify_modules.sh`
+  diperluas; zip debloat baru `8ec3e519...57120`, adblock/keep_twrp sama
+  persis (deterministik). Bundle TWRP diperbarui (zip `06022c24...bd36`);
+  `verify_release.sh` ALL PASS.
+- Firmware trim: staging `/my_preload/del-app` diekspansi per-child,
+  hanya stub WhatsApp yang dipertahankan (kebijakan modul), sisanya
+  dihapus; gate baru gagal bila stub ikut terhapus. Rilis baru
+  `release-trim-20261212-0050` (super `911a028b...`, vbmeta_system
+  `7af344db...`, vbmeta+boot tidak berubah); rilis 2351 dihapus.
+  Unpack-ulang hasil repack terverifikasi (hashtree cocok, whatsapp
+  tersisa sendiri di del-app, guardrail utuh).
+- Tersisa murni on-device: test-flash trim, toggle Systemless Hosts,
+  verifikasi applied-count modul baru. Tidak ada sisa offline.

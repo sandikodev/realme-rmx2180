@@ -104,10 +104,13 @@ dan panduan komunitas MTK (Hovatek chained-vbmeta) / JTech super repacking.
 ### Flashing (setelah backup BROM segar tersedia)
 
 Urutan aman: `fastbootd` → flash `super` → flash `vbmeta_system` →
-flash `vbmeta` → reboot. Jangan wipe userdata khusus untuk trim ini
+flash `boot` (stock OFP dari paket rilis — **wajib**, chain loc 3
+menunjuk kunci stock dan boot Magisk akan gagal verifikasi) →
+flash `vbmeta` → reboot, tanpa `--disable-verity`/`--disable-verification`.
+Jangan wipe userdata khusus untuk trim ini
 (pkg yang hilang dari system akan hilang dari PM saat boot; data user
-tetap). Siapkan jalur pulang: flash ulang super+vbmeta stock dari
-`firmware/extracted/c13/images/` atau restore BROM (twi backup Dec 9).
+tetap). Siapkan jalur pulang: flash ulang super+vbmeta+boot stock dari
+`firmware/extracted/c13/images/` atau restore BROM/TWRP (Dec 9/11).
 
 ## 4. Tooling: yang sudah ada vs yang harus diambil
 
@@ -224,3 +227,44 @@ Hasil: `firmware/release-trim-20261211-2351/` (gitignored, artefak lokal):
 - Flashing belum dilakukan (build offline saja, sesuai rencana):
   `fastbootd` → `super` → `vbmeta_system` → `boot` → `vbmeta` →
   reboot, tanpa `--disable-verity/--disable-verification`.
+
+## Addendum 2026-12-12 — semua sisa dikerjakan; rilis 2351 digantikan 0050
+
+Follow-up atas pertanyaan "apa yang ditolak / apa yang harus diperbaiki":
+
+- **Modul debloat diperbaiki** (`post-fs-data.sh`): `SmartDrive` &
+  `SystemClone` dipindah ke path nyata `/my_stock/priv-app/...`
+  (sebelumnya `/app/...` yang absen → tidak pernah ter-masking), entri
+  hantu `/my_stock/priv-app/OpenID` dihapus (hanya `app/OpenID` yang
+  ada di C.13). Daftar kini 96 target, semuanya terkonfirmasi ada di
+  sumber firmware. `verify_modules.sh` kini juga memeriksa masking
+  SmartDrive/SystemClone/OpenID. Zip deterministik direbuild:
+  debloat `8ec3e519cafbfebff275fd2201a647b92bc02ad8cbbcfd97c676b98d05857120`
+  (adblock/keep_twrp tidak berubah — builder terbukti reproduksibel),
+  salinan di bundle TWRP diperbarui dan bundle zip direbuild
+  (`06022c24ac45bf7a17bce9d291cd73ea2733fadbb4b04f6c642952785e52bd36`);
+  `verify_release.sh` ALL PASS.
+- **WhatsApp stub dipertahankan di firmware trim**: `/my_preload/del-app`
+  kini diekspansi per-child dan semua anak kecuali `whatsapp`
+  dihapus; ada gate yang gagal-keras bila stub WhatsApp ikut terhapus.
+  Konsisten dengan kebijakan modul "jangan pernah sentuh WhatsApp".
+- **Rilis baru** `firmware/release-trim-20261212-0050/` menggantikan
+  `...-20261211-2351` (dihapus dari disk agar tidak ada yang ter-flash
+  keliru). 107 target terkonfirmasi hilang (96 modul + 10 anak
+  del-app my_preload + del-app my_region). Hash:
+  `super.img` `911a028b7d1b17c8d92840c9e708564911b57d452b71cb43b3be3bd9d3e1f49f`,
+  `vbmeta_system.img` `7af344db7b7f5691f1981957c0ca6c208ef0c46f9fe2e5aab6bbed3d5862945f`,
+  `vbmeta.img` `453c1b51...cfb262` (tidak berubah), `boot.img` `9afe3d28...7379bf58`.
+  Catatan reproduktibilitas: root digest system/product berbeda antar-run
+  (metadata timestamps ext4 yang disentuh debugfs/e2fsck) — setiap run
+  tetap terverifikasi self-consistent penuh termasuk unpack-ulang hasil
+  repack; top vbmeta dan boot deterministik.
+- Verifikasi independen rilis 0050: super di-unpack ulang,
+  vbmeta_system/vendor/boot terverifikasi terhadap partisi hasil repack,
+  `del-app` hanya menyisakan `whatsapp/whatsapp.apk`, GoogleRestore+
+  OobConfig utuh.
+- **Yang tersisa hanya yang memang butuh device & manusia**: test-flash
+  firmware trim (dengan rollback siap), menyalakan toggle Systemless
+  Hosts di app Magisk + reboot, dan verifikasi on-device modul yang
+  diperbaiki (angka `applied=` kini harus naik 2 untuk SmartDrive+
+  SystemClone). Tidak ada pekerjaan offline yang tertunda.

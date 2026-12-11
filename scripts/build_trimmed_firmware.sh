@@ -96,7 +96,10 @@ targets = [t.replace("/my_stock/app/SmartDrive", "/my_stock/priv-app/SmartDrive"
               .replace("/my_stock/app/SystemClone", "/my_stock/priv-app/SystemClone") for t in targets]
 # Guardrail: never trim OOBE-critical packages.
 targets = [t for t in targets if "GoogleRestore" not in t and "OobConfig" not in t]
-# Preload staging dirs installed to /data/app during OOBE:
+# Preload staging dirs installed to /data/app during OOBE. The
+# WhatsApp stub inside /my_preload/del-app/whatsapp is PRESERVED
+# (expanded per-child in the trim loop below): established module
+# policy is to never touch WhatsApp, a user-chosen messenger.
 extra = ["/my_preload/del-app", "/my_region/del-app"]
 all_targets = targets + extra
 
@@ -147,7 +150,23 @@ for part, items in sorted(by_part.items()):
     img = unpacked / f"{part}.img"
     cmds = []
     removed = absent = 0
+    expanded = []
     for full, rel in items:
+        if full == "/my_preload/del-app":
+            kept = []
+            for name, _mode in dbg_ls(img, "/del-app"):
+                if name in (".", ".."):
+                    continue
+                if name == "whatsapp":
+                    kept.append(name)
+                    continue
+                expanded.append((f"/my_preload/del-app/{name}", f"del-app/{name}"))
+            print(f"PRESERVE {part} <- /my_preload/del-app/{kept} (WhatsApp stub, module policy)")
+            if not kept:
+                raise SystemExit("expected whatsapp stub inside /my_preload/del-app not found - refusing to guess")
+        else:
+            expanded.append((full, rel))
+    for full, rel in expanded:
         vpath = "/" + rel
         parent = os.path.dirname(vpath) or "/"
         listing = dbg_ls(img, parent)
@@ -202,6 +221,13 @@ for critical in ("GoogleRestore", "OobConfig"):
     if critical not in heytap_names:
         raise SystemExit(f"GUARDRAIL VIOLATION: {critical} missing from my_heytap/priv-app")
 print("guardrail: GoogleRestore + OobConfig still present in my_heytap/priv-app")
+wa_names = [n for n, m in dbg_ls(unpacked / "my_preload.img", "/del-app")]
+if "whatsapp" not in wa_names:
+    raise SystemExit("GUARDRAIL VIOLATION: WhatsApp stub /my_preload/del-app/whatsapp was trimmed")
+wa_files = [n for n, m in dbg_ls(unpacked / "my_preload.img", "/del-app/whatsapp")]
+if "whatsapp.apk" not in wa_files:
+    raise SystemExit(f"GUARDRAIL VIOLATION: whatsapp.apk missing, found {wa_files}")
+print(f"guardrail: WhatsApp stub preserved in /my_preload/del-app (remaining: {wa_names})")
 PYEOF
 
 echo "== add hashtree footers (system/product, stock salts/props, testkey) =="
@@ -454,6 +480,10 @@ Contents:
   boot.img          stock C.13 boot (footer signed with stock key, so the
                     boot chain above verifies; flash it unless your boot
                     is already stock-signed)
+
+The WhatsApp OOBE stub (/my_preload/del-app/whatsapp/whatsapp.apk) is
+preserved - module policy is to never touch WhatsApp; all other
+del-app preload staging is removed.
 
 dtbo is NOT included and must NOT be modified: the stock dtbo AVB
 descriptor is stale w.r.t. the MTK-signed dtbo blob (verified: its
