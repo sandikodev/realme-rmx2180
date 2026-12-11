@@ -176,3 +176,51 @@ tetap). Siapkan jalur pulang: flash ulang super+vbmeta stock dari
   di daftar modul menunjuk `app/` yang tidak ada — lokasi sebenarnya
   `my_stock/priv-app/SmartDrive` & `priv-app/SystemClone` (entry modul
   lama tidak pernah ter-masking; trim firmware memakai path yang benar).
+
+## Addendum 2026-12-11 malam — build offline SELESAI, keputusan dtbo
+
+Script: `scripts/build_trimmed_firmware.sh` (satu alur, semua gate gagal-keras).
+Hasil: `firmware/release-trim-20261211-2351/` (gitignored, artefak lokal):
+
+| File | SHA256 |
+| :--- | :--- |
+| `super.img` | `36618acf454c5af758c0cd2a956e217b1e3d43a220f76ff52476161d25e303eb` |
+| `vbmeta_system.img` | `2a5340c38b70f73d9e93c133e3f8c8c4b90ec534ed5783514ba5e49ae2a6c77a` |
+| `vbmeta.img` | `453c1b51c8c0b1e8d8ec5a55f2d1a68e960ddf3659ea0004549a2c3300cfb262` |
+| `boot.img` (stock OFP) | `9afe3d28eabdbc7c2f6f1be61c742c91982a970a46d4aae50970f0bc7379bf58` |
+
+- Trim: 98 target terkonfirmasi hilang dari image (semua kecuali
+  `/my_stock/priv-app/OpenID` yang memang absen di sumber — duplikatnya
+  di `app/OpenID` yang terhapus), termasuk staging preload
+  `/my_preload/del-app` + `/my_region/del-app`. Guardrail lolos:
+  `GoogleRestore` + `OobConfig` masih di `my_heytap/priv-app`.
+- Geometri super identik stock (lpdump raw hasil sparse→raw dibanding
+  lpdump sumber: 13 partisi, ukuran sama persis). Verifikasi offline
+  penuh lolos: hashtree system+product (root digest baru, FEC roots 0),
+  vbmeta_vendor, footer boot stock, tanda tangan top vbmeta testkey +
+  chain loc 2/3/4 + props identik stock, e2fsck bersih, DAN unpack-ulang
+  super hasil repack lalu verifikasi ulang terhadap vbmeta yang dikirim
+  (gate end-to-end atas artefak rilis, bukan hanya image sebelum repack).
+- **dtbo tidak disentuh sama sekali** (tidak ada `dtbo.img` di rilis):
+  deskriptor hash dtbo stock disalin verbatim ke top vbmeta baru.
+  Investigasi 2026-12-11: digest stock `053dffa9...` (salt `c78db6a7...`,
+  image_size 206416) tidak cocok dengan `SHA256(salt||data)` — bukan
+  untuk OFP `dtbo.img`, bukan untuk dump BROM device, bukan untuk
+  prefix berapa pun (di-brute-force per byte) maupun varian
+  salt terbalik/hex/no-salt. OFP vs BROM hanya berbeda 255 byte di
+  blob tanda-tangan MTK setelah tabel DT (offset 206157+). Kesimpulan:
+  deskriptor OEM stale terhadap blob MTK; device stock boot dengan
+  deskriptor itu apa adanya, jadi mempertahankannya verbatim adalah
+  semantik pabrik yang paling aman. Menghitung ulang atas OFP +
+  mem-flash dtbo ber-footer AVB ditolak karena mengubah partisi dtbo
+  tanpa manfaat yang terbukti.
+- `boot.img` stock OFP ikut di rilis dan **wajib di-flash** bersama
+  paket ini: chain `boot` (loc 3) menunjuk kunci stock, sedangkan boot
+  Magisk di device (dump BROM) membawa deskriptor hash stock yang sama
+  atas data kernel/ramdisk yang berbeda — dengan top vbmeta flags=0
+  verifikasi chain boot akan gagal bila boot Magisk dipertahankan.
+  Firmware trim memang varian tanpa Magisk; pengguna yang ingin tetap
+  Magisk silakan pakai jalur modul debloat yang sudah rilis.
+- Flashing belum dilakukan (build offline saja, sesuai rencana):
+  `fastbootd` → `super` → `vbmeta_system` → `boot` → `vbmeta` →
+  reboot, tanpa `--disable-verity/--disable-verification`.

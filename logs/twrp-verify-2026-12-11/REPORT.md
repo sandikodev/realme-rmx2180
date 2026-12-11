@@ -587,3 +587,31 @@ dengan backup 9 Desember.
   source AOSP (nmeum/android-tools 37.0.1 + fmt 11 lokal) ke `tools/android-lp/`;
   avbtool+testkey dari clone platform/external/avb ke `tools/avb/`.
   Riset lengkap + rencana bedah di `docs/guides/TRIMMED_FIRMWARE_RESEARCH.md`.
+
+## Firmware trim offline SELESAI dibangun — belum di-flash (2026-12-11 malam)
+
+- `scripts/build_trimmed_firmware.sh` menjalankan seluruh pipeline secara
+  bersih (exit 0): verifikasi hash super sumber TWRP, capture geometri,
+  lpunpack, trim via debugfs (bukan loop-mount — kernel WSL menolak
+  RDWR mount image OEM `csum_seed`), gate pasca-trim (98 target hilang,
+  GoogleRestore/OobConfig utuh), regenerasi hashtree system+product
+  (salt stock, testkey, tanpa FEC), vbmeta_system testkey, top vbmeta
+  testkey dengan chain vbmeta_system=testkey / vbmeta_vendor+boot=stock
+  dan deskriptor dtbo stock disalin verbatim, lpmake sparse geometri
+  identik, lalu verifikasi offline penuh.
+- Rilis: `firmware/release-trim-20261211-2351/` — super.img
+  `36618acf...`, vbmeta_system.img `2a5340c3...`, vbmeta.img
+  `453c1b51...`, boot.img stock `9afe3d28...` (+ README flash dan
+  SHA256SUMS; `sha256sum -c` OK). dtbo sengaja tidak ada di paket:
+  digest dtbo stock terbukti stale terhadap OFP maupun dump BROM
+  device di semua varian hashing yang diuji, dan dipertahankan apa
+  adanya (semantik pabrik).
+- Verifikasi independen ekstra di luar script: super rilis di-unpack
+  ulang (sparse→raw→lpunpack) dan vbmeta_system/vbmeta_vendor/boot
+  yang dikirim terverifikasi terhadap partisi hasil repack; spot-check
+  debugfs (del-app hilang di my_preload+my_region, Velvet/GnssDebugReport/
+  OTA/SmartDrive/SystemClone hilang, GoogleRestore+OobConfig ada);
+  e2fsck bersih di 7 partisi yang disentuh. Scratch verifikasi dihapus.
+- Flashing BELUM dilakukan dan menunggu keputusan/perintah eksplisit;
+  urutan di README rilis (fastbootd, super, vbmeta_system, boot stock,
+  vbmeta, reboot — tanpa flag disable apa pun).
