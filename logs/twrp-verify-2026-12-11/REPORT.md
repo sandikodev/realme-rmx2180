@@ -672,3 +672,28 @@ satu-satunya rumah adalah `~/realme-rmx2180` (peta lengkap: `STRUCTURE.md`).
 - Bundle TWRP direbuild mengikuti edit README_RELEASE (hash baru
   `9c90e828...`, menggantikan `06022c24...`); `verify_release.sh`
   ALL PASS pasca-restrukturisasi.
+
+## Fastboot Windows Code 28 diperbaiki — fastbootd TWRP terverifikasi (2026-12-12)
+
+- Gejala: `adb reboot bootloader` hanya menampilkan teks orange state
+  sesaat lalu restart dan boot sistem (logo realme); `reboot fastboot`
+  pun tak pernah ter-enumerasi (60 detik terpantau kosong);
+  bootreason terakhir polos `reboot`. Di TWRP fastbootd pun
+  `fastboot devices` kosong.
+- Akar masalah terverifikasi via Device Manager/PnP: device hadir
+  sebagai `USB\VID_18D1&PID_4EE0\SWYHEY99CQTS95N7` dengan Status Error,
+  **ProblemCode 28 (CM_PROB_FAILED_INSTALL)** — driver antarmuka
+  fastboot tidak pernah terpasang di host ini (tidak ada paket Google
+  USB Driver di SDK maupun driver store). Mode ADB bisa karena driver
+  ADB-nya terpasang; LK dan fastbootd TWRP sama-sama timeout handshake
+  USB lalu fallback boot sistem.
+- Perbaikan: Google USB Driver r13 diunduh ke repo
+  (`tools/google-usb-driver/`, INF memuat entri persis
+  `SingleBootLoaderInterface = VID_18D1&PID_4EE0`), diinstall ke
+  driver store via pnputil elevated (staging %TEMP% dihapus lagi;
+  tidak ada artefak proyek tertinggal di Windows). Hasil: Status OK,
+  Class AndroidUsbDeviceClass, "Android Bootloader Interface",
+  `fastboot devices` menampilkan serial; getvar dari fastbootd TWRP:
+  product RMX2180, is-userspace yes, unlocked yes.
+- Device ditinggalkan standby di fastbootd TWRP, siap flash trim atas
+  perintah pengguna; belum ada flashing dilakukan pada sesi ini.

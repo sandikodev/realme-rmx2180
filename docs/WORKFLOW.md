@@ -128,12 +128,37 @@ Build zip-nya selalu lewat `make modules` (deterministik) — jangan zip manual.
    (`persist`, `seccfg`, `nv*`, `protect*`, `proinfo`) **tidak** boleh
    di-restore ke device lain — hanya untuk device yang sama.
 
+## Alur G — Flash firmware trim (super dinamis, via fastbootd)
+
+Prasyarat: driver fastboot Windows terpasang (lihat Troubleshooting
+baris Code 28) — tanpa itu `fastboot devices` selalu kosong dan LK
+timeout balik ke sistem. Jalur terverifikasi 2026-12-12: **fastbootd
+milik TWRP** (Advanced → Fastboot; `is-userspace: yes`), yang
+mem-bypass jalur LK→fastboot yang bandel. Dari folder rilis trim
+(`firmware/release-trim-<timestamp>/`, dibaca dari workdir via UNC —
+tidak ada salinan di host Windows):
+
+```text
+fastboot devices                                   # serial harus muncul
+fastboot flash super super.img                     # beberapa menit, jangan cabut USB
+fastboot flash vbmeta_system vbmeta_system.img
+fastboot flash boot boot.img                       # stock; root Magisk hilang by design
+fastboot flash vbmeta vbmeta.img
+fastboot reboot
+```
+
+Boot pertama lebih lama (optimasi aplikasi). Rollback: restore
+selektif donor dari TWRP (`backup/twrp-donor-20261211/`, lihat
+`README_BACKUP.md` di sana) atau flash ulang super/vbmeta/boot stock;
+BROM hanya untuk darurat. Detail peringatan: README di folder rilis trim.
+
 ## Troubleshooting (gejala → penyebab → perbaikan, semua terverifikasi)
 
 | Gejala | Penyebab | Perbaikan |
 | :--- | :--- | :--- |
 | Nama MTP di Explorer masih model lama (`RMX2185`) | Cache node PnP/WPD Windows per VID/PID/serial | Jalankan `scripts/remove_wpd_node.ps1` (admin), cabut-colok; nama digenerasi ulang dari device |
 | Device tampil Code 10 (WPD gagal start) | Driver WPD macet setelah siklus remove/scan atau sesi MTP macet | Cabut-colok, toggle MTP di menu Mount TWRP, atau reboot recovery |
+| `fastboot devices` kosong; `adb reboot bootloader` cuma muncul teks orange sesaat lalu boot sistem lagi | Driver antarmuka fastboot belum terpasang di Windows (Device Manager: **Code 28**, `CM_PROB_FAILED_INSTALL`, `VID_18D1&PID_4EE0`) — LK/fastbootd timeout karena handshake USB gagal; mode ADB tetap bisa karena driver ADB-nya terpasang | Pasang Google USB Driver dari `tools/google-usb-driver/` (README di sana): `pnputil /add-driver` (elevated) + `Update-PnpDevice`; staging instalasi di `%TEMP%` lalu dihapus, artefak proyek tetap hanya di workdir |
 | Wizard macet di *Getting your phone ready…* | Aplikasi restore (`GoogleRestore`) ter-masking → SetupWizard crash-loop `ChooseRestoreTokenWrapper` | Cabut `GoogleRestore`+`OobConfig` dari masking (sudah menjadi guardrail permanen modul) |
 | Layar *Verify your device / Find this name…* | Pairing D2D Google menunggu device sumber yang memang tidak ada | *Having trouble?* → *Can't complete these steps* → Skip sign-in |
 | `twrp install <zip>` ERROR: 1 "Please install Magisk v18.0+!" | `/data/adb/magisk/util_functions.sh` belum ada (Magisk app belum pernah dibuka pasca-wipe) | Buka aplikasi Magisk sekali lalu ulangi (Alur D) |

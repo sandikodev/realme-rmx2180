@@ -41,6 +41,7 @@ BROM via UNC `\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\…`).
 │   │   └── src/               # cache tarball sumber (android-tools 37.0.1 + fmt 11.2.0) untuk rebuild offline
 │   ├── avb/                   # clone platform/external/avb @ 8b471bd (tanpa .git, vendored)
 │   ├── magisk/                # APK Magisk kanonis v31.1 (+ README hash)
+│   ├── google-usb-driver/     # paket driver fastboot Windows (zip + extract; pasang 1x, lihat README di sana)
 │   ├── mtkclient/             # vendored @ f591dcf (tanpa .git)
 │   └── oppo_decrypt/
 ├── backup/                    # SEMUA payload backup (gitignored, privat per-device)

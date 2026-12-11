@@ -10,6 +10,7 @@ magisk/*.img
 *.zip
 *.ab
 tools/magisk/*.apk
+tools/google-usb-driver/usb_driver/
 logs/twrp-verify-*/device-test/
 
 # Large raw logs (keep SESSION_LOG if desired, ignore raw BROM dump log)
