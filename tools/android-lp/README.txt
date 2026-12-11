@@ -16,3 +16,11 @@ Build notes:
 
 These binaries are gitignored build artifacts; rebuild with the steps
 above (or document your own provenance if you substitute binaries).
+
+Source cache (restructure 2026-12-12, replaces the former
+~/android-tools-build scratch dir):
+  src/android-tools-37.0.1.tar.xz  SHA256 bf9647dd...c37cc03 (as above)
+  src/fmt-11.2.0.zip               SHA256 203eb4e8aa0d746c62d8f903df58e0419e3751591bb53ff971096eaa0ebd4ec3
+Extract the tarball to a scratch build dir inside this repo (e.g.
+tools/android-lp/build-src/, gitignored) when rebuilding; do not
+extract or build anywhere on the Windows host.

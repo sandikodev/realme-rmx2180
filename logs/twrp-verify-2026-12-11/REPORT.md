@@ -648,3 +648,27 @@ dengan backup 9 Desember.
   (tidak untuk super.img sparse trim); BROM/mtkclient hanya jalur
   darurat/unbrick. Test-flash belum dijalankan, menunggu pengguna siap
   fisik dengan device (flash boot stock = root hilang by design).
+
+## Restrukturisasi kebersihan workspace (2026-12-12)
+
+Atas instruksi pengguna: tidak ada artefak proyek di host Windows lagi;
+satu-satunya rumah adalah `~/realme-rmx2180` (peta lengkap: `STRUCTURE.md`).
+- Salinan Windows kemarin (donor TWRP + paket trim) dihapus setelah
+  versi repo terverifikasi; dump BROM 11 Des & set 9 Des dipindah ke
+  `backup/` repo dan diverifikasi ulang di lokasi baru (11 Des semua
+  OK; 9 Des 341/341 OK via manifest ternormalisasi), lalu folder
+  Windows-nya dihapus beserta belasan skrip `.ps1` probe liar di home
+  root Windows dan salinan di platform-tools. Script `backup_brom.ps1`
+  kini menulis langsung ke workdir via UNC.
+- Donor TWRP dipindah dari dalam folder rilis ke
+  `backup/twrp-donor-20261211/` (hash super dari lokasi baru cocok
+  `db89ac9c...`); semua referensi live diperbarui.
+- Dipangkas: `firmware/build-trim` (±34GB scratch), `twrp/out/`,
+  shard super/userdata/cache/oppo_custom di extracted (±11GB,
+  regenerable dari ZIP OFP), `.git` vendored mtkclient+avb,
+  `~/android-tools-build` (tarball sumber kini di
+  `tools/android-lp/src/`, hash android-tools cocok `bf9647dd...`),
+  seluruh `/tmp/opencode`. Total repo ±85GB → ±36GB.
+- Bundle TWRP direbuild mengikuti edit README_RELEASE (hash baru
+  `9c90e828...`, menggantikan `06022c24...`); `verify_release.sh`
+  ALL PASS pasca-restrukturisasi.

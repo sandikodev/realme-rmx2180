@@ -12,6 +12,6 @@ modules: ## Rebuild all Magisk module zips deterministically (+ hashes)
 verify-release: ## Verify release folder integrity (checksums, zip contents, script syntax)
 	bash scripts/verify_release.sh
 
-clean-scratch: ## Remove local scratch build dirs under /tmp/opencode
-	rm -rf /tmp/opencode/twrp-repack-build /tmp/opencode/inspect-* /tmp/opencode/verifytest
+clean-scratch: ## Remove regenerable scratch (firmware/build-trim, /tmp/opencode stems)
+	rm -rf firmware/build-trim /tmp/opencode/twrp-repack-build /tmp/opencode/inspect-* /tmp/opencode/verifytest
 	@echo "scratch cleaned"

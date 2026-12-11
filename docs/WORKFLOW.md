@@ -48,7 +48,7 @@ foldernya), device bisa masuk mode BROM (lihat `docs/guides/01-...`).
 
 ```powershell
 # PowerShell (Windows), device terhubung & terdeteksi mtkclient:
-.\scripts\backup_brom.ps1   # output ke Backup-RMX2180-<yyyyMMdd>\brom\partitions\ + SHA256SUMS.txt
+.\scripts\backup_brom.ps1   # output langsung ke ~/realme-rmx2180/backup/brom-<yyyyMMdd>/partitions\ + SHA256SUMS.txt (via UNC; tidak ada artefak disimpan di host Windows)
 ```
 
 Hasil dump adalah data unik per-device (kalibrasi `nvram/persist/seccfg`
@@ -63,7 +63,10 @@ bash scripts/repack_twrp_magiskboot.sh   # dari root repo
 Script memverifikasi hash image dasar, mem-patch hanya 5 file config,
 merepack dengan kernel/DTB/DTBO yang tidak berubah, dan gagal keras bila
 hasilnya melebihi partisi recovery (102.760.448 byte) atau ruang disk
-workdir kurang dari 1,5GB. Output: `twrp/out/TWRP-...-<timestamp>-magiskboot.img`.
+workdir kurang dari 1,5GB. Output: `twrp/out/TWRP-...-<timestamp>-magiskboot.img`
+(folder dibuat script bila belum ada; salinan final kanonis selalu di
+folder rilis `twrp/release-<timestamp>/`, dan `twrp/out/` boleh
+dihapus kapan pun karena bisa dibuat ulang).
 
 ## Alur C — Flash TWRP (metode terverifikasi)
 

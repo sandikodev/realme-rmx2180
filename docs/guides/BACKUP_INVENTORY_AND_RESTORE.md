@@ -1,7 +1,9 @@
 # Backup Inventory & Restore Readiness (RMX2180 / RMX2180_11_C.13)
 
-Generated: 2026-12-09 (verification run from WSL/Linux against Windows backup folder)
-Backup root: `C:\Users\VIVOBOOK PRO\Backup-RMX2180-20261209\`
+Generated: 2026-12-09 (verification run from WSL/Linux against the backup folder)
+Backup root (since restructure 2026-12-12): `backup/device-backup-20261209/`
+in this repo (341/341 re-verified after the move; nothing is stored on the
+Windows host anymore — see `STRUCTURE.md` at repo root).
 
 ## 1) Integrity verification (DONE)
 
@@ -69,24 +71,17 @@ Restorability: **Partial/manual**. Contacts/SMS/settings are text exports (not d
 
 ## 4) How to confirm restore is really possible (safe tests)
 
-### 4.1 Integrity re-check (already passed; can repeat on Windows)
-Windows PowerShell (example for BROM):
-```powershell
-cd "C:\Users\VIVOBOOK PRO\Backup-RMX2180-20261209\brom\partitions"
-Get-FileHash .\boot.bin -Algorithm SHA256
-# Compare with brom\SHA256SUMS.txt value
-```
-Or in WSL (already done):
+### 4.1 Integrity re-check (already passed; repeat anytime in WSL)
 ```bash
-cd "/mnt/c/Users/VIVOBOOK PRO/Backup-RMX2180-20261209" && sha256sum -c SHA256SUMS.txt
-cd "/mnt/c/Users/VIVOBOOK PRO/Backup-RMX2180-20261209/brom" && sha256sum -c SHA256SUMS.txt  # (needs path normalization)
+cd backup/device-backup-20261209 && sha256sum -c SHA256SUMS.linux.txt   # 341/341 (normalized copy; original Windows-format SHA256SUMS.txt kept alongside)
+cd backup/brom-20261211/partitions && sha256sum -c ../SHA256SUMS.txt   # Dec-11 BROM set, all OK
 ```
 
 ### 4.2 Sample restore test (recommended, non-destructive)
 1. Connect phone with ADB enabled.
 2. Create a test folder on phone: `adb shell mkdir -p /sdcard/Download/restore-test`
 3. Push one small file from backup:
-   `adb push "C:\Users\VIVOBOOK PRO\Backup-RMX2180-20261209\sdcard\Download\Magisk-v25.1.apk" /sdcard/Download/restore-test/`
+   `adb push backup/device-backup-20261209/sdcard/Download/Magisk-v25.1.apk /sdcard/Download/restore-test/`
 4. Open/verify the file on phone, then delete the test folder.
 5. Repeat for a photo/doc/WhatsApp media file. This proves the backup copy is readable and restorable.
 

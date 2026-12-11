@@ -9,10 +9,11 @@ image yang dibangun/diflash pada tahap ini.
 
 | Aset | Lokasi | Isi & kegunaan |
 | :--- | :--- | :--- |
-| Backup BROM 2026-12-09 | `C:\Users\VIVOBOOK PRO\Backup-RMX2180-20261209\brom\partitions\` (47 file, 2,0GB) | Dump mentah per-partisi (boot, vbmeta*, dtbo, persist, seccfg, nv*, protect1/2, proinfo, md_udc, metadata, frp, preloader lk/lk2, tee/gz/scp, special_preload, recovery, gpt...). **Tanpa** super/userdata/cache (dilewati skrip). Ini jaring pengaman brick utama; hash terverifikasi 48/48 saat dibuat. |
-| Backup TWRP 2026-12-09 | `...\Backup-RMX2180-20261209\twrp-backup\` (9,6GB) | Nandroid **keadaan stock sebelum debloat** (super 6,9GB, boot, dtbo, vbmeta, nv*, protect*, proinfo, cache, data split). Titik restore stock yang lengkap. |
-| Salinan sdcard 2026-12-09 | `...\Backup-RMX2180-20261209\sdcard\` (140MB) | Isi sdcard saat itu. |
-| Firmware stock C.13 | `firmware/extracted/c13/images/` | Sumber build trim: `boot.img`, `recovery.img`, `dtbo.img`, `vbmeta*.img`, scatter, dan **shard super per-region** (`super.0.*`, `super.1.*`, `super.2.<region>.img`, peta di `super_map.csv`; region ID memakai `super.2.ba52044c.img`). |
+| Backup BROM 2026-12-09 | `backup/device-backup-20261209/brom/partitions\` (47 file, 2,0GB) | Dump mentah per-partisi (boot, vbmeta*, dtbo, persist, seccfg, nv*, protect1/2, proinfo, md_udc, metadata, frp, preloader lk/lk2, tee/gz/scp, special_preload, recovery, gpt...). **Tanpa** super/userdata/cache (dilewati skrip). Ini jaring pengaman brick utama; hash terverifikasi 48/48 saat dibuat dan 341/341 file set-rootnya saat restrukturisasi 2026-12-12. |
+| Backup TWRP 2026-12-09 | `backup/device-backup-20261209/twrp-backup\` (9,6GB) | Nandroid **keadaan stock sebelum debloat** (super 6,9GB, boot, dtbo, vbmeta, nv*, protect*, proinfo, cache, data split). Titik restore stock yang lengkap. |
+| Salinan sdcard 2026-12-09 | `backup/device-backup-20261209/sdcard\` (140MB) | Isi sdcard saat itu. |
+| Backup BROM+TWRP 2026-12-11 | `backup/brom-20261211/partitions\` + `backup/twrp-donor-20261211/` | State debloat terverifikasi pasca-reset (lihat addendum; semua di repo sejak restrukturisasi 2026-12-12, tidak ada di host Windows). |
+| Firmware stock C.13 | `firmware/stock-c13/*.zip` (arsip OFP kanonis) + `firmware/extracted/c13/images/` (input yang dipakai script) | Sumber build trim: `boot.img`, `recovery.img`, `dtbo.img`, `vbmeta*.img`, scatter. Shard super per-region dulu ada di extracted; diprune 2026-12-12 (bisa di-extract ulang dari ZIP OFP; peta region di `super_map.csv`). |
 | Artefak privat sesi ini | `backup/private-device-images-20261211/` (gitignored) | Image uji seccfg/vbmeta_system + stream backup `.ab` — bahan bukti, bukan paket rilis. |
 | Log & bukti audit | `logs/twrp-verify-2026-12-11/` | Laporan verifikasi, analisis pipeline, logcat baseline/audit. |
 

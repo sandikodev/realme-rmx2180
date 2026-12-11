@@ -23,7 +23,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SRC_SUPER="${SRC_SUPER:-$ROOT/twrp/release-20261211-1005/backup-twrp-20261211/2026-12-11--06-06-02/super.emmc.win}"
+SRC_SUPER="${SRC_SUPER:-$ROOT/backup/twrp-donor-20261211/2026-12-11--06-06-02/super.emmc.win}"
 EXPECT_SUPER_SHA256="db89ac9ca5bf4e09a902d59fe8ffabb287fd4809d5195b18d4a79d7c8ecded25"
 LP="$ROOT/tools/android-lp"
 AVB="python3 $ROOT/tools/avb/avbtool.py"

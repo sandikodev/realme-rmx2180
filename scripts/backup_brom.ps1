@@ -2,7 +2,9 @@
 Set-Location "C:\Users\VIVOBOOK PRO\mtkclient"
 $py = "C:\Users\VIVOBOOK PRO\mtkclient\.venv\Scripts\python.exe"
 $mtk = "C:\Users\VIVOBOOK PRO\mtkclient\mtk.py"
-$bromDir = "C:\Users\VIVOBOOK PRO\Backup-RMX2180-$(Get-Date -Format yyyyMMdd)\brom"
+# Artifacts land directly in the WSL workdir (single source of truth);
+# only the mtkclient tool itself lives on the Windows host.
+$bromDir = "\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\backup\brom-$(Get-Date -Format yyyyMMdd)"
 $outDir = "$bromDir\partitions"
 $logFile = "$bromDir\brom_backup.log"
 New-Item -ItemType Directory -Force -Path $outDir,"C:\Users\VIVOBOOK PRO\mtkclient\logs" | Out-Null

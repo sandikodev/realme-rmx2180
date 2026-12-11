@@ -26,24 +26,28 @@ Dokumentasi teknis, modul Magisk, skrip verifikasi, dan artefak inspeksi perangk
 ## Struktur Workspace
 
 ```text
-/home/dev/realme-rmx2180/
+/home/dev/realme-rmx2180/     # SATU rumah untuk semua artefak proyek (tidak ada di host Windows)
 ├── README.md                  # Pintu masuk utama (dokumen ini)
+├── STRUCTURE.md               # Peta struktur kanonis & aturan kebersihan workspace
 ├── docs/
 │   ├── INDEX.md               # Indeks lengkap seluruh dokumen & artefak
+│   ├── WORKFLOW.md            # Runbook utama
 │   ├── guides/                # Panduan teknis field-verified & inventaris backup
 │   ├── hashes/                # SHA256 resmi stock C.13 & TWRP referensi
 │   └── archive/               # Dokumen historis fase pra-unlock (untuk arsip)
-├── logs/                      # Log sesi lengkap & dump log BROM
+├── logs/                      # Laporan audit, logcat bukti, kronologi sesi
 ├── magisk/
-│   ├── modules/               # Modul systemless: keep_twrp & debloat_rmx2180
-│   └── *.img                  # Symlink ke stock C.13 image di firmware/extracted/c13/images/
-├── scripts/                   # Skrip utilitas (ekstraksi OFP, verifikasi TWRP, BROM backup)
-├── tools/                     # Repo tool pihak ketiga (mtkclient, oppo_decrypt)
-├── twrp/                      # Device tree RMX2180 (porting dari RMX2185-base), image referensi, output repack bertimestamp, dan folder rilis komunitas
-├── firmware/                  # Stock firmware C.13 (.zip, .ofp, dan hasil ekstrak)
-├── backup/                    # Slot backup lokal
-└── rom/                       # Slot riset device/gsi/kernel/vendor
+│   ├── modules/               # Sumber modul kanonis: keep_twrp, debloat, adblock
+│   └── ZIPS.sha256            # Hash zip modul hasil builder deterministik
+├── scripts/                   # Satu-satunya rumah skrip kanonis (build, verifikasi, BROM)
+├── tools/                     # Tool vendored (avb, mtkclient, android-lp + cache sumbernya, APK Magisk)
+├── twrp/                      # Device tree, image donor repack, dan folder rilis komunitas
+├── firmware/                  # ZIP OFP sumber, extract secukupnya untuk script, rilis firmware trim
+└── backup/                    # Semua payload backup privat (BROM + TWRP donor, gitignored)
 ```
+
+Peta lengkap, aturan anti-zombie-file, dan daftar yang sengaja
+ganda demi bundle distribusi: **[STRUCTURE.md](STRUCTURE.md)**.
 
 ---
 

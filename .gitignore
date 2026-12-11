@@ -27,8 +27,7 @@ twrp/device-tree/RMX2185-base/
 
 tools/avb/
 
-# TWRP backup payloads (distribution via release assets, not git)
-twrp/release-*/backup-twrp-*/
+# (TWRP/BROM backup payloads live under backup/ - already ignored above)
 
 # Built LP tools (rebuild via docs/WORKFLOW.md Alur build tools)
 tools/android-lp/*
