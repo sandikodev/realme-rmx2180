@@ -58,3 +58,4 @@ ganda demi bundle distribusi: **[STRUCTURE.md](STRUCTURE.md)**.
 3. **[docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md](docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md)** — Peta 13 partisi logis `super`, daftar paket debloat aman `RMX2180_11_C.13`, dan roadmap Custom ROM/GSI.
 4. **[docs/guides/BACKUP_INVENTORY_AND_RESTORE.md](docs/guides/BACKUP_INVENTORY_AND_RESTORE.md)** — Inventaris & verifikasi SHA256 backup BROM (`48/48 OK`) dan sdcard (`341/341 OK`).
 5. **[docs/INDEX.md](docs/INDEX.md)** — Daftar lengkap seluruh file, hash, skrip, dan arsip log sesi.
+6. **[docs/guides/04-journey-c13-brom-to-modules.md](docs/guides/04-journey-c13-brom-to-modules.md)** — Kisah lengkap perjalanan ini sebagai artikel: dari In-Depth Test yang buntu di C.13, penyelamatan via BROM, porting TWRP, kelahiran modul, firmware trim, sampai misteri fastboot dua lapisan yang akhirnya pecah.
