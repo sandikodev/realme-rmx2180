@@ -59,3 +59,4 @@ ganda demi bundle distribusi: **[STRUCTURE.md](STRUCTURE.md)**.
 4. **[docs/guides/BACKUP_INVENTORY_AND_RESTORE.md](docs/guides/BACKUP_INVENTORY_AND_RESTORE.md)** — Inventaris & verifikasi SHA256 backup BROM (`48/48 OK`) dan sdcard (`341/341 OK`).
 5. **[docs/INDEX.md](docs/INDEX.md)** — Daftar lengkap seluruh file, hash, skrip, dan arsip log sesi.
 6. **[docs/guides/04-journey-c13-brom-to-modules.md](docs/guides/04-journey-c13-brom-to-modules.md)** — Kisah lengkap perjalanan ini sebagai artikel: dari In-Depth Test yang buntu di C.13, penyelamatan via BROM, porting TWRP, kelahiran modul, firmware trim, sampai misteri fastboot dua lapisan yang akhirnya pecah.
+7. **[docs/guides/06-realme-ui2-debloat-trim-community.md](docs/guides/06-realme-ui2-debloat-trim-community.md)** — Panduan komunitas 10 langkah memakai firmware trim (prasyarat, unduhan, rute TWRP/BROM, flash, verifikasi, rollback): “Realme UI 2.0 Stock Debloat Peformant Ngacir Stable untuk C15 RMX2180”.
