@@ -569,3 +569,21 @@ cocok dengan pembacaan dd dari TWRP sesi sebelumnya).
 SHA256SUMS.txt disalin ke `backup/brom-20261211/` (gitignored);
 dump mentahnya tetap kanonis di folder Windows di atas, pola yang sama
 dengan backup 9 Desember.
+
+## Backup TWRP donor + BROM segar selesai (2026-12-11 malam)
+
+- TWRP backup `2026-12-11--06-06-02` (8,4GB) ditarik ke workspace
+  `twrp/release-20261211-1005/backup-twrp-20261211/`; transfer Super sempat
+  putus 2x (USB suspend saat layar recovery tidur) diselesaikan via
+  chunking 512MB; SHA256 rakitan ulang cocok dengan .sha2 TWRP dan
+  verifikasi penuh 17 OK / 0 FAIL.
+- BROM dump segar via mtkclient urutan benar (script menunggu dulu, lalu
+  kabel dicolok sambil tahan VolUp+VolDown): 48 file, 0 zero-byte, 1.951MiB
+  di `Backup-RMX2180-20261211\brom\` (Windows). Verifikasi silang cocok
+  (recovery=hash TWRP final, seccfg=hash dd TWRP, vbmeta_system tidak berubah).
+  Script `backup_brom.ps1` diperkeras: dump parsial (file 0-byte) kini
+  gagal dengan peringatan keras, bukan terlihat sukses.
+- Tooling trim firmware: lpmake/lpunpack/lpdump/simg2img dibangun dari
+  source AOSP (nmeum/android-tools 37.0.1 + fmt 11 lokal) ke `tools/android-lp/`;
+  avbtool+testkey dari clone platform/external/avb ke `tools/avb/`.
+  Riset lengkap + rencana bedah di `docs/guides/TRIMMED_FIRMWARE_RESEARCH.md`.

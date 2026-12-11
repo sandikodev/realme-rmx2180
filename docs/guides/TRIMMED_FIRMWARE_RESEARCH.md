@@ -146,3 +146,33 @@ tetap). Siapkan jalur pulang: flash ulang super+vbmeta stock dari
    OOBE penuh + audit logcat banding baseline/debloat →
    paket rilis terpisah `firmware/release-<timestamp>/` dengan
    peringatan OTA/Integrity yang eksplisit.
+
+## Addendum 2026-12-11 malam — build tooling & geometri device terkonfirmasi
+
+- Tool LP berhasil dibangun dari source AOSP (`nmeum/android-tools` 37.0.1,
+  butuh `libfmt-dev` modern — fmt 11 dibangun lokal ke `/usr/local` — plus
+  cmake/protobuf/zstd/brotli/lz4). Biner `lpmake/lpunpack/lpdump/simg2img/img2simg`
+  kini di `tools/android-lp/` (gitignored, provenance di README folder itu).
+- `avbtool.py` + testkey tersedia di `tools/avb/` (clone platform/external/avb).
+- Geometri super dari backup TWRP device (lpdump host atas `super.emmc.win`):
+  metadata v10.0, slot count 2, satu group `main` (max 7.325.351.936),
+  device `super` 7.327.449.088 byte. Ukuran per partisi (byte):
+  system 2.269.560.832, vendor 551.698.432, product 2.138.112,
+  odm 129.810.432, my_product 25.530.368, my_engineering 335.872,
+  my_heytap 1.215.139.840, my_stock 1.150.574.592, my_region 405.958.656,
+  my_carrier 348.160, my_preload 664.403.968, my_company 348.160,
+  my_manifest 880.640.
+  Super hasil rakitan OFP (shard region-ID) berkorespondensi untuk
+  system/vendor/product/odm/my_product, tetapi `my_*` di metadata pabrik
+  hanya placeholder kecil — kontennya diprovisioning saat first-boot
+  (device yang ter-backup adalah sumber trim yang otoritatif).
+- Sumber preload `/data/app`: partisi `special_preload` (768MB ext4) kosong;
+  APK BootReg (40MB) tidak memuat APK preload (hanya HTML overlay).
+  Kesimpulan sementara: aplikasi preload regional diunduh bootreg saat
+  OOBE — trim firmware harus menonaktifkan/menghapus jalur unduh itu atau
+  menerima instalasi ulang saat OOBE lalu dicabut manual/service.
+  Pengecekan direktori staging di image ter-unpack dilanjutkan saat build.
+- Koreksi daftar target: `SmartDrive` dan `SystemClone` yang selama ini
+  di daftar modul menunjuk `app/` yang tidak ada — lokasi sebenarnya
+  `my_stock/priv-app/SmartDrive` & `priv-app/SystemClone` (entry modul
+  lama tidak pernah ter-masking; trim firmware memakai path yang benar).

@@ -29,3 +29,7 @@ tools/avb/
 
 # TWRP backup payloads (distribution via release assets, not git)
 twrp/release-*/backup-twrp-*/
+
+# Built LP tools (rebuild via docs/WORKFLOW.md Alur build tools)
+tools/android-lp/*
+!tools/android-lp/README.txt
