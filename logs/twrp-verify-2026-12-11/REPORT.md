@@ -766,3 +766,23 @@ Detail penuh: `logs/flash-trim-20261212/AUDIT.md`.
   dua siklus: reboot recovery → TWRP (adb version terkonfirmasi)
   setelah boot sistem #1, dan sekali lagi setelah boot sistem #2.
   Device ditinggalkan di sistem normal.
+
+## Iklan drawer Grab: sumber ditemukan (framework NeuronSystem), hosts dibake (2026-12-12)
+
+- Kartu rekomendasi Grab di drawer dilacak live: logcat
+  `Launcher.NeuronSystem: mGetRecommendedApps ok` tiap drawer
+  dibuka. Uji eliminasi: disable Athena → kartu tetap;
+  suspend AppPlatform (persisten) → kartu tetap + panggilan
+  baru tetap ok. Provider sebenarnya service system_server
+  `neuronsystem` (`oplus-services.jar`), bukan keduanya.
+- Fix native untuk trim: daftar hosts adblock kanonis (34 domain)
+  kini di-bake ke `/system/etc/hosts` dalam build sebelum
+  hashtree system diregenerasi. Rebuild selesai sebagai
+  `release-trim-20261212-0836` (super `09ef3cb7...`), semua gate
+  offline lolos; dua kali server restart memotong run build
+  (run ke-2 mati persis saat SHA256SUMS ditulis — kemasan
+  diselesaikan manual + checksum diverifikasi ulang).
+  BELUM di-flash: efektivitas hosts terhadap fetcher ini
+  (potensi bypass HttpDNS) adalah HYPOTHESIS terarah yang hanya
+  bisa dibuktikan pada flash berikutnya. Detail:
+  `logs/flash-trim-20261212/DRAWER-AD-DIAGNOSIS.md`.

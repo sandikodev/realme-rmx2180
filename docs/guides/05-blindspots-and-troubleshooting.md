@@ -302,6 +302,22 @@ Penyelesaian terbukti → Alternatif → Rekomendasi permanen.**
   *semua* partisi logis `my_*` (termasuk yang "kecil"), bukan dari
   daftar yang diasumsikan lengkap dari satu partisi.
 
+### E9. Iklan drawer dikira dari APK yang bisa dicabut, ternyata service framework
+- Kartu Grab di drawer bertahan setelah Athena di-disable dan
+  AppPlatform di-suspend persisten; panggilan
+  `mGetRecommendedApps` tetap `ok`. Providernya service
+  system_server `neuronsystem` (`oplus-services.jar`), bukan
+  kedua paket yang tampak mencurigakan.
+- Uji eliminasi per-paket bisa menipu dua kali: cache launcher
+  menyamarkan hasil, dan komponen platform uid-1000
+  diaktifkan-ulang sistem saat boot (disable-user tidak
+  persisten, suspend persisten).
+- **Permanen:** identifikasi fetcher dari logcat + service
+  registry sebelum menjustifikasi penghapusan paket apa pun;
+  untuk kanal fetch framework, perbaikan native-nya adalah
+  lapisan resolusi (hosts yang dibake ke image), bukan
+  amputasi paket platform.
+
 ## F. Lingkungan Windows↔WSL & proses
 
 ### F1. Host adalah sumber kebenaran yang harus diinventaris juga

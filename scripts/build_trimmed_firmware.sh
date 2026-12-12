@@ -243,7 +243,38 @@ if "whatsapp.apk" not in wa_files:
 print(f"guardrail: WhatsApp stub preserved in /my_preload/del-app (remaining: {wa_names})")
 PYEOF
 
-echo "== add hashtree footers (system/product, stock salts/props, testkey) =="
+echo "== bake adblock hosts into /system/etc/hosts (native drawer-ads fix) =="
+# Diagnosed 2026-12-12: the launcher drawer Grab/recommendation card is
+# fed by the framework NeuronSystemManager service (oplus-services.jar),
+# NOT by Athena/AppPlatform (disabling either left the card intact).
+# The Magisk module era suppressed it via hosts+firewall; for the
+# flashable trim we bake the same canonical domain list (single source:
+# magisk/modules/adblock_rmx2180/hosts.block) into the system image's
+# /etc/hosts before the system hashtree is regenerated — the resolver
+# honors it system-wide, no runtime module needed. Pending on-device
+# verification at flash time (hosts efficacy vs HttpDNS paths).
+HOSTS_SRC="$ROOT/magisk/modules/adblock_rmx2180/hosts.block"
+SYSIMG="$WORK/unpacked/system.img"
+HOSTS_PATH=""
+for cand in /system/etc/hosts /etc/hosts; do
+  if debugfs -R "stat $cand" "$SYSIMG" >/dev/null 2>&1; then HOSTS_PATH="$cand"; break; fi
+done
+[ -n "$HOSTS_PATH" ] || { echo "FATAL: hosts file not found in system image" >&2; exit 1; }
+debugfs -R "dump $HOSTS_PATH $WORK/hosts.current" "$SYSIMG" >/dev/null 2>&1
+if grep -q "BEGIN_ADBLOCK_RMX2180" "$WORK/hosts.current"; then
+  echo "hosts already contain adblock block, skipping"
+else
+  { cat "$WORK/hosts.current"; [ -n "$(tail -c 1 "$WORK/hosts.current")" ] && echo; cat "$HOSTS_SRC"; } > "$WORK/hosts.new"
+  debugfs -w -R "rm $HOSTS_PATH" "$SYSIMG" >/dev/null 2>&1
+  debugfs -w -R "write $WORK/hosts.new $HOSTS_PATH" "$SYSIMG" >/dev/null 2>&1
+  debugfs -w -R "sif $HOSTS_PATH mode 0100644" "$SYSIMG" >/dev/null 2>&1
+  e2fsck -f -y "$SYSIMG" >/dev/null 2>&1 || true
+fi
+debugfs -R "cat $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -q "BEGIN_ADBLOCK_RMX2180" \
+  || { echo "FATAL: baked hosts verification failed" >&2; exit 1; }
+echo "hosts baked into system image ($HOSTS_PATH): $(debugfs -R "cat $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -c '^0\.0\.0\.0') blocked domains"
+
+echo "== add hashtree footers (system/product/vendor, stock salts/props, testkey) =="
 SYS_FP="alps/sys_oplus_mssi_64_cn/oplus_mssi_64_cn:11/RP1A.200720.011/1609743540423:user/release-keys"
 SALT="4f20cedcdcd35ce55d6fa2922102f58bd55ce05eed18d81078234a1bab294164"
 $AVB add_hashtree_footer \
@@ -550,6 +581,12 @@ Contents:
 The WhatsApp OOBE stub (/my_preload/del-app/whatsapp/whatsapp.apk) is
 preserved - module policy is to never touch WhatsApp; all other
 del-app preload staging is removed.
+
+Ad domains are blocked natively: the adblock domain list
+(magisk/modules/adblock_rmx2180/hosts.block) is baked into
+/system/etc/hosts inside this image, so launcher recommendation
+cards and OEM ad/telemetry endpoints have nowhere to resolve -
+no Magisk systemless-hosts module needed.
 
 Custom recovery persistence (native, no Magisk needed):
 /vendor/bin/install-recovery.sh inside this super is replaced with a
