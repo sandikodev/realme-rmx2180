@@ -33,6 +33,14 @@
 .PARAMETER CheckOnly
   Run hash + device verification only; do not flash anything.
 
+.PARAMETER SkipHashVerify
+  Skip the (slow, minutes-long over UNC) SHA256 verification pass.
+  Intended only for an immediate retry after a partial flash when
+  the same release folder was already fully verified moments ago -
+  flashing must start while the TWRP fastbootd screen is awake,
+  otherwise the gadget suspends mid-transfer (observed failure:
+  AdbWriteEndpointSync failed around chunk 3-20 of super).
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\scripts\flash_trim.ps1 -CheckOnly
   powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\scripts\flash_trim.ps1
@@ -40,7 +48,8 @@
 param(
   [string]$ReleaseDir = '\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\firmware\release-trim-20261212-0836',
   [string]$Serial = '',
-  [switch]$CheckOnly
+  [switch]$CheckOnly,
+  [switch]$SkipHashVerify
 )
 
 # NOTE (Windows PowerShell 5.1): do NOT use 'Stop' here. In 5.1, any
@@ -67,9 +76,12 @@ function Fastboot-Args {
 }
 
 # ---- 1. Verify release files against SHA256SUMS.txt ----
-Write-Host "== Verifying release files in $ReleaseDir =="
 $sumsFile = Join-Path $ReleaseDir 'SHA256SUMS.txt'
 if (-not (Test-Path $sumsFile)) { throw "SHA256SUMS.txt missing in $ReleaseDir" }
+if ($SkipHashVerify) {
+  Write-Host "== SKIP hash verification (-SkipHashVerify; only safe immediately after a passed verification of the same folder) =="
+} else {
+Write-Host "== Verifying release files in $ReleaseDir =="
 foreach ($line in (Get-Content $sumsFile)) {
   if ($line -notmatch '^([0-9a-fA-F]{64})\s+(.+)$') { continue }
   $expected = $Matches[1].ToUpper()
@@ -78,6 +90,7 @@ foreach ($line in (Get-Content $sumsFile)) {
   $actual = (Get-FileHash $file -Algorithm SHA256).Hash
   if ($actual -ne $expected) { throw "HASH MISMATCH: $file (expected $expected, got $actual)" }
   Write-Host "  OK $($Matches[2].Trim())"
+}
 }
 
 # ---- 2. Verify device is in TWRP fastbootd ----
