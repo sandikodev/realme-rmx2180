@@ -1,13 +1,13 @@
 ﻿$ErrorActionPreference = "Continue"
-Set-Location "C:\Users\VIVOBOOK PRO\mtkclient"
-$py = "C:\Users\VIVOBOOK PRO\mtkclient\.venv\Scripts\python.exe"
-$mtk = "C:\Users\VIVOBOOK PRO\mtkclient\mtk.py"
+Set-Location "C:\Android\Tools\mtkclient"
+$py = "C:\Android\Tools\mtkclient\.venv\Scripts\python.exe"
+$mtk = "C:\Android\Tools\mtkclient\mtk.py"
 # Artifacts land directly in the WSL workdir (single source of truth);
 # only the mtkclient tool itself lives on the Windows host.
 $bromDir = "\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\backup\brom-$(Get-Date -Format yyyyMMdd)"
 $outDir = "$bromDir\partitions"
 $logFile = "$bromDir\brom_backup.log"
-New-Item -ItemType Directory -Force -Path $outDir,"C:\Users\VIVOBOOK PRO\mtkclient\logs" | Out-Null
+New-Item -ItemType Directory -Force -Path $outDir,"C:\Android\Tools\mtkclient\logs" | Out-Null
 
 "=== Read-only BROM Partition Backup (WinUSB) Started $(Get-Date -Format o) ===" | Out-File -Encoding utf8 $logFile
 & $py -u $mtk rl --skip super,userdata,cache $outDir *>> $logFile
