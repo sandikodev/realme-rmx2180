@@ -96,3 +96,36 @@ Device ditinggalkan apa adanya pasca-diagnosis: Athena enabled,
 AppPlatform unsuspended, data launcher utuh (clear ditolak OEM),
 kartu drawer masih bisa tampil di build yang sedang berjalan —
 memang begitu sampai flash berikutnya.
+
+## Follow-up flash pertama 0836: label SELinux hosts hilang (diperbaiki di 1755)
+
+Flash 0836 oleh pemilik (skrip `flash_trim.ps1` sendiri) berhasil
+penuh, tetapi kartu Grab **tetap muncul** setelah boot. Audit
+pasca-flash menemukan cacat implementasi bake hosts, bukan
+kegagalan konsepnya:
+
+- Di device: `cat /etc/hosts` dan bahkan `ls -lZ` ditolak
+  (Permission denied dari shell), padahal di build stock file
+  yang sama terbaca normal.
+- Probe DNS: `card-id.heytapmobi.com` dan
+  `api-id.cdo.heytapmobi.com` → unknown host (terblokir/tidak
+  ada), tetapi `adx.ads.oppomobile.com` tetap ter-resolve ke
+  106.3.18.105 dan ter-ping — resolver jatuh ke DNS biasa.
+- Penyebab: penulisan ulang hosts via debugfs `rm`+`write`
+  menciptakan inode baru **tanpa xattr `security.selinux`**;
+  file tak berlabel ditolak dibaca domain resolver/shell.
+  Di era modul, overlay Magisk menimpakan file di atas inode
+  asli sehingga labelnya utuh — itu sebabnya modul bekerja.
+
+Perbaikan (build 1755): label asli ditangkap dari inode donor
+(`ea_list`) dan dipasang kembali ke inode baru via
+`ea_set -f` (nilai 26 byte termasuk NUL terminator, persis
+stock: `u:object_r:system_file:s0`), diverifikasi di dalam
+script sebelum hashtree diregenerasi. Rilis kanonis kini
+`release-trim-20261212-1755` (super `c193ad5a…`); 0836 dihapus
+dari disk (tersupersede, hash-nya tetap tercatat di laporan
+sebelumnya). **Belum di-flash ulang**: uji diskriminatifnya
+adalah `ping adx.ads.oppomobile.com` pasca-flash — unknown
+host = label+hosts berfungsi; tetap ter-resolve = netd
+mengabaikan `/etc/hosts` dan eskalasi ke varian firewall-init
+yang terdokumentasi di atas menjadi jalur berikutnya.

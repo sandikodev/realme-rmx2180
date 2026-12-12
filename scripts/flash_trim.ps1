@@ -46,7 +46,7 @@
   powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\scripts\flash_trim.ps1
 #>
 param(
-  [string]$ReleaseDir = '\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\firmware\release-trim-20261212-0836',
+  [string]$ReleaseDir = '\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\firmware\release-trim-20261212-1755',
   [string]$Serial = '',
   [switch]$CheckOnly,
   [switch]$SkipHashVerify

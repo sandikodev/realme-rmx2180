@@ -261,6 +261,24 @@ for cand in /system/etc/hosts /etc/hosts; do
 done
 [ -n "$HOSTS_PATH" ] || { echo "FATAL: hosts file not found in system image" >&2; exit 1; }
 debugfs -R "dump $HOSTS_PATH $WORK/hosts.current" "$SYSIMG" >/dev/null 2>&1
+# Preserve the original SELinux label: rm+write creates a NEW inode
+# without security.selinux xattr, and the resolver then cannot read
+# the file (observed live 2026-12-12: cat/ stat on /etc/hosts denied,
+# adx.ads.oppomobile.com still resolved despite the baked entry,
+# while card-id/api-id.cdo were blocked). Capture the stock label
+# bytes and re-apply them to the replacement inode below.
+debugfs -R "ea_list $HOSTS_PATH" "$SYSIMG" > "$WORK/hosts-ea.txt" 2>/dev/null || true
+python3 - "$WORK/hosts-ea.txt" "$WORK/hosts-selinux.value" <<'PYEOF'
+import re, sys
+txt = open(sys.argv[1]).read()
+m = re.search(r'security\.selinux \(\d+\) = "(.*)"', txt)
+if m:
+    raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
+else:
+    raw = b"u:object_r:system_file:s0\x00"
+open(sys.argv[2], "wb").write(raw)
+print(f"hosts SELinux label preserved: {raw!r}")
+PYEOF
 if grep -q "BEGIN_ADBLOCK_RMX2180" "$WORK/hosts.current"; then
   echo "hosts already contain adblock block, skipping"
 else
@@ -268,10 +286,13 @@ else
   debugfs -w -R "rm $HOSTS_PATH" "$SYSIMG" >/dev/null 2>&1
   debugfs -w -R "write $WORK/hosts.new $HOSTS_PATH" "$SYSIMG" >/dev/null 2>&1
   debugfs -w -R "sif $HOSTS_PATH mode 0100644" "$SYSIMG" >/dev/null 2>&1
+  debugfs -w -R "ea_set -f $WORK/hosts-selinux.value $HOSTS_PATH security.selinux" "$SYSIMG" >/dev/null 2>&1
   e2fsck -f -y "$SYSIMG" >/dev/null 2>&1 || true
 fi
 debugfs -R "cat $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -q "BEGIN_ADBLOCK_RMX2180" \
   || { echo "FATAL: baked hosts verification failed" >&2; exit 1; }
+debugfs -R "ea_list $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -q "security\.selinux" \
+  || { echo "FATAL: baked hosts lost its SELinux label (resolver would ignore it)" >&2; exit 1; }
 echo "hosts baked into system image ($HOSTS_PATH): $(debugfs -R "cat $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -c '^0\.0\.0\.0') blocked domains"
 
 echo "== add hashtree footers (system/product/vendor, stock salts/props, testkey) =="

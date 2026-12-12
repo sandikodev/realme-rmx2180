@@ -318,6 +318,15 @@ Penyelesaian terbukti → Alternatif → Rekomendasi permanen.**
   lapisan resolusi (hosts yang dibake ke image), bukan
   amputasi paket platform.
 
+- **Update pasca-flash 0836:** bake hosts pertama terbukti
+  gagal di device karena inode hasil tulis-ulang debugfs
+  kehilangan label `security.selinux` — resolver/shell ditolak
+  membaca file itu dan jatuh ke DNS biasa (adx.* tetap
+  ter-resolve). Diperbaiki dengan menangkap label asli inode
+  donor dan memasangnya via `ea_set` pada inode baru
+  (build 1755); verifikasi ulangnya dijadwalkan pada flash
+  berikutnya (probe ping adalah diskriminatornya).
+
 ## F. Lingkungan Windows↔WSL & proses
 
 ### F1. Host adalah sumber kebenaran yang harus diinventaris juga

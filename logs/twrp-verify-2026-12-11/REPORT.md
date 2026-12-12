@@ -786,3 +786,19 @@ Detail penuh: `logs/flash-trim-20261212/AUDIT.md`.
   (potensi bypass HttpDNS) adalah HYPOTHESIS terarah yang hanya
   bisa dibuktikan pada flash berikutnya. Detail:
   `logs/flash-trim-20261212/DRAWER-AD-DIAGNOSIS.md`.
+
+## Drawer-ad: label SELinux hosts hilang pada bake pertama, diperbaiki (2026-12-12)
+
+- Flash 0836 oleh pemilik via flash_trim.ps1 sukses penuh, tetapi
+  kartu Grab tetap muncul. Audit pasca-flash: /etc/hosts di device
+  Permission denied (stat sekalipun), ping adx.ads.oppomobile.com
+  tetap ter-resolve ke IP asli — inode hosts hasil debugfs write
+  kehilangan xattr security.selinux sehingga resolver jatuh ke
+  DNS biasa. Di era modul overlay mempertahankan inode asli.
+- Fix: build script kini menangkap label asli dari inode donor
+  dan memasangnya kembali via ea_set -f (26 byte + NUL, terverifikasi
+  identik stock di image hasil build). Rilis baru
+  `release-trim-20261212-1755` (super `c193ad5a...`), semua gate
+  offline lolos; 0836 dihapus. BELUM di-flash ulang — diskriminator
+  pasca-flash: ping adx harus unknown-host. Detail:
+  `logs/flash-trim-20261212/DRAWER-AD-DIAGNOSIS.md`.
