@@ -57,7 +57,8 @@ actual="$(sha256sum "$SRC_SUPER" | awk '{print $1}')"
 [ "$actual" = "$EXPECT_SUPER_SHA256" ] || { echo "FATAL: SRC_SUPER sha256 mismatch: $actual" >&2; exit 1; }
 echo "src super ok: $actual"
 rm -rf "$WORK"
-mkdir -p "$WORK/unpacked" "$WORK/verify"
+mkdir -p "$WORK/unpacked" "$WORK/verify" "$WORK/tmp"
+export TMPDIR="$WORK/tmp"
 cp "$SRC_SUPER" "$WORK/super_stock.img"
 
 echo "== capture stock geometry =="
@@ -84,6 +85,7 @@ echo "super device size: $SUPER_DEVICE_SIZE, group: $GROUP_MAIN_SIZE"
 
 echo "== unpack logical partitions =="
 lpunpack "$WORK/super_stock.img" "$WORK/unpacked" >/dev/null
+rm -f "$WORK/super_stock.img"
 ls -lh "$WORK/unpacked" | head -n 20
 
 echo "== erase old AVB footers (system/product/vendor) =="
@@ -267,15 +269,13 @@ debugfs -R "dump $HOSTS_PATH $WORK/hosts.current" "$SYSIMG" >/dev/null 2>&1
 # adx.ads.oppomobile.com still resolved despite the baked entry,
 # while card-id/api-id.cdo were blocked). Capture the stock label
 # bytes and re-apply them to the replacement inode below.
-debugfs -R "ea_list $HOSTS_PATH" "$SYSIMG" > "$WORK/hosts-ea.txt" 2>/dev/null || true
+debugfs -R "ea_get $HOSTS_PATH security.selinux" "$SYSIMG" > "$WORK/hosts-ea.txt" 2>/dev/null || true
 python3 - "$WORK/hosts-ea.txt" "$WORK/hosts-selinux.value" <<'PYEOF'
 import re, sys
 txt = open(sys.argv[1]).read()
 m = re.search(r'security\.selinux \(\d+\) = "(.*)"', txt)
-if m:
-    raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
-else:
-    raw = b"u:object_r:system_file:s0\x00"
+assert m, f"FATAL: failed to parse security.selinux from ea_get: {txt!r}"
+raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
 open(sys.argv[2], "wb").write(raw)
 print(f"hosts SELinux label preserved: {raw!r}")
 PYEOF
@@ -286,14 +286,202 @@ else
   debugfs -w -R "rm $HOSTS_PATH" "$SYSIMG" >/dev/null 2>&1
   debugfs -w -R "write $WORK/hosts.new $HOSTS_PATH" "$SYSIMG" >/dev/null 2>&1
   debugfs -w -R "sif $HOSTS_PATH mode 0100644" "$SYSIMG" >/dev/null 2>&1
+  debugfs -w -R "sif $HOSTS_PATH uid 0" "$SYSIMG" >/dev/null 2>&1
+  debugfs -w -R "sif $HOSTS_PATH gid 0" "$SYSIMG" >/dev/null 2>&1
   debugfs -w -R "ea_set -f $WORK/hosts-selinux.value $HOSTS_PATH security.selinux" "$SYSIMG" >/dev/null 2>&1
-  e2fsck -f -y "$SYSIMG" >/dev/null 2>&1 || true
+  e2fsck -f -y "$SYSIMG" >/dev/null 2>&1 || [ $? -le 1 ]
 fi
 debugfs -R "cat $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -q "BEGIN_ADBLOCK_RMX2180" \
   || { echo "FATAL: baked hosts verification failed" >&2; exit 1; }
-debugfs -R "ea_list $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -q "security\.selinux" \
+debugfs -R "ea_get $HOSTS_PATH security.selinux" "$SYSIMG" 2>/dev/null | grep -q "u:object_r:system_file:s0" \
   || { echo "FATAL: baked hosts lost its SELinux label (resolver would ignore it)" >&2; exit 1; }
 echo "hosts baked into system image ($HOSTS_PATH): $(debugfs -R "cat $HOSTS_PATH" "$SYSIMG" 2>/dev/null | grep -c '^0\.0\.0\.0') blocked domains"
+
+echo "== patch framework JARs (CalendarProvider ANR, system_server WTFs, DeepThinker & OplusStatistics) =="
+mkdir -p "$WORK/fw_jars" "$WORK/fw_verify" "$WORK/fw_selinux"
+declare -A FW_JARS=(
+  [oplus-services.jar]="/system/framework/oplus-services.jar"
+  [services.jar]="/system/framework/services.jar"
+  [coloros-internal-services.jar]="/system/framework/coloros-internal-services.jar"
+  [oplus-service-jobscheduler.jar]="/system/framework/oplus-service-jobscheduler.jar"
+  [oppo-wifi-service.jar]="/system/system_ext/framework/oppo-wifi-service.jar"
+  [oplus-telephony-common.jar]="/system/system_ext/framework/oplus-telephony-common.jar"
+)
+STALE_OATS=(
+  "/system/framework/oat/arm64/oplus-services.odex"
+  "/system/framework/oat/arm64/oplus-services.vdex"
+  "/system/framework/oat/arm64/services.art"
+  "/system/framework/oat/arm64/services.odex"
+  "/system/framework/oat/arm64/services.vdex"
+  "/system/framework/oat/arm64/coloros-internal-services.odex"
+  "/system/framework/oat/arm64/coloros-internal-services.vdex"
+  "/system/framework/oat/arm64/oplus-service-jobscheduler.odex"
+  "/system/framework/oat/arm64/oplus-service-jobscheduler.vdex"
+  "/system/system_ext/framework/oat/arm64/oppo-wifi-service.odex"
+  "/system/system_ext/framework/oat/arm64/oppo-wifi-service.vdex"
+  "/system/system_ext/framework/oat/arm64/oplus-telephony-common.odex"
+  "/system/system_ext/framework/oat/arm64/oplus-telephony-common.vdex"
+)
+
+for jname in "${!FW_JARS[@]}"; do
+  jpath="${FW_JARS[$jname]}"
+  debugfs -R "stat $jpath" "$SYSIMG" 2>/dev/null | grep -q "Inode:" || { echo "FATAL: missing $jpath in system image" >&2; exit 1; }
+  debugfs -R "dump $jpath $WORK/fw_jars/$jname" "$SYSIMG" >/dev/null 2>&1
+  debugfs -R "ea_get $jpath security.selinux" "$SYSIMG" > "$WORK/fw_selinux/$jname.ea" 2>/dev/null || true
+  python3 - "$WORK/fw_selinux/$jname.ea" "$WORK/fw_selinux/$jname.val" <<'PYEOF'
+import re, sys
+txt = open(sys.argv[1]).read()
+m = re.search(r'security\.selinux \(\d+\) = "(.*)"', txt)
+assert m, f"FATAL: failed to parse security.selinux for {sys.argv[1]}: {txt!r}"
+raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
+open(sys.argv[2], "wb").write(raw)
+PYEOF
+done
+
+python3 "$ROOT/scripts/patch_framework_dex.py" "$WORK/fw_jars"
+
+{
+  for oat in "${STALE_OATS[@]}"; do
+    echo "rm $oat"
+  done
+  for jname in "${!FW_JARS[@]}"; do
+    jpath="${FW_JARS[$jname]}"
+    echo "rm $jpath"
+    echo "write $WORK/fw_jars/$jname $jpath"
+    echo "sif $jpath mode 0100644"
+    echo "sif $jpath uid 0"
+    echo "sif $jpath gid 0"
+    echo "ea_set -f $WORK/fw_selinux/$jname.val $jpath security.selinux"
+  done
+} > "$WORK/fw_patch.cmds"
+debugfs -w -f "$WORK/fw_patch.cmds" "$SYSIMG" >/dev/null 2>&1
+e2fsck -f -y "$SYSIMG" >/dev/null 2>&1 || [ $? -le 1 ]
+
+for oat in "${STALE_OATS[@]}"; do
+  if debugfs -R "stat $oat" "$SYSIMG" 2>/dev/null | grep -q "Inode:"; then
+    echo "FATAL: stale oat still present: $oat" >&2; exit 1
+  fi
+done
+for jname in "${!FW_JARS[@]}"; do
+  jpath="${FW_JARS[$jname]}"
+  debugfs -R "stat $jpath" "$SYSIMG" 2>/dev/null | grep -q "Mode:  0644" \
+    || { echo "FATAL: $jpath mode is not 0644" >&2; exit 1; }
+  debugfs -R "ea_get $jpath security.selinux" "$SYSIMG" 2>/dev/null | grep -q "u:object_r:system_file:s0" \
+    || { echo "FATAL: $jpath lost security.selinux label" >&2; exit 1; }
+  debugfs -R "dump $jpath $WORK/fw_verify/$jname" "$SYSIMG" >/dev/null 2>&1
+done
+python3 "$ROOT/scripts/patch_framework_dex.py" --verify "$WORK/fw_verify"
+echo "framework JARs patched, labeled, stale oats removed, and verified inside system.img"
+
+echo "== apply OEM XML config fixes (Atlas MM feedback disable, Launcher ID ads/Branch removal, AssistantScreen default off) =="
+python3 - "$WORK" <<'PYEOF'
+import pathlib, re, subprocess, sys
+
+work = pathlib.Path(sys.argv[1])
+unpacked = work / "unpacked"
+
+def extract_se_label(img: pathlib.Path, path: str, out_file: pathlib.Path) -> None:
+    txt = subprocess.check_output(["debugfs", "-R", f"ea_get {path} security.selinux", str(img)],
+                                  text=True, stderr=subprocess.DEVNULL)
+    m = re.search(r'security\.selinux \(\d+\) = "(.*)"', txt)
+    assert m, f"FATAL: failed to parse security.selinux on {img.name}:{path}: {txt!r}"
+    raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
+    assert b"system_file" in raw, f"Unexpected SELinux label {raw!r} on {img.name}:{path}"
+    out_file.write_bytes(raw)
+
+# 1. my_product:/etc/Multimedia_Feedback_List.xml
+#    Fixes OplusAtlasFeedbackManager.isReportCommData fallback bug (which defaults to true when an
+#    event ID is missing from Multimedia_Feedback_List.xml, causing OppoAtlasService to spam
+#    OplusStatistics.onCommon -> deleted com.nearme.statistics.rom.service.ReceiverService).
+myprod = unpacked / "my_product.img"
+extract_se_label(myprod, "/etc/extension/appfeature_liteos.xml", work / "myprod_etc.seval")
+events = list(range(10000, 10051)) + list(range(20000, 20021)) + list(range(22000, 22011))
+ev_lines = "\n".join(
+    f'    <event id="{eid}" diagid="0" ison="0" region="all" buildType="all" reportFreq="86400" logInterval="86400" logType="0" desc="disabled"/>'
+    for eid in events
+)
+atlas_xml = (
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<filter-conf>\n'
+    '    <version>20991231</version>\n'
+    '    <filter-name>Multimedia_Feedback_List</filter-name>\n'
+    '    <isOpen>false</isOpen>\n'
+    '    <totalAudioLogs>0</totalAudioLogs>\n'
+    '    <totalVideoLogs>0</totalVideoLogs>\n'
+    '    <totalDisplayLogs>0</totalDisplayLogs>\n'
+    '    <totalDefaultLogs>0</totalDefaultLogs>\n'
+    f'{ev_lines}\n'
+    '</filter-conf>\n'
+)
+(work / "Multimedia_Feedback_List.xml").write_text(atlas_xml)
+subprocess.run(["debugfs", "-w", "-f", "-", str(myprod)], check=True, input=(
+    "rm /etc/Multimedia_Feedback_List.xml\n"
+    f"write {work}/Multimedia_Feedback_List.xml /etc/Multimedia_Feedback_List.xml\n"
+    "sif /etc/Multimedia_Feedback_List.xml mode 0100644\n"
+    "sif /etc/Multimedia_Feedback_List.xml uid 0\n"
+    "sif /etc/Multimedia_Feedback_List.xml gid 0\n"
+    f"ea_set -f {work}/myprod_etc.seval /etc/Multimedia_Feedback_List.xml security.selinux\n"
+), text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.run(["e2fsck", "-f", "-y", str(myprod)], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+assert "<isOpen>false</isOpen>" in subprocess.check_output(
+    ["debugfs", "-R", "cat /etc/Multimedia_Feedback_List.xml", str(myprod)], text=True, stderr=subprocess.DEVNULL
+)
+assert "system_file" in subprocess.check_output(
+    ["debugfs", "-R", "ea_get /etc/Multimedia_Feedback_List.xml security.selinux", str(myprod)],
+    text=True, stderr=subprocess.DEVNULL
+)
+
+# 2. my_region:/etc/extension/feature_realme_region_ID_com.oppo.launcher.xml
+#    Remove launcher tools/more ad_support and Branch discovery URL on ID region cleanly.
+myreg = unpacked / "my_region.img"
+reg_xml_path = "/etc/extension/feature_realme_region_ID_com.oppo.launcher.xml"
+extract_se_label(myreg, reg_xml_path, work / "myreg_launcher.seval")
+clean_reg_xml = '<?xml version="1.0" encoding="utf-8"?>\n\n<extend_features>\n</extend_features>\n'
+(work / "feature_realme_region_ID_com.oppo.launcher.xml").write_text(clean_reg_xml)
+subprocess.run(["debugfs", "-w", "-f", "-", str(myreg)], check=True, input=(
+    f"rm {reg_xml_path}\n"
+    f"write {work}/feature_realme_region_ID_com.oppo.launcher.xml {reg_xml_path}\n"
+    f"sif {reg_xml_path} mode 0100644\n"
+    f"sif {reg_xml_path} uid 0\n"
+    f"sif {reg_xml_path} gid 0\n"
+    f"ea_set -f {work}/myreg_launcher.seval {reg_xml_path} security.selinux\n"
+), text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.run(["e2fsck", "-f", "-y", str(myreg)], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+reg_cat = subprocess.check_output(["debugfs", "-R", f"cat {reg_xml_path}", str(myreg)], text=True, stderr=subprocess.DEVNULL)
+assert "ad_support" not in reg_cat and "BRANCH_DISCOVERY_NAVIGATOR" not in reg_cat
+assert "system_file" in subprocess.check_output(
+    ["debugfs", "-R", f"ea_get {reg_xml_path} security.selinux", str(myreg)], text=True, stderr=subprocess.DEVNULL
+)
+
+# 3. my_stock:/etc/extension/config_carrier_com.android.providers.settings.xml
+#    Set default secure setting disable_assistant_screen=1 for new setups/upgrades so
+#    OppoLauncher LauncherClient skips binding trimmed com.coloros.assistantscreen.
+mystock = unpacked / "my_stock.img"
+sp_xml_path = "/etc/extension/config_carrier_com.android.providers.settings.xml"
+extract_se_label(mystock, sp_xml_path, work / "mystock_sp.seval")
+sp_orig = subprocess.check_output(["debugfs", "-R", f"cat {sp_xml_path}", str(mystock)], text=True, stderr=subprocess.DEVNULL)
+assert "</settings_provider_config>" in sp_orig
+sp_item = '    <settings_item name="disable_assistant_screen" value="1" category="secure"/>\n'
+sp_new = sp_orig if "disable_assistant_screen" in sp_orig else sp_orig.replace(
+    "</settings_provider_config>", sp_item + "\n</settings_provider_config>", 1
+)
+(work / "config_carrier_com.android.providers.settings.xml").write_text(sp_new)
+subprocess.run(["debugfs", "-w", "-f", "-", str(mystock)], check=True, input=(
+    f"rm {sp_xml_path}\n"
+    f"write {work}/config_carrier_com.android.providers.settings.xml {sp_xml_path}\n"
+    f"sif {sp_xml_path} mode 0100644\n"
+    f"sif {sp_xml_path} uid 0\n"
+    f"sif {sp_xml_path} gid 0\n"
+    f"ea_set -f {work}/mystock_sp.seval {sp_xml_path} security.selinux\n"
+), text=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+subprocess.run(["e2fsck", "-f", "-y", str(mystock)], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+sp_cat = subprocess.check_output(["debugfs", "-R", f"cat {sp_xml_path}", str(mystock)], text=True, stderr=subprocess.DEVNULL)
+assert 'name="disable_assistant_screen" value="1" category="secure"' in sp_cat
+assert "system_file" in subprocess.check_output(
+    ["debugfs", "-R", f"ea_get {sp_xml_path} security.selinux", str(mystock)], text=True, stderr=subprocess.DEVNULL
+)
+print(f"OEM XMLs verified cleanly: Multimedia_Feedback_List ({len(events)} events), ID launcher ads cleared, disable_assistant_screen=1 defaulted")
+PYEOF
 
 echo "== add hashtree footers (system/product/vendor, stock salts/props, testkey) =="
 SYS_FP="alps/sys_oplus_mssi_64_cn/oplus_mssi_64_cn:11/RP1A.200720.011/1609743540423:user/release-keys"
@@ -325,17 +513,152 @@ $AVB add_hashtree_footer \
   --prop "com.android.build.product.security_patch:2022-07-05"
 
 echo "== neuter vendor install-recovery.sh (native TWRP persistence) =="
+VIMG="$WORK/unpacked/vendor.img"
+debugfs -R "stat /bin/install-recovery.sh" "$VIMG" 2>/dev/null | grep -q "Inode:" \
+  || { echo "FATAL: missing /bin/install-recovery.sh in vendor.img" >&2; exit 1; }
+debugfs -R "ea_get /bin/install-recovery.sh security.selinux" "$VIMG" > "$WORK/install-recovery.sh.ea" 2>/dev/null || true
+python3 - "$WORK/install-recovery.sh.ea" "$WORK/install-recovery.sh.seval" <<'PYEOF'
+import re, sys
+txt = open(sys.argv[1]).read()
+m = re.search(r'security\.selinux \(\d+\) = "(.*)"', txt)
+assert m, f"FATAL: failed to parse security.selinux for install-recovery.sh: {txt!r}"
+raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
+open(sys.argv[2], "wb").write(raw)
+print(f"install-recovery.sh SELinux label preserved: {raw!r}")
+PYEOF
 printf '#!/system/bin/sh\nexit 0\n' > "$WORK/install-recovery.sh"
-chmod 0755 "$WORK/install-recovery.sh"
-debugfs -w -R "rm /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" >/dev/null 2>&1
-debugfs -w -R "write $WORK/install-recovery.sh /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" >/dev/null 2>&1
-debugfs -w -R "sif /bin/install-recovery.sh mode 0100755" "$WORK/unpacked/vendor.img" >/dev/null 2>&1
-debugfs -R "cat /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" 2>/dev/null | grep -qx "exit 0" \
+chmod 0750 "$WORK/install-recovery.sh"
+{
+  echo "rm /bin/install-recovery.sh"
+  echo "write $WORK/install-recovery.sh /bin/install-recovery.sh"
+  echo "sif /bin/install-recovery.sh mode 0100750"
+  echo "sif /bin/install-recovery.sh uid 0"
+  echo "sif /bin/install-recovery.sh gid 0"
+  echo "ea_set -f $WORK/install-recovery.sh.seval /bin/install-recovery.sh security.selinux"
+} > "$WORK/install_recovery.cmds"
+debugfs -w -f "$WORK/install_recovery.cmds" "$VIMG" >/dev/null 2>&1
+e2fsck -f -y "$VIMG" >/dev/null 2>&1 || [ $? -le 1 ]
+debugfs -R "cat /bin/install-recovery.sh" "$VIMG" 2>/dev/null | grep -qx "exit 0" \
   || { echo "FATAL: vendor install-recovery.sh neuter failed" >&2; exit 1; }
-debugfs -R "stat /bin/install-recovery.sh" "$WORK/unpacked/vendor.img" 2>/dev/null | grep -q "Mode:  0755" \
-  || { echo "FATAL: vendor install-recovery.sh mode is not 0755" >&2; exit 1; }
-e2fsck -f -y "$WORK/unpacked/vendor.img" >/dev/null 2>&1 || true
-echo "vendor install-recovery.sh neutered (exit 0, mode 0755)"
+debugfs -R "stat /bin/install-recovery.sh" "$VIMG" 2>/dev/null | grep -q "Mode:  0750" \
+  || { echo "FATAL: vendor install-recovery.sh mode is not 0750" >&2; exit 1; }
+debugfs -R "ea_get /bin/install-recovery.sh security.selinux" "$VIMG" 2>/dev/null | grep -q "vendor_install_recovery_exec" \
+  || { echo "FATAL: vendor install-recovery.sh lost vendor_install_recovery_exec SELinux label" >&2; exit 1; }
+echo "vendor install-recovery.sh neutered (exit 0, mode 0750, SELinux preserved)"
+
+echo "== apply deterministic vendor fixes (swappiness=80/40, duraspeed=0, schedutil gov, dm-6..25 read_ahead_kb) =="
+for vf in /bin/swap_enable.sh /etc/init/hw/init.mt6765.rc /build.prop; do
+  vbase="$(basename "$vf")"
+  debugfs -R "stat $vf" "$VIMG" 2>/dev/null | grep -q "Inode:" || { echo "FATAL: missing $vf in vendor.img" >&2; exit 1; }
+  debugfs -R "dump $vf $WORK/$vbase.orig" "$VIMG" >/dev/null 2>&1
+  debugfs -R "ea_get $vf security.selinux" "$VIMG" > "$WORK/$vbase.ea" 2>/dev/null || true
+done
+python3 - "$WORK" <<'PYEOF'
+import pathlib, re, sys
+
+work = pathlib.Path(sys.argv[1])
+
+def save_selinux(ea_file: pathlib.Path, out_file: pathlib.Path, expected_substr: str) -> None:
+    txt = ea_file.read_text(errors="replace")
+    m = re.search(r'security\.selinux \(\d+\) = "(.*)"', txt)
+    assert m, f"FATAL: ea_get failed for {ea_file.name}: {txt!r}"
+    raw = m.group(1).encode().decode("unicode_escape").encode("latin1")
+    assert expected_substr.encode() in raw, f"Unexpected label for {ea_file.name}: {raw!r}"
+    out_file.write_bytes(raw)
+    print(f"  {ea_file.stem} SELinux label preserved: {raw!r}")
+
+save_selinux(work / "swap_enable.sh.ea", work / "swap_enable.sh.seval", "vendor_swap_enable_shell_exec")
+save_selinux(work / "init.mt6765.rc.ea", work / "init.mt6765.rc.seval", "vendor_configs_file")
+save_selinux(work / "build.prop.ea", work / "build.prop.seval", "vendor_file")
+
+# 1. swap_enable.sh: balanced ZRAM reclaim (swappiness=80, direct_swappiness=40) aligned with init.mt6765.rc
+sw = (work / "swap_enable.sh.orig").read_text()
+assert "echo 160 > /proc/sys/vm/swappiness" in sw, "unexpected swap_enable.sh swappiness line"
+assert "echo 60 > /proc/sys/vm/direct_swappiness" in sw, "unexpected swap_enable.sh direct_swappiness line"
+sw_new = (
+    sw.replace("echo 160 > /proc/sys/vm/swappiness", "echo 80 > /proc/sys/vm/swappiness", 1)
+      .replace("echo 60 > /proc/sys/vm/direct_swappiness", "echo 40 > /proc/sys/vm/direct_swappiness", 1)
+)
+(work / "swap_enable.sh.new").write_text(sw_new)
+
+# 2. init.mt6765.rc: align swappiness=80, fix schedplus -> schedutil, extend post-boot read_ahead_kb=128 to dm-6..25
+rc = (work / "init.mt6765.rc.orig").read_text()
+assert "    write /proc/sys/vm/swappiness 100\n" in rc, "missing swappiness anchor in init.mt6765.rc"
+for gov_line in (
+    'write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedplus"',
+    'write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor "schedplus"',
+):
+    assert gov_line in rc, f"missing expected line: {gov_line}"
+rc_new = rc.replace(
+    "    write /proc/sys/vm/swappiness 100\n",
+    "    write /proc/sys/vm/swappiness 80\n",
+    1,
+).replace(
+    'write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedplus"',
+    'write /sys/devices/system/cpu/cpufreq/policy0/scaling_governor "schedutil"',
+).replace(
+    'write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor "schedplus"',
+    'write /sys/devices/system/cpu/cpufreq/policy4/scaling_governor "schedutil"',
+)
+dm5_line = "    write /sys/block/dm-5/queue/read_ahead_kb 128\n"
+assert dm5_line in rc_new, "missing dm-5 read_ahead_kb anchor"
+dm_ext = "".join(f"    write /sys/block/dm-{i}/queue/read_ahead_kb 128\n" for i in range(6, 26))
+rc_new = rc_new.replace(dm5_line, dm5_line + dm_ext, 1)
+(work / "init.mt6765.rc.new").write_text(rc_new)
+
+# 3. vendor/build.prop: disable redundant MTK DuraSpeed killer cleanly (AmsExtImpl skips loading duraspeed.jar; HANS + PSI LMKD handle lifecycle)
+bp = (work / "build.prop.orig").read_text()
+assert "persist.vendor.duraspeed.support=1" in bp and "persist.vendor.duraspeed.app.on=1" in bp, "missing duraspeed props"
+bp_new = (
+    bp.replace("persist.vendor.duraspeed.support=1", "persist.vendor.duraspeed.support=0", 1)
+      .replace("persist.vendor.duraspeed.app.on=1", "persist.vendor.duraspeed.app.on=0", 1)
+)
+(work / "build.prop.new").write_text(bp_new)
+print("vendor patch staging files generated cleanly")
+PYEOF
+
+{
+  echo "rm /bin/swap_enable.sh"
+  echo "write $WORK/swap_enable.sh.new /bin/swap_enable.sh"
+  echo "sif /bin/swap_enable.sh mode 0100755"
+  echo "sif /bin/swap_enable.sh uid 0"
+  echo "sif /bin/swap_enable.sh gid 2000"
+  echo "ea_set -f $WORK/swap_enable.sh.seval /bin/swap_enable.sh security.selinux"
+  echo "rm /etc/init/hw/init.mt6765.rc"
+  echo "write $WORK/init.mt6765.rc.new /etc/init/hw/init.mt6765.rc"
+  echo "sif /etc/init/hw/init.mt6765.rc mode 0100644"
+  echo "sif /etc/init/hw/init.mt6765.rc uid 0"
+  echo "sif /etc/init/hw/init.mt6765.rc gid 0"
+  echo "ea_set -f $WORK/init.mt6765.rc.seval /etc/init/hw/init.mt6765.rc security.selinux"
+  echo "rm /build.prop"
+  echo "write $WORK/build.prop.new /build.prop"
+  echo "sif /build.prop mode 0100600"
+  echo "sif /build.prop uid 0"
+  echo "sif /build.prop gid 0"
+  echo "ea_set -f $WORK/build.prop.seval /build.prop security.selinux"
+} > "$WORK/vendor_tune.cmds"
+debugfs -w -f "$WORK/vendor_tune.cmds" "$VIMG" >/dev/null 2>&1
+e2fsck -f -y "$VIMG" >/dev/null 2>&1 || [ $? -le 1 ]
+
+debugfs -R "cat /bin/swap_enable.sh" "$VIMG" 2>/dev/null | grep -q "echo 80 > /proc/sys/vm/swappiness" \
+  || { echo "FATAL: swap_enable.sh swappiness verification failed" >&2; exit 1; }
+debugfs -R "cat /bin/swap_enable.sh" "$VIMG" 2>/dev/null | grep -q "echo 40 > /proc/sys/vm/direct_swappiness" \
+  || { echo "FATAL: swap_enable.sh direct_swappiness verification failed" >&2; exit 1; }
+debugfs -R "ea_get /bin/swap_enable.sh security.selinux" "$VIMG" 2>/dev/null | grep -q "vendor_swap_enable_shell_exec" \
+  || { echo "FATAL: swap_enable.sh lost vendor_swap_enable_shell_exec SELinux label" >&2; exit 1; }
+debugfs -R "cat /etc/init/hw/init.mt6765.rc" "$VIMG" 2>/dev/null | grep -q "swappiness 80" \
+  || { echo "FATAL: init.mt6765.rc swappiness=80 verification failed" >&2; exit 1; }
+debugfs -R "cat /etc/init/hw/init.mt6765.rc" "$VIMG" 2>/dev/null | grep -q 'scaling_governor "schedutil"' \
+  || { echo "FATAL: init.mt6765.rc schedutil verification failed" >&2; exit 1; }
+debugfs -R "cat /etc/init/hw/init.mt6765.rc" "$VIMG" 2>/dev/null | grep -q "dm-25/queue/read_ahead_kb 128" \
+  || { echo "FATAL: init.mt6765.rc dm-25 verification failed" >&2; exit 1; }
+debugfs -R "ea_get /etc/init/hw/init.mt6765.rc security.selinux" "$VIMG" 2>/dev/null | grep -q "vendor_configs_file" \
+  || { echo "FATAL: init.mt6765.rc lost vendor_configs_file SELinux label" >&2; exit 1; }
+debugfs -R "cat /build.prop" "$VIMG" 2>/dev/null | grep -q "persist.vendor.duraspeed.support=0" \
+  || { echo "FATAL: vendor/build.prop duraspeed.support=0 verification failed" >&2; exit 1; }
+debugfs -R "ea_get /build.prop security.selinux" "$VIMG" 2>/dev/null | grep -q "u:object_r:vendor_file:s0" \
+  || { echo "FATAL: vendor/build.prop lost vendor_file SELinux label" >&2; exit 1; }
+echo "vendor tuning verified inside vendor.img (labels, modes, swappiness=80/40, duraspeed=0, schedutil, dm-6..25 read_ahead_kb=128)"
 
 echo "== vendor salt/props from stock vbmeta_vendor =="
 python3 - "$ROOT" "$STOCK_VBMETA_VENDOR" "$WORK/vendor-env.sh" <<'PYEOF'
@@ -469,14 +792,17 @@ print(f"top vbmeta written: {len(blob)} bytes, dtbo descriptor copied verbatim, 
       f"props={len(props)}, chains loc2=testkey loc4=testkey loc3=stock")
 PYEOF
 
-echo "== repack super (geometry identical to stock) =="
+echo "== repack super (sparse inputs -> zero invalid-sparse warnings, geometry identical to stock) =="
+mkdir -p "$WORK/sparse"
 LPM_ARGS=(--metadata-size 65536 --metadata-slots 2 --super-name super
   --device "super:$SUPER_DEVICE_SIZE" --group "main:$GROUP_MAIN_SIZE" --sparse)
 for name in $PARTITION_NAMES; do
   var="SIZE_$name"
-  LPM_ARGS+=(--partition "$name:readonly:${!var}:main" --image "$name=$WORK/unpacked/$name.img")
+  img2simg "$WORK/unpacked/$name.img" "$WORK/sparse/$name.img"
+  LPM_ARGS+=(--partition "$name:readonly:${!var}:main" --image "$name=$WORK/sparse/$name.img")
 done
 lpmake "${LPM_ARGS[@]}" --output "$WORK/super.img"
+rm -rf "$WORK/sparse"
 
 echo "== offline verification =="
 # lpmake output above is sparse; this lpdump build only reads raw LP
@@ -568,10 +894,10 @@ print("top vbmeta OK: signature valid (testkey), chains vbmeta_system=2/testkey 
       "vbmeta_vendor=4/testkey boot=3/stock, dtbo descriptor verbatim stock, props identical to stock")
 PYEOF
 
-for p in system product vendor my_preload my_stock my_heytap my_region my_product; do
+for p in $PARTITION_NAMES; do
   e2fsck -fn "$WORK/unpacked/$p.img" >/dev/null || { echo "FATAL: e2fsck failed on $p" >&2; exit 1; }
 done
-echo "fsck clean on trimmed partitions"
+echo "fsck clean on all 13 super partitions"
 
 echo "== package outputs =="
 mkdir -p "$OUTDIR"
@@ -616,6 +942,29 @@ overwrites the recovery partition on boot. Flash your TWRP image to
 recovery once (fastboot flash recovery <twrp>.img, or via TWRP
 installer) and it persists across system boots - no keep_twrp module
 or root required. This is why vbmeta_vendor is re-signed here.
+
+Framework & vendor deterministic fixes (no log suppression, AVB/SELinux preserved):
+- CalendarProvider BOOT_COMPLETED ANR fixed (ColorActivityManagerTransactionHelper
+  allows com.android.providers.calendar past the signature-only
+  OPPO_COMPONENT_SAFE check; ColorListManagerImpl UID checks stay active).
+- UserspaceRebootLogger, OpenID missing-config, OppoStorageManagerFeature f2fs,
+  ColorInputMethodManagerServiceEx keyguard, OplusWifiAssistantStateTraker &
+  OplusWifiAssistantStateTraker2 connectivity, and WindowManager
+  Session.setWallpaperZoomOut null-window WTF/errors fixed at root cause.
+- OplusStatistics.onCommon & DCS install broadcast calls inside system_server
+  (services, oplus-services, oppo-wifi-service, coloros-internal-services,
+  oplus-service-jobscheduler, oplus-telephony-common) disabled cleanly at source,
+  and DeepThinker (com.coloros.deepthinker) framework/telephony/wifi bindings
+  skipped cleanly with stale .odex/.vdex/.art removed.
+- OEM XMLs (non-AVB my_product/my_region/my_stock): disabled Atlas MM feedback
+  common-stats reporting via /my_product/etc/Multimedia_Feedback_List.xml, cleared
+  ID-region launcher ad/Branch feature flags, and defaulted
+  disable_assistant_screen=1 in SettingsProvider carrier config.
+- Vendor swap_enable.sh + init.mt6765.rc + build.prop: eliminated swappiness boot race
+  (balanced swappiness=80, direct_swappiness=40 for 4GB multitasking + battery),
+  changed bogus "schedplus" governor write to "schedutil", extended post-boot
+  read_ahead_kb=128 across dm-6..dm-25, and disabled redundant MTK DuraSpeed killer
+  (persist.vendor.duraspeed.support=0, app.on=0; HANS + PSI LMKD handle lifecycle).
 
 dtbo is NOT included and must NOT be modified: the stock dtbo AVB
 descriptor is stale w.r.t. the MTK-signed dtbo blob (verified: its
