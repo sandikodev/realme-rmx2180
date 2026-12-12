@@ -1,0 +1,32 @@
+# RMX2180 Power Optimization Analysis (Phase 4)
+
+- **Scope & Constraints:** Read-only analysis built on live USB-attached captures (`POWER_BASELINE.md`), `my_product` `power_profile.xml` & `power_monitor_config.xml`, `temperature_profile` XMLs, `dumpsys alarm`, `dumpsys jobscheduler`, `dumpsys sensorservice`, `dumpsys deviceidle`, and `logs/deep-audit-trimmed-20261212/AUDIT.md`.
+- **Non-Negotiables Preserved:** Never bypass thermal protections (`horae` / `sys_high_temp_protect` / `thermald`), never break telephony/IMS/SMS, WhatsApp notifications, Play Services FCM, or alarm clock wakeups.
+
+---
+
+## 1. Power Stack Decomposition
+
+| Layer | Active Mechanisms (`OBSERVED`) | Key Finding / Bottleneck |
+|---|---|---|
+| **Doze / DeviceIdle** | `mLightEnabled=true`, `mDeepEnabled=true`, `SIGNIFICANT_MOTION` wakeup (`MTK`), `inactive_to=30m`, `motion_inactive_to=10m`, `idle_to=1h..6h` | `Whitelist user apps` contains **46+ packages**, including `com.android.chrome`, `com.google.android.apps.maps`, `com.google.android.gm`, `com.android.htmlviewer`, `com.android.printspooler`, `com.android.stk` — allowing non-critical apps to hold network/jobs past normal Doze gates (`OBSERVED`). Note `my_heytap/etc/sysconfig/google.xml` and `product/etc/sysconfig/google.xml` only explicitly declare `gms`, `oobconfig`, `turbo`, `vending`, `ims`. |
+| **App Standby / Buckets** | `app_standby_enabled=1`, `no_cached_wake_locks=true` | Good baseline: AOSP caches cannot retain active PowerManager wakelocks. |
+| **Kernel Wakelocks & Suspend Blockers** | `PowerManagerService.WakeLocks=0` at idle; `Wakeup reason 177:SPM:191:CCIF_AP_DATA` (MTK modem CCIF); USB host holds suspend open (`5s 885ms` battery-only) | `android.system.suspend@1.0-service` gets `Permission denied` on `wakeup17/123/124/125` (`logcat E`), leaving exact kernel wakelock durations `UNKNOWN` from unrooted shell (`OBSERVED`). |
+| **AlarmManager** | Top 54-min wake-alarms: `1000:android` (`12` wakes), `com.coloros.athena` (`5` wakes: `REQUEST_MEMORY_COMPRESS` x4, `BOOT_MEM_OPTIMIZE` x1), `u0a116:gms` (`4` wakes: `GCM_RECONNECT` x3), `com.coloros.exsystemservice` (`3` wakes, **`1m 7.6s` `CLIENT_ID_UPDATE`**!), `com.oppo.oppopowermonitor` (`2` wakes) | `Athena` memory compression & `exsystemservice` `CLIENT_ID_UPDATE` cause recurring OEM wakeups during idle windows (`OBSERVED`). |
+| **JobScheduler** | `com.google.android.youtube` (`12`), `android` (`12`), `nbu.files` (`9`), `vending` (`8`), **`com.oppo.launcher` (`6` `io.branch.search` jobs)**, `latin IME` (`6`), `maps` (`4`), `gm` (`3`) | `OppoLauncher` runs `io.branch.search` background sync/ping jobs (`PingService` x4, `ScheduledQueryService`, `BundleUpdateService`) unrelated to core home/recents (`OBSERVED`). |
+| **Sensor HAL** | `0 active connections` when screen is off (`dumpsys sensorservice`). During active/transition states: `OppoPowerManagerHelper` (`100 ms`), `ColorAutomaticBrightnessController` (`250 ms`), `WindowOrientationListener` (`66.7 ms`), `hidl_client_pid_1007` (`pq`, `200 ms`). `akm09915` / `virtual_gyro` emits `76` `akm_err` errors when active | **Idle impact verified benign** (0 active screen-off clients); **active screen-on impact** (`6–8%` CPU in old Dec-12 audit + `akm_err` retries during display transitions) is a **sensor HAL vendor blob quirk** (`OBSERVED`). |
+| **CPU Frequency & Power Curve** | `cpu0..3` max capped at `1814 MHz` (`127 mA/core`) vs hardware `2301 MHz` (`228 mA/core`); `cpu4..7` capped at `1579 MHz` (`82 mA/core`) vs `1800 MHz` (`95 mA/core`); `# CONFIG_CPU_FREQ_STAT is not set` | Inverted cluster topology (`cpu0..3` = high power, `cpu4..7` = low power) makes `cpuset` background pinning (`4-7`) energy-critical; `PowerHAL` boosts both clusters on every UI switch (`vendor_powerscntbl.xml`). |
+| **Battery Fuel Gauge** | `capacity=100%`, `charge_full=4000`, `CHARGE_COUNTER=6000000 uAh` (`6000 mAh` in `power_profile.xml`), `BATT_SOH=-1`, `BATT_CC=-1`, `temp=31.0 C` | `health=Good` is gauge status only; true SOH/cycle count and unplugged `%/h` drain remain **`UNKNOWN`** until `OPT-10` 8h unplugged overnight test (`OBSERVED`). |
+
+---
+
+## 2. Prioritized Power Hypotheses & Safe Action Separation
+
+| Priority | Hypothesis ID | Target & Observation | Risk Class / Phase Assignment |
+|---|---|---|---|
+| **P0 (Built Offline)** | **PWR-H1** | Fixing `CalendarProvider` `SecurityException` stops `WakeLock finalized while still held` + 60s boot BG stall (`VERIFIED`); `hosts.block` stops OEM telemetry DNS resolution without background proxy daemon | **Safe for Tonight's Release (`OPT-01`)** — zero functional regression risk, verified offline. |
+| **Gate (Required First)** | **PWR-H0** | Unplugged >= 8h overnight `batterystats` capture (`OPT-10`) is mandatory to separate USB-host wake locks from true cellular/Wi-Fi/GMS deep-sleep drain | **Measurement Only (Next Session / Before P1 Power Edits)**. |
+| **P1 (Deferred)** | **PWR-H2** | Pruning `Chrome`, `Maps`, `Gmail`, and AOSP stubs out of `Whitelist user apps` (`dumpsys deviceidle whitelist -<pkg>`) extends uninterrupted Deep Doze residency by blocking premature background wakeups | **Deferred to Phase 4 (`OPT-04`)** — instant revert via `whitelist +<pkg>`, test post-baseline so owner push/sync isn't altered unverified tonight. |
+| **P1 (Deferred)** | **PWR-H3** | Neutralizing `com.oppo.launcher`'s 6 `io.branch.search` scheduled jobs + missing `DesktopCardProvider` / `OppoGuardElfRusProvider` lookups lowers screen-on Launcher CPU draw (`50th=25ms` UI thread) and background job wakeups | **Deferred to Phase 2/4 (`OPT-02`, `OPT-05`)** — requires manifest/bytecode verification of Branch Search coupling inside `OppoLauncher`. |
+| **P2 (Deferred)** | **PWR-H4** | Throttling `com.coloros.athena` `REQUEST_MEMORY_COMPRESS` (`4` wakeups / 54 min triggered by `memoryguard` threshold `1300-1400 MB` in `feature_com.coloros.athena.xml`) + auditing `exsystemservice` `CLIENT_ID_UPDATE` (`1m07s` wake!) reduces periodic idle alarm cost | **Deferred to Phase 3/4 (`OPT-07`)** — test alongside ZRAM `swappiness` calibration. |
+| **P3 (Deferred)** | **PWR-H5** | Adjusting `MTKPOWER_HINT_ACT_SWITCH` / `PACK_SWITCH` boost floors in `powerscntbl.xml` (currently `3000000` kHz + `DRAM_OPP=0` on both clusters -> `228 mA` peak/core on C0) cuts transient active power | **Deferred to Phase 5 (`KTM-04`)** — NEVER touch until Launcher UI-thread jank (`60%`) is brought down first. |
