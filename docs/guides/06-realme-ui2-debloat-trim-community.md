@@ -156,6 +156,17 @@ fastboot flash vbmeta vbmeta.img
 fastboot reboot
 ```
 
+> **Otomasi (PowerShell, Windows):** repo ini juga menyediakan
+> `scripts/flash_trim.ps1` yang menjalankan urutan yang sama
+> dengan gerbang pengaman: verifikasi SHA256 semua file, cek
+> `product`/`is-userspace`/`unlocked`, abort pada kegagalan
+> pertama, lalu reboot + polling `boot_completed`. Jalankan
+> mode pemeriksanya dulu:
+> `powershell -ExecutionPolicy Bypass -File \\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\scripts\flash_trim.ps1 -CheckOnly`
+> lalu ulangi tanpa `-CheckOnly` untuk flash sungguhan
+> (parameter `-ReleaseDir`/`-Serial` tersedia untuk lokasi/
+> perangkat lain).
+
 - `super` butuh ±9 menit. **Jangan cabut kabel, jangan reboot di
   tengah.** Jika flash gagal di tengah chunk (pola khas:
   `usb_read failed` di sekitar chunk 20/25), itu gadget TWRP
