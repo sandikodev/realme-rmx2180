@@ -43,8 +43,12 @@ param(
   [switch]$CheckOnly
 )
 
-$ErrorActionPreference = 'Stop'
-$PSNativeCommandUseErrorActionPreference = $false
+# NOTE (Windows PowerShell 5.1): do NOT use 'Stop' here. In 5.1, any
+# native-command stderr line (fastboot writes its normal output to
+# stderr) becomes a terminating NativeCommandError under 'Stop' before
+# we can inspect it. 'Continue' + explicit $LASTEXITCODE checks after
+# every native call (below) gives the same fail-fast behavior safely.
+$ErrorActionPreference = 'Continue'
 
 function Resolve-Tool([string]$PreferredPath, [string]$Name) {
   if ($PreferredPath -and (Test-Path $PreferredPath)) { return $PreferredPath }
@@ -92,7 +96,7 @@ if ($Serial) {
 }
 
 function Get-Var([string]$Name) {
-  $out = (& $Fastboot -s $Serial getvar $Name 2>&1) -join "`n"
+  $out = (& $Fastboot -s $Serial getvar $Name 2>&1 | Out-String)
   if ($out -match "$Name`: (.+)") { return $Matches[1].Trim() }
   return ''
 }
