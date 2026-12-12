@@ -45,4 +45,12 @@ Untuk artefak biner berukuran besar (`> 100 MB` / GB) yang tidak disimpan di Git
 - `03-Magisk-Modules/` — Jalur opsional systemless (`Magisk APK` + `debloat`, `adblock`, `keep_twrp`)
 - `04-Tools-Windows/` — Driver USB fastboot Google r13 & tautan tool pendukung
 
+---
+
+## Kebijakan Akses Artefak Sensitif / Privat (CoC Ketat)
+
+- Backup spesifik per-perangkat (`brom` dump: `nvram`, `nvdata`, `proinfo`, `protect*`, `persist`, `seccfg`, maupun snapshot `data` donor) **bersifat privat mutlak** dan **tidak pernah dipublikasikan** ke GitHub maupun SourceForge demi keamanan IMEI, kalibrasi hardware, dan privasi pemilik perangkat.
+- Untuk pemulihan/rollback umum, gunakan paket generik resmi di `01-Firmware/Stock-C13-OFP/images-rollback/` pada mirror SourceForge.
+- Apabila pihak tertentu memiliki kebutuhan teknis khusus yang benar-benar memerlukan rujukan atau bantuan di luar artefak publik, wajib **mengirim email langsung ke `androxoss@hotmail.com`** (Maintainer: **Sandikodev**) dengan menyertakan identitas perangkat (`RMX2180`), alasan teknis spesifik, dan persetujuan tertulis atas *Code of Conduct* ketat (khusus unit sendiri/riset terbatas, larangan keras penyalahgunaan/cloning IMEI, serta larangan redistribusi ulang).
+
 Lihat [README.md](README.md) dan [docs/ROADMAP_AND_VISION.md](docs/ROADMAP_AND_VISION.md) untuk arah pengembangan jangka panjang.
