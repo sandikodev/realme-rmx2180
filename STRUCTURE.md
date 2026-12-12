@@ -1,60 +1,53 @@
-# Struktur Repo — Peta Kanonis (restrukturisasi 2026-12-12)
+# Struktur Repo — Peta Kanonis (diperbarui 2026-12-13)
 
-**Prinsip tunggal: semua artefak proyek tinggal di `~/realme-rmx2180`.**
-Tidak ada backup, image, zip, atau log proyek yang disimpan di host
-Windows (`C:\…`), di home WSL luar repo, atau di `/tmp`. Host Windows
-hanya *menjalankan* tool yang sudah terpasang di sana (`adb.exe`
-platform-tools dan venv `mtkclient`) — operasi BROM/adb lewat skrip
-kanonis di `scripts/` membaca/menulis langsung ke workdir ini (output
-BROM via UNC `\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\…`).
+**Prinsip tunggal: seluruh sumber, skrip, dokumentasi, dan log ringkas tinggal di `~/realme-rmx2180`, sedangkan biner besar publik di-mirror ke SourceForge dan backup sensitif per-unit dipindahkan ke arsip privat MediaFire.**
+Host Windows (`C:\Android\Tools\mtkclient`, Google USB Driver, dan SDK `platform-tools`) hanya *menjalankan* tool host — skrip kanonis di `scripts/` membaca/menulis via UNC. Payload mentah di `backup/` dan raw dumps berukuran MB tidak disimpan di Git maupun workdir publik demi privasi IMEI/perangkat (lihat `CONTRIBUTING.md`).
 
 ## Pohon (kanonis)
 
 ```text
 ~/realme-rmx2180/
-├── README.md                  # pintu masuk + profil device
+├── README.md                  # pintu masuk + profil device + tautan GitHub/SourceForge
+├── CONTRIBUTING.md            # aturan kontribusi, standar root-cause & CoC backup privat
 ├── STRUCTURE.md               # dokumen ini (peta struktur)
 ├── Makefile                   # make modules | verify-release | clean-scratch
+├── .github/ISSUE_TEMPLATE/    # template bug report & community feedback
+├── assets/                    # logo, maskot PNG transparan, banner, diagram & showcase GIF
 ├── docs/
-│   ├── WORKFLOW.md            # runbook utama (alur A–…)
-│   ├── INDEX.md               # indeks dokumen
-│   ├── guides/                # panduan teknis per topik (+ riset firmware trim)
-│   ├── hashes/                # SHA256 resmi stock & referensi
+│   ├── WORKFLOW.md            # runbook utama (alur A–H)
+│   ├── ROADMAP_AND_VISION.md  # metodologi lintas-perangkat & riset Redox OS (JVM/ART)
+│   ├── INDEX.md               # indeks dokumen & artefak
+│   ├── guides/                # panduan teknis per topik (01–06 + riset trim + inventaris backup)
+│   ├── research/rmx2180-perf-engineering/  # 14 dokumen riset & matriks baseline perf engineering
+│   ├── hashes/                # SHA256 resmi stock C.13 & TWRP referensi
 │   └── archive/               # arsip historis pra-unlock
-├── scripts/                   # SATU-SATUNYA rumah skrip kanonis (.sh/.ps1/.py)
+├── scripts/                   # SATU-SATUNYA rumah skrip kanonis (.sh/.ps1/.py, incl. patch_framework_dex.py)
 ├── magisk/
-│   ├── modules/<id>/          # sumber modul (keep_twrp, debloat, adblock) — kanonis
+│   ├── modules/<id>/          # sumber modul (keep_twrp, debloat_rmx2180, adblock_rmx2180) — kanonis
 │   ├── *.zip, *.zip.sha256    # output builder (gitignored, dibangun ulang: make modules)
 │   └── ZIPS.sha256            # hash kanonis zip modul (tertrack)
 ├── twrp/
-│   ├── device-tree/           # source device tree (tracked, tanpa folder base raksasa)
-│   ├── images/                # image donor asli UI2 untuk repack (input kanonis)
-│   ├── tools/
+│   ├── device-tree/RMX2180/   # source device tree (tracked di root git; RMX2185-base gitignored)
+│   ├── images/                # image donor asli UI2 untuk repack (input kanonis, gitignored *.img)
+│   ├── tools/                 # biner magiskboot x86_64
 │   └── release-20261211-1005/ # bundle rilis TWRP (folder staging zip distribusi)
 │       └── modules/           # salinan zip modul di dalam bundle (disengaja, lihat bawah)
-├── firmware/
-│   ├── stock-c13/             # ZIP OFP stock C.13 — arsip sumber kanonis (6,5GB)
-│   ├── extracted/c13/images/  # input yang benar-benar dipakai script (boot/dtbo/vbmeta*/recovery/scatter/…)
-│   └── release-trim-2026…/    # output firmware trim terverifikasi (super/vbmeta*/boot + README + SHA256SUMS)
+├── firmware/                  # [gitignored] staging biner lokal (stock-c13/, extracted/, release-trim-*/)
 ├── tools/
 │   ├── android-lp/            # biner lpmake/lpunpack/lpdump/simg2img (gitignored) + README.txt provenance
 │   │   └── src/               # cache tarball sumber (android-tools 37.0.1 + fmt 11.2.0) untuk rebuild offline
-│   ├── avb/                   # clone platform/external/avb @ 8b471bd (tanpa .git, vendored)
+│   ├── avb/                   # clone platform/external/avb (gitignored)
 │   ├── magisk/                # APK Magisk kanonis v31.1 (+ README hash)
-│   ├── google-usb-driver/     # paket driver fastboot Windows (zip + extract; pasang 1x, lihat README di sana)
-│   ├── mtkclient/             # vendored @ f591dcf (tanpa .git)
-│   └── oppo_decrypt/
-├── backup/                    # SEMUA payload backup (gitignored, privat per-device)
-│   ├── brom-20261211/         # dump BROM 11 Des: partitions/ + SHA256SUMS.txt
-│   ├── twrp-donor-20261211/2026-12-11--06-06-02/   # donor TWRP debloat-an (sumber build trim: super.emmc.win)
-│   ├── device-backup-20261209/  # set 9 Des utuh: brom/, twrp-backup/, sdcard/, metadata/, SHA256SUMS.txt (+ .linux.txt ternormalisasi)
-│   ├── private-device-images-20261211/
-│   ├── private-sdcard-20261211/
-│   └── nested-rmx2180-dotgit-20261211/
+│   ├── google-usb-driver/     # paket driver fastboot Windows (zip gitignored + README)
+│   ├── mtkclient/             # clone mtkclient (gitignored)
+│   └── oppo_decrypt/          # clone oppo_decrypt (gitignored)
+├── backup/                    # [gitignored, kosong] mount opsional lokal; backup privat dipindah ke MediaFire CoC
 └── logs/
-    ├── twrp-verify-2026-12-11/REPORT.md   # kronologi utama & bukti
-    ├── module-test-2026-12-12/            # audit on-device modul terbaru + logcat boot
-    └── SESSION_LOG_*.md                   # arsip transkrip sesi (kecil, historis)
+    ├── twrp-verify-2026-12-11/REPORT.md    # kronologi utama & bukti verifikasi TWRP/trim awal
+    ├── flash-trim-20261212/                # AUDIT.md + DRAWER-AD-DIAGNOSIS.md (raw probe/logcat gitignored)
+    ├── deep-audit-trimmed-20261212/AUDIT.md
+    ├── post-flash-2340-audit/AUDIT.md      # audit final live pasca-flash release-trim-20261212-2340
+    └── SESSION_LOG_ses_daa80be83.md        # arsip transkrip sesi OpenCode awal (~1.2 MB, historis)
 ```
 
 `firmware/build-trim/` sengaja **tidak ada** di keadaan bersih: itu
@@ -74,13 +67,8 @@ script saat build dan bisa dihapus kapan pun (`make clean-scratch`).
   arsip sumber; `extracted/` hanya input kecil yang dipakai script
   (shard super/userdata/cache raksasa *tidak* disimpan lagi —
   extract ulang dari ZIP bila perlu).
-- **Backup 9 Des vs 11 Des**: state berbeda (stock pra-mod vs
-  debloat-an pasca-reset); keduanya jaring pengaman pada titik waktu
-  berbeda, bukan duplikat.
-- Payload besar (firmware, backup, image, zip) **gitignored** —
-  git hanya menyimpan sumber, dokumen, skrip, dan file hash kecil.
-  `.agent-bridge/` adalah state tooling agen (gitignored), bukan isi
-  proyek.
+- **Backup 9 Des vs 11 Des (eksternal / MediaFire CoC)**: state berbeda (stock pra-Magisk vs donor pasca-reset era Magisk); keduanya dipindahkan dari `backup/` ke brankas terkompresi `.7z` privat sesuai kebijakan CoC `CONTRIBUTING.md`.
+- **Payload besar (firmware, backup, image, raw logcats/probes, zip)** bersifat **gitignored** — git hanya menyimpan sumber, dokumen ringkas, skrip, aset grafis, dan file hash kecil (catatan: `twrp/device-tree/RMX2180/` memuat blob prebuilt kernel & `mcRegistry` bawaan device tree). `.agent-bridge/` adalah state tooling agen (gitignored), bukan isi proyek.
 
 ## Dibersihkan pada restrukturisasi 2026-12-12
 

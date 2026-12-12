@@ -31,10 +31,8 @@ Karena memakai pengecekan `if [ -d "$target" ]`, target yang tidak ada di suatu 
 
 ---
 
-## Bantuan Pengerjaan & Layanan Komunitas
-Jika Anda membutuhkan bantuan pengerjaan (debloat, backup BROM, TWRP, root/unroot, maupun perbaikan pada **merek atau seri smartphone lainnya**), kami sangat terbuka untuk membantu:
-- **Matrix Care and Services:** `0882007952010` *(silakan kirimkan perangkat ke tempat kami)*
-- **Dukungan:** Donasi seikhlasnya melalui platform seperti **Trakteer** (atau sejenisnya).
+## Komunitas & Masukan
+Masukan, daftar bloatware tambahan, maupun hasil uji di build lain sangat terbuka melalui **GitHub Discussions / Issues** di [`sandikodev/realme-rmx2180`](https://github.com/sandikodev/realme-rmx2180) atau email maintainer (`androxoss@hotmail.com`).
 
 ---
 

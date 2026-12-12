@@ -35,21 +35,21 @@ Semua perubahan kode, skrip, dokumentasi, maupun patch firmware mengikuti standa
 
 ---
 
-## Struktur Direktori Mirror (SourceForge)
+## Struktur Direktori Mirror ([SourceForge](https://sourceforge.net/projects/realme-rmx2180/files/))
 
 Untuk artefak biner berukuran besar (`> 100 MB` / GB) yang tidak disimpan di Git, struktur SourceForge diselaraskan 1:1 sebagai berikut:
 
-- `01-Firmware/Trimmed-Rootless/` — Paket firmware trim siap flash (`super.img`, `vbmeta*.img`, `boot.img`, `SHA256SUMS.txt`)
-- `01-Firmware/Stock-C13-OFP/` — Arsip OFP C.13 utuh + paket image stock rollback (`boot`, `recovery`, `vbmeta*`, `dtbo`)
-- `02-Recovery/` — Image & zip TWRP terverifikasi (`TWRP-3.6.0_11-RMX2180`)
-- `03-Magisk-Modules/` — Jalur opsional systemless (`Magisk APK` + `debloat`, `adblock`, `keep_twrp`)
-- `04-Tools-Windows/` — Driver USB fastboot Google r13 & tautan tool pendukung
+- `01-Firmware/Trimmed-Rootless/` — Paket firmware trim siap flash (`super.img`, `vbmeta*.img`, `boot.img`, `SHA256SUMS.txt`, rilis kanonis `release-trim-20261212-2340`)
+- `01-Firmware/Stock-C13-OFP/` — Arsip OFP C.13 utuh + folder `images-rollback/` (`boot`, `recovery`, `vbmeta*`, `dtbo`, `MT6765_Android_scatter.txt`)
+- `02-Recovery/` — Image & zip TWRP terverifikasi (`TWRP-3.6.0_11-RMX2180-20261211-1005`)
+- `03-Magisk-Modules/` — Jalur opsional systemless (`Magisk v31.1 APK` + `debloat`, `adblock`, `keep_twrp`)
+- `04-Tools-Windows/` — Google USB Driver r13 (`usb_driver_r13-windows.zip`) untuk fix `fastboot` Code 28
 
 ---
 
 ## Kebijakan Akses Artefak Sensitif / Privat (CoC Ketat)
 
-- Backup spesifik per-perangkat (`brom` dump: `nvram`, `nvdata`, `proinfo`, `protect*`, `persist`, `seccfg`, maupun snapshot `data` donor) **bersifat privat mutlak** dan **tidak pernah dipublikasikan** ke GitHub maupun SourceForge demi keamanan IMEI, kalibrasi hardware, dan privasi pemilik perangkat.
+- Backup spesifik per-perangkat (`brom` dump: `nvram`, `nvdata`, `proinfo`, `protect*`, `persist`, `seccfg`, maupun snapshot `data` donor) **bersifat privat mutlak** dan **tidak pernah dipublikasikan** ke GitHub maupun SourceForge demi keamanan IMEI, kalibrasi hardware, dan privasi pemilik perangkat. Arsip backup privat disimpan terpisah dalam brankas terkompresi (MediaFire privat / arsip offline — lihat rincian di [docs/guides/BACKUP_INVENTORY_AND_RESTORE.md](docs/guides/BACKUP_INVENTORY_AND_RESTORE.md)).
 - Untuk pemulihan/rollback umum, gunakan paket generik resmi di `01-Firmware/Stock-C13-OFP/images-rollback/` pada mirror SourceForge.
 - Apabila pihak tertentu memiliki kebutuhan teknis khusus yang benar-benar memerlukan rujukan atau bantuan di luar artefak publik, wajib **mengirim email langsung ke `androxoss@hotmail.com`** (Maintainer: **Sandikodev**) dengan menyertakan identitas perangkat (`RMX2180`), alasan teknis spesifik, dan persetujuan tertulis atas *Code of Conduct* ketat (khusus unit sendiri/riset terbatas, larangan keras penyalahgunaan/cloning IMEI, serta larangan redistribusi ulang).
 

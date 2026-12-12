@@ -14,9 +14,9 @@
 # TWRP persists across boots natively. vbmeta_vendor is therefore
 # re-signed with the testkey and chained to the testkey in top vbmeta.
 #
-# Inputs (all inside this repo):
-#   twrp/release-202612 absolute path to the TWRP backup super.emmc.win -
-#   override with SRC_SUPER env if needed.
+# Inputs (inside repo or via env):
+#   SRC_SUPER: path to donor TWRP super.emmc.win (if moved to private archive,
+#              pass SRC_SUPER=/path/to/super.emmc.win; stock fallback is backup/).
 #   tools/android-lp/{lpmake,lpunpack,lpdump,simg2img}
 #   tools/avb/avbtool.py + test/data/testkey_rsa2048.pem
 #   firmware/extracted/c13/images/{vbmeta.img,dtbo.img}  (stock, for descriptors)

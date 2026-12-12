@@ -1,7 +1,7 @@
 # RMX2180 — Runbook Workflow Lengkap
 
 Satu pintu masuk untuk semua alur kerja yang sudah terverifikasi di device
-nyata (per 2026-12-11). Setiap prosedur di bawah pernah dijalankan end-to-end
+nyata (diperbarui 2026-12-13). Setiap prosedur di bawah pernah dijalankan end-to-end
 di host ini; bila sebuah langkah gagal, bagian *Troubleshooting* di bawah
 biasanya sudah memuat penyebab persisnya.
 
@@ -10,19 +10,18 @@ biasanya sudah memuat penyebab persisnya.
 | Lokasi | Isi | Sifat |
 | :--- | :--- | :--- |
 | `twrp/release-20261211-1005/` | **Artefak distribusi komunitas**: image TWRP + zip bundle + `modules/` (3 zip Magisk) + README rilis | Dibagikan |
-| `twrp/out/` | Output repack bertimestamp; `archive/` = build lama yang masih valid sebagai fallback | Lokal (gitignored `*.img`) |
-| `twrp/device-tree/RMX2180/` | Source device tree (nested git, lihat catatan git di bawah) | Sumber |
+| `twrp/device-tree/RMX2180/` | Source device tree RMX2180 (tracked langsung di root git) | Sumber |
 | `magisk/modules/{debloat,adblock,keep_twrp}_rmx2180/` | Source modul; zip final di `magisk/*.zip` + `ZIPS.sha256` | Sumber + artefak |
 | `scripts/` | Semua entry point otomasi (lihat tabel di bawah) | Sumber |
 | `docs/guides/` | Panduan tematik (BROM, root tradeoffs, debloat roadmap, checklist porting) | Dokumentasi |
 | `logs/twrp-verify-2026-12-11/` | Laporan verifikasi + analisis pipeline + bukti (`device-test/`) | Bukti (gitignored sebagian) |
-| `backup/` | Backup privat per-device (BROM, sdcard pribadi, image partisi) — **tidak untuk dibagikan** | Privat (gitignored) |
-| `firmware/stock-c13/` | ZIP firmware C.13 resmi (unduh ulang via URL di `extract_c13_boot_vbmeta.sh`) | Lokal (gitignored) |
-| `tools/` | Clone `mtkclient`, `oppo_decrypt`, APK Magisk (tergitignore; provenance di `tools/magisk/README.txt`) | Lokal |
+| `backup/` | Mount lokal opsional (kosong di repo; backup privat BROM/TWRP dipindah ke arsip MediaFire CoC) | Privat (gitignored) |
+| `firmware/stock-c13/` | ZIP firmware C.13 resmi (unduh ulang via SourceForge atau URL di `extract_c13_boot_vbmeta.sh`) | Lokal (gitignored) |
+| `tools/` | `mtkclient`, `oppo_decrypt`, `avb`, `android-lp`, `google-usb-driver`, APK Magisk (tergitignore) | Lokal |
 
 Di luar repo ini hanya ada dependensi platform Windows yang memang tidak
 bisa dipindah: `C:\Android\Sdk\platform-tools\adb.exe` (+ `fastboot.exe`),
-dan salinan kerja `mtkclient` untuk backup BROM. Build tree penuh opsional
+serta instalasi kerja `C:\Android\Tools\mtkclient` (venv Python + UsbDk) untuk backup BROM. Build tree penuh opsional
 di `/home/dev/twrp-11` **belum** dipakai untuk device ini (tidak ada device
 tree terpasang di sana; jalur build resmi adalah workflow CI di device tree).
 
@@ -168,12 +167,15 @@ BROM hanya untuk darurat. Detail peringatan: README di folder rilis trim.
 | `Failed to mount '/metadata'` di log TWRP | `by-name/metadata` memang bukan filesystem di platform ini | Normal — metadata asli ada di `md_udc` (sudah benar di konfigurasi final); abaikan |
 | Log penuh "not found" nearme/romupdate/OpenID | Komponen sistem mencari paket telemetri yang di-masking debloat | Jinak dan disengaja; jangan mengaktifkan lagi paketnya hanya demi log (detail: README modul debloat, Known Harmless Log Noise) |
 
+## Alur H — Build offline firmware trim & patch DEX/XML (`release-trim-*`)
+
+```bash
+# Pastikan SRC_SUPER menunjuk ke super.emmc.win TWRP donor (jika berada di luar backup/)
+SRC_SUPER=/path/ke/super.emmc.win bash scripts/build_trimmed_firmware.sh
+```
+
+Pipeline rootless (`dev`) melakukan `lpunpack`, trim 108 target via `debugfs`, patch bytecode 5 framework JAR via `scripts/patch_framework_dex.py`, salin XML OEM & `/system/etc/hosts` dengan label `security.selinux` utuh (`ea_get`/`ea_set`), netralisasi `/vendor/bin/install-recovery.sh` + tuning ZRAM/`schedutil`/DuraSpeed, regenerasi hashtree & resign `vbmeta*` dengan testkey, `img2simg` + `lpmake`, lalu verifikasi offline (`e2fsck -fn`, `avbtool`, `sha256sum`).
+
 ## Tentang git di repo ini
 
-Root workspace adalah repo git tersendiri; `twrp/device-tree/RMX2180`
-adalah nested repo (gitlink di root). Artefak biner besar dan privat
-sudah diatur `.gitignore` (`*.img`, `*.zip`, `*.ab`, `firmware/`,
-`backup/`, `tools/magisk/*.apk`, `logs/twrp-verify-*/device-test/`):
-yang ter-commit adalah **sumber + hash**, sedangkan file rilisnya
-sendiri dilampirkan sebagai aset Release, bukan isi repo. Verifikasi
-integritasnya tetap lewat `SHA256SUMS.txt`/`ZIPS.sha256` di folder rilis.
+Root workspace adalah repo git tunggal (`twrp/device-tree/RMX2180` ter-track langsung tanpa gitlink nested). Artefak biner besar, raw log dumps, dan backup privat sudah diatur `.gitignore` (`*.img`, `*.zip`, `*.ab`, `firmware/`, `backup/`, `tools/magisk/*.apk`, `logs/**/raw/`, `logs/**/device-test/`): yang ter-commit adalah **sumber + dokumen + hash**, sedangkan file biner rilisnya didistribusikan via GitHub Releases / SourceForge. Verifikasi integritasnya tetap lewat `SHA256SUMS.txt`/`ZIPS.sha256` di folder rilis.

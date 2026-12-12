@@ -31,5 +31,5 @@
 
 ## Local reference artifacts
 - Stock C.13 boot/vbmeta/recovery: `firmware/extracted/c13/images/`, copies in `magisk/`.
-- RMX2185 images (reference): `twrp/images/TWRP-3.6.0_11-RMX2185-UI2-20220104.img` (SHA256 in `docs/TWRP_IMAGE_SHA256SUMS.txt`), nocrypt download pending/verify.
+- RMX2185 images (reference): `twrp/images/TWRP-3.6.0_11-RMX2185-UI2-20220104.img` (SHA256 in `docs/hashes/TWRP_IMAGE_SHA256SUMS.txt`), nocrypt download pending/verify.
 - RMX2185 device tree: `twrp/device-tree/RMX2185-base/`.

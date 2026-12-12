@@ -40,7 +40,7 @@ All links and commit hashes recorded below were verified during offline setup. N
   - Recommendation: Create an isolated venv with `uv` (`/home/dev/.local/bin/uv`) and install `tools/mtkclient/requirements.txt` before running Phase 1 BROM dumps.
 
 ### Local Helper Script
-- **Path:** `/home/dev/realme-rmx2180/tools/extract_c13_boot_vbmeta.sh`
+- **Path:** `scripts/extract_c13_boot_vbmeta.sh`
 - **Purpose:** Offline verification, ZIP unpacking, `ofp_mtk_decrypt.py` execution, and SHA-256 checksum reporting for `boot*.img` and `vbmeta*.img`.
 
 ---

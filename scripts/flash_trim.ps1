@@ -23,8 +23,8 @@
 
 .PARAMETER ReleaseDir
   Folder containing super.img, vbmeta*.img, boot.img, SHA256SUMS.txt.
-  Default is this repo's canonical release via UNC (no copies are
-  stored on the Windows host).
+  Defaults to the canonical release path via UNC; pass -ReleaseDir to flash
+  a locally extracted SourceForge release (01-Firmware/Trimmed-Rootless/).
 
 .PARAMETER Serial
   Device serial for -s. Empty (default) auto-requires exactly one

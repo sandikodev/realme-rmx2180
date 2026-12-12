@@ -104,13 +104,13 @@ Repository Git **sengaja menjaga ukuran tetap ringan (`~37 MB`)** hanya untuk sk
 
 | Komponen | Lokasi | Hosting / Status | Keterangan |
 | :--- | :--- | :--- | :--- |
-| **Source, Skrip, Riset, Aset** | `scripts/`, `docs/`, `magisk/modules/`, `assets/` | **Git Repo (`github.com/sandikodev`)** | Seluruh dokumentasi, patcher DEX, panduan, & aset grafis |
-| **Paket Rilis Firmware Trim** (`~6.0 GB` sparse) | `firmware/release-trim-20261212-2340/` | **Hosting Eksternal** *(SourceForge / MediaFire / Drive)* | `super.img`, `vbmeta*.img`, `boot.img`, `SHA256SUMS.txt` |
-| **Bundel TWRP Rilis** (`~137 MB`) | `twrp/release-20261211-1005/` | **GitHub Releases / Mirror** | `TWRP-3.6.0_11-RMX2180-20261211-1005-magiskboot.{img,zip}` |
-| **OFP Stock C.13** (`6.5 GB`) | `firmware/stock-c13/` | **Mirror Resmi / Eksternal** | Arsip stock resmi (verifikasi via `docs/hashes/`) |
-| **Backup Privat Per-Device** (`~23 GB`) | `backup/` & `logs/*/raw/` | **PRIVAT (Gitignored — Jangan Upload!)** | Berisi dump BROM (`nvram`/`seccfg`/IMEI) & log perangkat |
+| **Source, Skrip, Riset, Aset** | `scripts/`, `docs/`, `magisk/modules/`, `assets/` | **[GitHub (`sandikodev/realme-rmx2180`)](https://github.com/sandikodev/realme-rmx2180)** | Seluruh dokumentasi, patcher DEX, panduan, & aset grafis |
+| **Paket Rilis Firmware Trim** (`~6.0 GB` sparse) | `firmware/release-trim-20261212-2340/` | **[SourceForge (`realme-rmx2180`)](https://sourceforge.net/projects/realme-rmx2180/files/01-Firmware/Trimmed-Rootless/)** | `super.img`, `vbmeta*.img`, `boot.img`, `SHA256SUMS.txt` |
+| **Bundel TWRP Rilis** (`~137 MB`) | `twrp/release-20261211-1005/` | **[GitHub Releases](https://github.com/sandikodev/realme-rmx2180/releases) / [SourceForge `02-Recovery/`](https://sourceforge.net/projects/realme-rmx2180/files/02-Recovery/)** | `TWRP-3.6.0_11-RMX2180-20261211-1005-magiskboot.{img,zip}` |
+| **OFP Stock C.13** (`6.5 GB`) | `firmware/stock-c13/` | **[SourceForge `01-Firmware/Stock-C13-OFP/`](https://sourceforge.net/projects/realme-rmx2180/files/01-Firmware/Stock-C13-OFP/)** | Arsip stock resmi + folder `images-rollback/` (hash: `docs/hashes/`) |
+| **Backup Privat Per-Device** (`~22 GiB` mentah) | `backup/` *(eksternal / MediaFire CoC)* | **PRIVAT ([Kebijakan CoC](CONTRIBUTING.md#kebijakan-akses-artefak-sensitif--privat-coc-ketat))** | Dipindahkan ke arsip MediaFire privat (`nvram`/`seccfg`/IMEI); akses terbatas via email `androxoss@hotmail.com` |
 
-### Struktur Mirror SourceForge (`sandikodev`)
+### Struktur Mirror SourceForge ([`sourceforge.net/projects/realme-rmx2180`](https://sourceforge.net/projects/realme-rmx2180/files/))
 
 Unduhan biner berukuran besar di SourceForge ditata **1:1** agar mudah dinavigasi pengguna maupun kontributor komunitas:
 
@@ -151,7 +151,7 @@ realme-rmx2180/
 ├── scripts/                   # builder trim, patch_framework_dex.py, flash_trim.ps1, verifikasi
 ├── twrp/                      # Device tree RMX2180, tools, & staging rilis TWRP
 ├── firmware/                  # [gitignored] OFP stock, ekstrak images, & output release-trim-*
-└── backup/                    # [gitignored & PRIVAT] dump BROM, donor TWRP, & arsip sdcard
+└── backup/                    # [gitignored] mount lokal opsional; backup privat disimpan di MediaFire CoC
 ```
 
 ---
@@ -166,16 +166,20 @@ realme-rmx2180/
 
 ## Mulai Cepat (Baca Berurutan)
 
-1. **[docs/guides/01-brom-backup-and-recovery.md](docs/guides/01-brom-backup-and-recovery.md)** — Backup BROM `mtkclient`, bypass `fastboot_unlock_verify fail`, trik tombol recovery 2-tahap `RMX2180`, dan troubleshooting USB Code 43.
-2. **[docs/guides/02-permanent-twrp-and-root-tradeoffs.md](docs/guides/02-permanent-twrp-and-root-tradeoffs.md)** — Proteksi TWRP permanen (`keep_twrp`), konsep *systemless* Magisk, serta tradeoff Root vs Unroot vs Custom ROM.
-3. **[docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md](docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md)** — Peta 13 partisi logis `super`, daftar paket debloat aman `RMX2180_11_C.13`, dan roadmap Custom ROM/GSI.
-4. **[docs/guides/04-journey-c13-brom-to-modules.md](docs/guides/04-journey-c13-brom-to-modules.md)** — Kronologi lengkap: In-Depth Test buntu di C.13 → BROM unlock → porting TWRP → modul → firmware trim → doktrin WSL-lab / Windows-tangan.
+### Jalur Pengguna (Pemasangan & Troubleshooting)
+1. **[docs/guides/06-realme-ui2-debloat-trim-community.md](docs/guides/06-realme-ui2-debloat-trim-community.md)** — **Panduan 10 langkah komunitas** memasang firmware trim permanen (`release-trim-20261212-2340`) via TWRP `fastbootd` (`flash_trim.ps1`).
+2. **[docs/guides/01-brom-backup-and-recovery.md](docs/guides/01-brom-backup-and-recovery.md)** — Backup BROM `mtkclient`, bypass `fastboot_unlock_verify fail`, trik tombol recovery 2-tahap `RMX2180`, dan troubleshooting USB Code 43.
+3. **[docs/guides/02-permanent-twrp-and-root-tradeoffs.md](docs/guides/02-permanent-twrp-and-root-tradeoffs.md)** — Proteksi TWRP permanen (`keep_twrp`), konsep *systemless* Magisk, serta tradeoff Root vs Unroot vs Custom ROM.
+4. **[docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md](docs/guides/03-systemless-debloat-and-custom-rom-roadmap.md)** — Peta 13 partisi logis `super`, daftar paket debloat aman `RMX2180_11_C.13`, dan roadmap Custom ROM/GSI.
 5. **[docs/guides/05-blindspots-and-troubleshooting.md](docs/guides/05-blindspots-and-troubleshooting.md)** — Audit *blindspot* teknis dan akar penyelesaiannya per fase.
-6. **[docs/guides/06-realme-ui2-debloat-trim-community.md](docs/guides/06-realme-ui2-debloat-trim-community.md)** — **Panduan 10 langkah komunitas** memasang firmware trim permanen via TWRP `fastbootd` (`flash_trim.ps1`).
-7. **[docs/guides/BACKUP_INVENTORY_AND_RESTORE.md](docs/guides/BACKUP_INVENTORY_AND_RESTORE.md)** — Inventaris & verifikasi SHA256 backup BROM (`48/48 OK`) dan sdcard (`341/341 OK`).
-8. **[docs/research/rmx2180-perf-engineering/](docs/research/rmx2180-perf-engineering/)** — Laporan riset engineering terstruktur (Device Profile, ZRAM/Memory, Crash/ANR Register, Kernel Tuning Matrix).
-9. **[logs/post-flash-2340-audit/AUDIT.md](logs/post-flash-2340-audit/AUDIT.md)** — Audit logcat/dropbox live pasca-flash `release-trim-20261212-2340` (`0 FATAL`, `0 ANR`, `0 WTF`).
-10. **[docs/INDEX.md](docs/INDEX.md)** — Indeks lengkap seluruh file, skrip, hash referensi, dan log sesi.
+
+### Jalur Kontributor, Runbook & Riset Engineering
+6. **[docs/WORKFLOW.md](docs/WORKFLOW.md)** — **Runbook operator utama** (BROM, repack TWRP, modul Magisk, build & flash trim).
+7. **[docs/guides/04-journey-c13-brom-to-modules.md](docs/guides/04-journey-c13-brom-to-modules.md)** — Kronologi lengkap: In-Depth Test buntu di C.13 → BROM unlock → porting TWRP → modul → firmware trim → doktrin WSL-lab / Windows-tangan.
+8. **[docs/guides/BACKUP_INVENTORY_AND_RESTORE.md](docs/guides/BACKUP_INVENTORY_AND_RESTORE.md)** — Inventaris, hash (`48/48` BROM, `341/341`), & panduan restore backup privat (MediaFire CoC).
+9. **[docs/research/rmx2180-perf-engineering/](docs/research/rmx2180-perf-engineering/)** — Laporan riset engineering terstruktur (Device Profile, ZRAM/Memory, Crash/ANR Register, Kernel Tuning Matrix).
+10. **[logs/post-flash-2340-audit/AUDIT.md](logs/post-flash-2340-audit/AUDIT.md)** — Audit logcat/dropbox live pasca-flash `release-trim-20261212-2340` (`0 FATAL`, `0 ANR`, `0 WTF`).
+11. **[docs/INDEX.md](docs/INDEX.md)** — Indeks lengkap seluruh file, skrip, hash referensi, dan log sesi.
 
 ---
 

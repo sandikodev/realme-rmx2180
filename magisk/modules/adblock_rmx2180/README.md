@@ -30,8 +30,8 @@ Pada Stock ROM Realme, bahkan setelah bloatware dihapus, aplikasi inti seperti *
 
 ---
 
-## Bantuan Pengerjaan & Layanan Komunitas
-Butuh bantuan pengerjaan untuk **RMX2180 maupun smartphone merek/seri lainnya**? Silakan kirimkan perangkat ke **Matrix Care and Services (`0882007952010`)** dengan dukungan donasi seikhlasnya melalui platform seperti **Trakteer**.
+## Komunitas & Masukan
+Masukan, bug report, atau pengujian pada varian ROM lain sangat terbuka melalui **GitHub Discussions / Issues** di [`sandikodev/realme-rmx2180`](https://github.com/sandikodev/realme-rmx2180). Untuk diskusi teknis langsung dengan maintainer: `androxoss@hotmail.com`.
 
 ---
 

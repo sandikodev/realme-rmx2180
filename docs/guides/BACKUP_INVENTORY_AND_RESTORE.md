@@ -1,9 +1,9 @@
 # Backup Inventory & Restore Readiness (RMX2180 / RMX2180_11_C.13)
 
-Generated: 2026-12-09 (verification run from WSL/Linux against the backup folder)
-Backup root (since restructure 2026-12-12): `backup/device-backup-20261209/`
-in this repo (341/341 re-verified after the move; nothing is stored on the
-Windows host anymore — see `STRUCTURE.md` at repo root).
+> [!IMPORTANT]
+> **Pembaruan Lokasi & Privasi (2026-12-13):** Sesuai [kebijakan Code of Conduct privat](../../CONTRIBUTING.md#kebijakan-akses-artefak-sensitif--privat-coc-ketat), payload mentah `backup/` (`nvram`, `nvdata`, `seccfg`, `persist`, `proinfo`, donor TWRP) telah dipindahkan keluar dari workspace lokal (`~/realme-rmx2180/backup/` dibersihkan kosong) ke arsip terkompresi **MediaFire privat** yang tidak dibagikan ke publik. File personal pemilik (`/sdcard/`, kontak, SMS, `data.ext4` CP1) sudah dikembalikan ke perangkat dan dipisahkan dari arsip distribusi.
+
+Generated: 2026-12-09 (updated 2026-12-13 for private vault CoC)
 
 ## 1) Integrity verification (DONE)
 

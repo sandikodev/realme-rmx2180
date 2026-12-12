@@ -1,6 +1,6 @@
 # RMX2180 Optimized Release Plan & Go/No-Go Assessment (Phase 7)
 
-- **Target Release Package:** [release-trim-20261212-2030](file:///home/dev/realme-rmx2180/firmware/release-trim-20261212-2030/) (wired into [flash_trim.ps1](file:///home/dev/realme-rmx2180/scripts/flash_trim.ps1))
+- **Target Release Package:** [release-trim-20261212-2030](../../../firmware/release-trim-20261212-2030/) (wired into [flash_trim.ps1](../../../scripts/flash_trim.ps1); subsequently superseded in canonical release by `release-trim-20261212-2340`, audited in [post-flash-2340-audit](../../../logs/post-flash-2340-audit/AUDIT.md))
 - **Target Device / Base:** Realme C15 (`RMX2180` / `RMX2180_11_C.13`), unlocked bootloader, verified boot `orange`, `dm-verity` `enforcing`, SELinux `Enforcing`, zero root/Magisk, native persistent TWRP.
 - **Release Scope Discipline:** Only **offline-verified / live-proven, zero-regression-risk fixes** are included for tonight's flash before returning the phone to its owner. Remaining speculative/experimental items remain strictly **deferred** until controlled Phase 1–7 A/B soak sessions.
 
@@ -71,7 +71,7 @@ e32c9508b83b675067c85f9b4f428aa53a35280b0ce0d04e9755ba294a345c6b  vbmeta.img
 If any regression appears tonight:
 1. Boot **TWRP -> Advanced -> Fastboot**.
 2. Flash prior verified `release-trim-20261212-1902` or `release-trim-20261212-0836` OR full stock images (`super.img` + `vbmeta_system.img` + `vbmeta_vendor.img` + `boot.img` + `vbmeta.img`):
-   `& "\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\scripts\flash_trim.ps1" -ReleaseDir "\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\firmware\release-trim-20261212-1902"`
+   `& "\\wsl.localhost\Ubuntu\home\dev\realme-rmx2180\scripts\flash_trim.ps1" -ReleaseDir "path\to\release-trim-20261212-1902"`
 
 ---
 

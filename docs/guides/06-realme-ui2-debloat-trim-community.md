@@ -8,10 +8,8 @@
 > yang terasa seperti AOSP vanilla: drawer hanya berisi aplikasi
 > inti, tidak ada preload yang menyelinap balik saat OOBE.
 >
-> Artefak uji: `firmware/release-trim-20261212-0415/` di repo ini,
-> dibangun dan terverifikasi offline penuh, lalu di-flash dan
-> diuji boot + OOBE + audit logcat pada unit donor
-> (`logs/flash-trim-20261212/AUDIT.md`).
+> Artefak kanonis terbaru: `release-trim-20261212-2340/` di mirror SourceForge (`01-Firmware/Trimmed-Rootless/release-trim-20261212-2340/`) yang juga menyertakan 6 patch bytecode DEX framework (`patch_framework_dex.py`), peredaman XML OEM, dan baked `/system/etc/hosts`.
+> Audit on-device pasca-flash terukur di `logs/post-flash-2340-audit/AUDIT.md` (melanjutkan uji awal `0415` pada `logs/flash-trim-20261212/AUDIT.md`).
 
 **Baca peringatan ini dulu sebelum mengunduh apa pun:**
 
@@ -35,16 +33,16 @@
 
 ## Yang perlu diunduh
 
-Paket trim (dari folder rilis repo ini / tautan rilisnya):
+Paket trim kanonis `release-trim-20261212-2340` (dari [SourceForge `01-Firmware/Trimmed-Rootless/`](https://sourceforge.net/projects/realme-rmx2180/files/01-Firmware/Trimmed-Rootless/) atau hasil `build_trimmed_firmware.sh`):
 
 | File | Isi | SHA256 |
 | :--- | :--- | :--- |
-| `super.img` (6,0GB, sparse) | Seluruh partisi dinamis yang sudah dipangkas (system, vendor, product, odm, semua `my_*`) | `564497108f…` |
-| `vbmeta_system.img` | Rantai system+product, testkey | `bdd5a141…` |
-| `vbmeta_vendor.img` | Rantai vendor, testkey (di sinilah `install-recovery.sh` dimatikan) | `39e78002…` |
-| `vbmeta.img` | Top vbmeta, testkey; chain system+vendor ke testkey, boot ke kunci stock, deskriptor dtbo verbatim stock | `e32c9508…` |
+| `super.img` (~6,0 GB, sparse) | Seluruh 13 partisi dinamis yang sudah dipangkas & di-patch (`system`, `vendor`, `product`, `odm`, semua `my_*`) | `98a0f368…` |
+| `vbmeta_system.img` | Rantai `system` + `product`, testkey | `e2f58234…` |
+| `vbmeta_vendor.img` | Rantai `vendor`, testkey (di sinilah `install-recovery.sh` dimatikan + ZRAM/schedutil tuning) | `a1373d12…` |
+| `vbmeta.img` | Top `vbmeta`, testkey; chain `system`+`vendor` ke testkey, `boot` ke kunci stock, deskriptor `dtbo` verbatim stock | `e32c9508…` |
 | `boot.img` | Boot stock C.13 (chain-nya tetap kunci stock) | `9afe3d28…` |
-| `SHA256SUMS.txt` + `README.txt` | Hash kelima file di atas + ringkasan | — |
+| `SHA256SUMS.txt` + `README.txt` | Hash kelima file di atas + ringkasan + `lpdump_*.txt` | — |
 
 Hash lengkap ada di `SHA256SUMS.txt`; verifikasi dengan
 `sha256sum -c SHA256SUMS.txt` **sebelum** flash, di folder yang sama.

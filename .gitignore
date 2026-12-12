@@ -13,9 +13,17 @@ tools/magisk/*.apk
 tools/google-usb-driver/usb_driver/
 logs/twrp-verify-*/device-test/
 
-# Large raw logs (keep SESSION_LOG if desired, ignore raw BROM dump log)
+# Large raw logs (keep SESSION_LOG and human-readable AUDIT/REPORT markdowns, ignore raw dumps)
 logs/brom_backup.log
-logs/post-realworld-audit-20261212/raw/
+logs/**/raw/
+logs/**/device-test/
+logs/flash-trim-20261212/*.txt
+logs/flash-trim-20261212/*.err
+logs/flash-trim-20261212/*.out
+logs/flash-trim-20261212/para-bootrecovery.bin
+logs/module-test-2026-12-12/*.txt
+logs/twrp-verify-2026-12-11/*.txt
+logs/twrp-verify-2026-12-11/*.log
 logs/post-flash-2340-audit/*.txt
 
 # Third-party nested git repos & Python caches

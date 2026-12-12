@@ -25,8 +25,8 @@ Modul ini memanfaatkan **Magisk Magic Mount** untuk menimpa `/vendor/bin/install
 
 ---
 
-## Bantuan Pengerjaan & Layanan Komunitas
-Butuh bantuan pengerjaan untuk **RMX2180 maupun smartphone merek/seri lainnya**? Silakan kirimkan perangkat ke **Matrix Care and Services (`0882007952010`)** dengan dukungan donasi seikhlasnya (misalnya via **Trakteer**).
+## Komunitas & Masukan
+Masukan, laporan uji, atau kontribusi dapat dikirim lewat **GitHub Discussions / Issues** di [`sandikodev/realme-rmx2180`](https://github.com/sandikodev/realme-rmx2180) atau email maintainer (`androxoss@hotmail.com`).
 
 ---
 
