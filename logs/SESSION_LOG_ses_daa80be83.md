@@ -15718,7 +15718,7 @@ Catatan: bootloader masih locked; **unlock/flash/TWRP belum saya lakukan** dan b
 
 ```text
 ▄▀▀▄        Antigravity CLI 1.5.27
-     ▀▀▀▀▀▀       timitasib@gmail.com (Google AI Pro)
+     ▀▀▀▀▀▀       <redacted-email> (Google AI Pro)
     ▀▀▀▀▀▀▀▀      Gemini 4 Hydrogen (High)
    ▄▀▀    ▀▀▄     ~
   ▄▀▀      ▀▀▄
