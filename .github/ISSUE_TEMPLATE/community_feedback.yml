@@ -1,0 +1,24 @@
+name: Community Discussion / Feature / Device Port
+description: Bagikan masukan, hasil benchmark baterai, ide optimasi, atau diskusi porting lintas-perangkat / Redox OS
+title: "[Idea/Feedback]: "
+labels: ["enhancement", "community"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Topik Diskusi
+      options:
+        - Optimasi Performa & Baterai RMX2180
+        - Hosting / Mirror & Panduan Komunitas
+        - Replikasi Metode ke Perangkat Lain
+        - Riset Redox OS / JVM / ART Runtime
+        - Lainnya
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Penjelasan / Bukti Pengujian / Usulan
+      description: Silakan tuliskan saran, hasil observasi, atau referensi teknis Anda
+    validations:
+      required: true

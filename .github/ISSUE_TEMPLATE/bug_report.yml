@@ -1,0 +1,35 @@
+name: Bug Report / Log Audit
+description: Laporkan masalah boot, bug script, crash, atau temuan logcat pasca-flash
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pastikan Anda **TIDAK** mengunggah dump pribadi (`nvram`, `seccfg`, IMEI, SSID/BSSID Wi-Fi, atau email pribadi).
+  - type: input
+    id: build
+    attributes:
+      label: Versi Rilis & Varian
+      description: Contoh release-trim-20261212-2340 atau Magisk Modules 20261211
+      placeholder: release-trim-20261212-2340
+    validations:
+      required: true
+  - type: input
+    id: device_state
+    attributes:
+      label: Status Perangkat
+      description: Output `getprop ro.boot.veritymode`, `getenforce`, dan status TWRP/SIM
+      placeholder: verity=enforcing, SELinux=Enforcing, UBL=yes
+  - type: textarea
+    id: description
+    attributes:
+      label: Deskripsi Masalah & Langkah Reproduksi
+      description: Jelaskan gejala, langkah yang sudah dilakukan, dan pesan error persisnya
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Potongan Logcat / Dropbox / Output Script (Sudah Disensor)
+      render: text

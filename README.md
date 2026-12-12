@@ -110,6 +110,22 @@ Repository Git **sengaja menjaga ukuran tetap ringan (`~37 MB`)** hanya untuk sk
 | **OFP Stock C.13** (`6.5 GB`) | `firmware/stock-c13/` | **Mirror Resmi / Eksternal** | Arsip stock resmi (verifikasi via `docs/hashes/`) |
 | **Backup Privat Per-Device** (`~23 GB`) | `backup/` & `logs/*/raw/` | **PRIVAT (Gitignored — Jangan Upload!)** | Berisi dump BROM (`nvram`/`seccfg`/IMEI) & log perangkat |
 
+### Struktur Mirror SourceForge (`sandikodev`)
+
+Unduhan biner berukuran besar di SourceForge ditata **1:1** agar mudah dinavigasi pengguna maupun kontributor komunitas:
+
+```text
+SourceForge Files (akun sandikodev)
+├── 01-Firmware/
+│   ├── Trimmed-Rootless/release-trim-20261212-2340/   # super.img, vbmeta*.img, boot.img, SHA256SUMS.txt
+│   └── Stock-C13-OFP/                                  # OFP Stock C.13 + folder images-rollback/
+├── 02-Recovery/TWRP-3.6.0_11-RMX2180-20261211-1005/    # TWRP .img + .zip + SHA256SUMS.txt
+├── 03-Magisk-Modules/                                  # Jalur systemless opsional (debloat, adblock, keep_twrp)
+└── 04-Tools-Windows/                                   # Google USB Driver r13 (fix fastboot Code 28)
+```
+
+*(Tersedia juga arsip komunitas `RMX2180` lain di SourceForge seperti [projects/rmx2180](https://sourceforge.net/projects/rmx2180/files/) oleh `zakelyk` sebagai referensi ekosistem komunitas Realme C15.)*
+
 ---
 
 ## Struktur Workspace
@@ -117,11 +133,13 @@ Repository Git **sengaja menjaga ukuran tetap ringan (`~37 MB`)** hanya untuk sk
 ```text
 realme-rmx2180/
 ├── README.md                  # Pintu masuk utama, profil perangkat, arsitektur & panduan
+├── CONTRIBUTING.md            # Aturan kontribusi, standar root-cause & kelangsungan komunitas
 ├── STRUCTURE.md               # Peta struktur kanonis & aturan kebersihan workdir
 ├── Makefile                   # make modules | verify-release | clean-scratch
 ├── assets/                    # Logo, maskot PNG transparan, banner, diagram & GIF showcase
 ├── docs/
 │   ├── WORKFLOW.md            # Runbook utama semua alur (BROM, TWRP, modul, flash trim)
+│   ├── ROADMAP_AND_VISION.md  # Metodologi lintas-perangkat & riset Redox OS (JVM/ART)
 │   ├── INDEX.md               # Indeks dokumen & artefak
 │   ├── guides/                # Panduan teknis field-verified 01–06 + riset trim
 │   ├── research/              # Laporan Performance Engineering (rmx2180-perf-engineering/)
@@ -138,6 +156,14 @@ realme-rmx2180/
 
 ---
 
+## Komunitas, Kolaborasi & Visi Jangka Panjang
+
+- **Terbuka untuk Masukan & Pemeliharaan Bersama:** Proyek ini sangat terbuka terhadap saran, laporan uji, maupun kontributor yang ingin ikut merawat dan meneruskan pengembangannya kapan pun. Baca [CONTRIBUTING.md](CONTRIBUTING.md) atau buka diskusi di tab **Discussions / Issues**.
+- **Metodologi Lintas-Perangkat:** Pola *forensics-first → reproducible baseline → bytecode/XML root-cause patch → AVB/SELinux preservation* dirancang sebagai template yang terus diterapkan oleh maintainer (`Sandikodev`) di berbagai perangkat Android lainnya.
+- **Riset Jangka Panjang — Redox OS & Runtime Android (`JVM` / `ART`):** Selain rekayasa firmware berbasis Linux, maintainer juga sedang aktif meneliti porting **Redox OS** (microkernel berbasis Rust) ke berbagai perangkat keras termasuk eksplorasi `RMX2180` (`MT6765G`), serta dukungan jangka pendek–menengah untuk ekosistem toolchain dan runtime Android (`JVM` / `ART`) di atas Redox OS. Detail arsitektur dan status riset tercantum di **[docs/ROADMAP_AND_VISION.md](docs/ROADMAP_AND_VISION.md)**.
+
+---
+
 ## Mulai Cepat (Baca Berurutan)
 
 1. **[docs/guides/01-brom-backup-and-recovery.md](docs/guides/01-brom-backup-and-recovery.md)** — Backup BROM `mtkclient`, bypass `fastboot_unlock_verify fail`, trik tombol recovery 2-tahap `RMX2180`, dan troubleshooting USB Code 43.
@@ -148,11 +174,12 @@ realme-rmx2180/
 6. **[docs/guides/06-realme-ui2-debloat-trim-community.md](docs/guides/06-realme-ui2-debloat-trim-community.md)** — **Panduan 10 langkah komunitas** memasang firmware trim permanen via TWRP `fastbootd` (`flash_trim.ps1`).
 7. **[docs/guides/BACKUP_INVENTORY_AND_RESTORE.md](docs/guides/BACKUP_INVENTORY_AND_RESTORE.md)** — Inventaris & verifikasi SHA256 backup BROM (`48/48 OK`) dan sdcard (`341/341 OK`).
 8. **[docs/research/rmx2180-perf-engineering/](docs/research/rmx2180-perf-engineering/)** — Laporan riset engineering terstruktur (Device Profile, ZRAM/Memory, Crash/ANR Register, Kernel Tuning Matrix).
-9. **[docs/INDEX.md](docs/INDEX.md)** — Indeks lengkap seluruh file, skrip, hash referensi, dan log sesi.
+9. **[logs/post-flash-2340-audit/AUDIT.md](logs/post-flash-2340-audit/AUDIT.md)** — Audit logcat/dropbox live pasca-flash `release-trim-20261212-2340` (`0 FATAL`, `0 ANR`, `0 WTF`).
+10. **[docs/INDEX.md](docs/INDEX.md)** — Indeks lengkap seluruh file, skrip, hash referensi, dan log sesi.
 
 ---
 
 <p align="center">
   <img src="assets/mascot.png" alt="RMX2180 Mascot Footer" width="92"/><br/>
-  <sub>Maintained with reproducible verification by <a href="https://github.com/sandikodev">sandikodev</a> • Realme C15 (<code>RMX2180_11_C.13</code>)</sub>
+  <sub>Maintained openly with reproducible verification by <a href="https://github.com/sandikodev">Sandikodev</a> • Community PRs &amp; Discussions Welcome</sub>
 </p>

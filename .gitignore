@@ -16,6 +16,7 @@ logs/twrp-verify-*/device-test/
 # Large raw logs (keep SESSION_LOG if desired, ignore raw BROM dump log)
 logs/brom_backup.log
 logs/post-realworld-audit-20261212/raw/
+logs/post-flash-2340-audit/*.txt
 
 # Third-party nested git repos & Python caches
 tools/mtkclient/
