@@ -108,6 +108,7 @@ Repository Git **sengaja menjaga ukuran tetap ringan (`~37 MB`)** hanya untuk sk
 | **Paket Rilis Firmware Trim** (`~6.0 GB` sparse) | `firmware/release-trim-20261212-2340/` | **[SourceForge (`realme-rmx2180`)](https://sourceforge.net/projects/realme-rmx2180/files/01-Firmware/Trimmed-Rootless/)** | `super.img`, `vbmeta*.img`, `boot.img`, `SHA256SUMS.txt` |
 | **Bundel TWRP Rilis** (`~137 MB`) | `twrp/release-20261211-1005/` | **[GitHub Releases](https://github.com/sandikodev/realme-rmx2180/releases) / [SourceForge `02-Recovery/`](https://sourceforge.net/projects/realme-rmx2180/files/02-Recovery/)** | `TWRP-3.6.0_11-RMX2180-20261211-1005-magiskboot.{img,zip}` |
 | **OFP Stock C.13** (`6.5 GB`) | `firmware/stock-c13/` | **[SourceForge `01-Firmware/Stock-C13-OFP/`](https://sourceforge.net/projects/realme-rmx2180/files/01-Firmware/Stock-C13-OFP/)** | Arsip stock resmi + folder `images-rollback/` (hash: `docs/hashes/`) |
+| **Mirror MediaFire** | — (cermin hosting eksternal) | **[MediaFire `RMX2180-SourceForge-Assets`](https://www.mediafire.com/folder/z1l3d1d6xvami/RMX2180-SourceForge-Assets)** | Cerminan arsip SourceForge di atas sebagai jalur unduhan alternatif; isi mengikuti struktur `01-Firmware`–`04-Tools-Windows` yang sama |
 | **Backup Privat Per-Device** (`~22 GiB` mentah) | `backup/` *(eksternal / MediaFire CoC)* | **PRIVAT ([Kebijakan CoC](CONTRIBUTING.md#kebijakan-akses-artefak-sensitif--privat-coc-ketat))** | Dipindahkan ke arsip MediaFire privat (`nvram`/`seccfg`/IMEI); akses terbatas via email `androxoss@hotmail.com` |
 
 ### Struktur Mirror SourceForge ([`sourceforge.net/projects/realme-rmx2180`](https://sourceforge.net/projects/realme-rmx2180/files/))
@@ -123,6 +124,8 @@ SourceForge Files (akun sandikodev)
 ├── 03-Magisk-Modules/                                  # Jalur systemless opsional (debloat, adblock, keep_twrp)
 └── 04-Tools-Windows/                                   # Google USB Driver r13 (fix fastboot Code 28)
 ```
+
+> **Jalur unduhan alternatif:** arsip biner yang sama juga dicerminkan ke MediaFire di folder **[`RMX2180-SourceForge-Assets`](https://www.mediafire.com/folder/z1l3d1d6xvami/RMX2180-SourceForge-Assets)** (akun “Sandiko dev”) bagi pengguna yang lebih mudah mengakses MediaFire daripada SourceForge. **Backup privat per-device** (partisi sensitif `nvram`/`seccfg`/IMEI) **tidak** ditautkan secara publik — aksesnya mengikuti Kebijakan CoC di [CONTRIBUTING.md](CONTRIBUTING.md#kebijakan-akses-artefak-sensitif--privat-coc-ketat) (permintaan via email).
 
 *(Tersedia juga arsip komunitas `RMX2180` lain di SourceForge seperti [projects/rmx2180](https://sourceforge.net/projects/rmx2180/files/) oleh `zakelyk` sebagai referensi ekosistem komunitas Realme C15.)*
 
